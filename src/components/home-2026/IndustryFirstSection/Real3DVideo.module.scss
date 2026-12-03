@@ -1,0 +1,57 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  cursor: pointer;
+
+  position: absolute;
+  inset: 0;
+
+  width: 56px;
+  height: 56px;
+  margin: auto;
+  border: 0;
+  border-radius: 50%;
+
+  color: #111;
+
+  background: #ffffffdb;
+}
+
+.still {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+  object-fit: cover;
+}
+
+// Fade the still over the held video frame to avoid exposing a dark background.
+// The reverse transition is immediate so re-entering the tab starts cleanly.
+.stage[data-ended='true'] {
+  .still {
+    opacity: 1;
+    transition: opacity 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-ended='true'] .still {
+    transition: none;
+  }
+}

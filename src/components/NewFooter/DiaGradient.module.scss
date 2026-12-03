@@ -1,0 +1,48 @@
+/* Rainbow glow band at the bottom edge of the footer. It stacks below the
+   footer copy: the box grows with the glow and lifts the copy, and collapses
+   back to 0 once the glow has retracted -- at rest the footer ends flush with
+   the legal row. */
+.layer {
+  --dia-glow-height: clamp(300px, 40vw, 580px);
+
+  pointer-events: none;
+
+  position: relative;
+  z-index: 0;
+
+  /* The upper blur is intentionally allowed to cross into the section above
+     the footer. The riser clips only its lower edge so the glow can breathe
+     upward without continuing past the page bottom. */
+  overflow: visible;
+
+  width: 100%;
+  height: 0;
+}
+
+.riser {
+  will-change: transform;
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform-origin: bottom;
+  transform: scaleY(0);
+
+  height: var(--dia-glow-height);
+
+  clip-path: inset(-240px 0 0 0);
+}
+
+.svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width <= 700px) {
+  .layer {
+    --dia-glow-height: clamp(220px, 70vw, 380px);
+  }
+}

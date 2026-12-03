@@ -1,0 +1,412 @@
+// Company interlude between the lineup cards and the optics panorama.
+// Pinned for a short run: one fact at a time, scrubbed by scroll. The title is
+// the chapter marker — "The original." answers 2019, "Still the leader." the
+// rest. Each fact gets a Hairline figure (public/hairline), its pointer played
+// by the scroll: 2019 opens the first pair's box, #1 lifts nine years from a
+// podium's top step, 700K fills a plinth with stacks of that same box.
+:where(.root):global(.why-section) {
+  --why-accent: var(--sweep-accent, #c7c7c7);
+
+  // The figure rides its own line at the display tier; the sentence it belongs
+  // to reads under it at the section-head tier. The globals' h3 step is
+  // !important, so the sentence tier is re-stated at matching strength where
+  // it is applied.
+  --why-fact-lead-size: clamp(56px, min(6.8vw, 9.6vh), 104px);
+  --why-fact-size: 36px;
+  --why-fact-leading: 42px;
+
+  position: relative;
+
+  height: calc(360 * var(--home-vh, 1dvh));
+  padding: 0;
+  border-bottom: 0;
+
+  background: var(--paper);
+}
+
+:where(.root) :global(.why-stage) {
+  position: sticky;
+  top: 0;
+
+  overflow: hidden;
+
+  // 上游用 --stage-h（手机端为工具条留出底部内边距）；站点舞台与 hero / lineup
+  // 一致用 100dvh（工具栏收起时随视口变高，模块始终满一屏）。
+  height: calc(100 * var(--home-vh, 1dvh));
+  min-height: 620px;
+}
+
+:where(.root) :global(.why-frame) {
+  will-change: transform, opacity;
+
+  display: grid;
+
+  // The plate leads this frame: the sentences take the narrower column so the
+  // drawing beside them gets the larger share of the width.
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 64px);
+
+  box-sizing: border-box;
+  height: calc(100 * var(--home-vh, 1dvh));
+  padding: clamp(104px, 15vh, 150px) 0 clamp(40px, 7vh, 72px);
+}
+
+:where(.root) :global(p) {
+  margin: 0;
+}
+
+// Title — the chapter marker runs the full frame and reads at the compact
+// page-title tier the section heads use. It stays static and unwrapped, so
+// the sentence reads as one line wherever the frame has room.
+:where(.root) :global(.why-title) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+
+  margin: 0;
+
+  font-size: var(--page-title-compact-size);
+  font-weight: 600;
+  line-height: var(--page-title-compact-leading);
+}
+
+// The shared page-title tier runs at 80px; this heading keeps the 48/52 scale
+// the knowledge and product heads use, so it needs to outrank that rule.
+:global(.home-2026):where(.root) :global(.why-title[data-page-title]) {
+  font-size: var(--page-title-compact-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--page-title-compact-leading) !important;
+}
+
+// Figure stage — the plate now spans the whole frame: the sentence column
+// reads over the drawing's open left side instead of beside it.
+:where(.root) :global(.why-stagebox) {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 0;
+}
+
+// Figures — one plate, three figures stacked in it.
+:where(.root) :global(.why-hairline) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+:where(.root) :global(.why-hl) {
+  // the 400 × 320 viewBox, as large as the band allows without crowding the
+  // sentence. The drawing sits well inside its viewBox, so its right margin is
+  // handed back as a negative inline margin below: the ink, not the box, ends
+  // on the frame's right edge.
+  --why-plate-w: min(78cqw, 90cqh);
+
+  // Empty right margin inside the drawing, as a fraction of the plate width:
+  // the three figures share one plinth, so one value fits them all.
+  --why-plate-pad-right: 0.172;
+  --hairline-stroke: 1.25;
+
+  // the scroll plays the pointer; a real one would fight it
+  pointer-events: none;
+
+  position: absolute;
+
+  // The plate seats above the band's centre line: 0.4 of the width is half of
+  // the 5:4 plate, so the rest of the top margin is the lift.
+  top: 50%;
+  right: 0;
+  left: 0;
+
+  aspect-ratio: 5 / 4;
+  width: var(--why-plate-w);
+  height: auto;
+  margin-top: calc(var(--why-plate-w) * -0.48);
+  margin-right: calc(var(--why-plate-w) * var(--why-plate-pad-right) * -1);
+  margin-left: auto;
+}
+
+// Two columns, scrubbed: on a short window the 90cqh cap left a small plate
+// pinned right, with a wide hole between it and the sentence. The ink spans
+// 0.122–0.716 of the plate width from its top (the lid at its highest, then
+// the plinth), and the plate seats 0.48 of its width above the band's centre,
+// so it can grow until the ink comes within 24px of the band's top edge. The
+// ink then centres in the space right of the sentence column, or ends on the
+// frame's right edge when it is wider than that space.
+@media (width >= 761px) and (prefers-reduced-motion: no-preference) {
+  :where(.root) :global(.why-hl) {
+    --why-plate-w: min(78cqw, calc((50cqh - 24px) / 0.358));
+    --why-col-end: calc((100cqw - clamp(24px, 4vw, 64px)) * 5.5 / 12);
+    --why-ink-w: calc(var(--why-plate-w) * (1 - 2 * var(--why-plate-pad-right)));
+
+    // The plate's own right-padding offset (the same product as the
+    // `margin-right` above), named so the `left` sum below stays on one line:
+    // stylelint forbids a line break after `*`.
+    --why-plate-inset: calc(var(--why-plate-w) * var(--why-plate-pad-right));
+
+    right: auto;
+    left: calc(min(var(--why-col-end) + (100cqw - var(--why-col-end) - var(--why-ink-w)) / 2, 100cqw - var(--why-ink-w)) - var(--why-plate-inset));
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+// What stands on each plinth: the timeline lifts and fades it through the
+// stage's --why-body-*, and leaves the plinth alone.
+:where(.root) :global(.why-hl [data-hl-body]) {
+  transform: translateY(calc(var(--why-body-y, 0) * 1px));
+  opacity: var(--why-body-alpha, 1);
+}
+
+// The three plinths are one size on the same pixels: while the timeline runs,
+// the first stands for all three and the other two are never painted.
+:where(.root):global(.why-section)[data-why-armed] :global(.why-hl ~ .why-hl [data-hl-plinth]) {
+  display: none;
+}
+
+:where(.root) :global(.why-figures) {
+  pointer-events: none;
+
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+
+  // The fact rides the middle band of the plate, beside the drawing.
+  align-self: center;
+
+  width: 100%;
+  margin-bottom: clamp(24px, 5vh, 56px);
+}
+
+:where(.root) :global(.why-figure) {
+  grid-area: 1 / 1;
+
+  // Tops flush: the sentence, and the source line under it, hold the same seat
+  // whichever fact is on screen, so the three never sit at different heights.
+  align-self: start;
+}
+
+// All three facts share one grid cell, so hiding the inactive ones is the
+// scrubbed timeline's job. Until that timeline arms (the first frame after
+// hydration), fall back to the first fact alone: never paint the stack.
+@media (prefers-reduced-motion: no-preference) {
+  :where(.root):global(.why-section):not([data-why-armed]) :global(.why-figure:not(:first-child)) {
+    visibility: hidden;
+  }
+}
+
+// The fact: the sentence in its own order — the words ahead of the figure, the
+// figure alone on its line, then the words after it. The box doubles as the
+// mask the pair reels through, so the padding keeps ascenders and descenders
+// clear of the clip and the negative margin hands that space back to layout.
+:where(.root) :global(.why-figure-title) {
+  overflow: hidden;
+  display: block;
+
+  width: 100%;
+  margin: 0 0 -0.14em -0.04em;
+  padding: 0.08em 0.06em 0.16em 0;
+
+  font-size: var(--why-fact-size);
+  font-weight: 600;
+  line-height: var(--why-fact-leading);
+  color: var(--ink);
+}
+
+:where(.root) :global(.why-figure-lead) {
+  display: block;
+
+  font-size: var(--why-fact-lead-size);
+
+  // The figure carries the extra weight; the sentence around it stays at the
+  // heading step, so the two tiers separate by size and weight together.
+  font-weight: 700;
+  line-height: 1.06;
+
+  // The figure holds one line at every width the frame allows.
+  white-space: nowrap;
+}
+
+:where(.root) :global(.why-figure-before) {
+  display: block;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+  font-size: var(--why-fact-size);
+  line-height: var(--why-fact-leading);
+}
+
+:where(.root) :global(.why-figure-tail) {
+  display: block;
+  margin-top: clamp(10px, 1.6vh, 18px);
+  font-size: var(--why-fact-size);
+  line-height: var(--why-fact-leading);
+}
+
+// The globals set every h3 to the 24/26 title step with !important; the
+// sentence outranks that step, so it is re-declared there too.
+:global(.home-2026):where(.root) :global(.why-figure-title) {
+  font-size: var(--why-fact-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--why-fact-leading) !important;
+}
+
+:where(.root) :global(.why-figure-text) {
+  will-change: transform;
+  display: block;
+}
+
+:where(.root) :global(.why-figure-note) {
+  // The source line, a step or two down from the sentence above it.
+  margin-top: clamp(20px, 3vh, 32px);
+
+  // !important: the shared `p` body rule in globals otherwise wins.
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: var(--muted);
+
+  opacity: 0.62;
+}
+
+:where(.root) :global(.why-figure-note:empty) {
+  display: none;
+}
+
+@media (width <= 760px) {
+  :where(.root):global(.why-section) {
+    // One size for the whole fact; the figure stands out by weight alone.
+    --why-fact-lead-size: var(--why-fact-size);
+    --why-fact-size: 24px;
+    --why-fact-leading: 30px;
+
+    height: calc(330 * var(--home-vh, 1dvh));
+  }
+
+  // Two-line rhythm on every fact: the datum and its qualifier ("Global #1.",
+  // "Nearly 700K", "2019") lead, the explanation follows on its own line.
+  :where(.root) :global(.why-figure-before),
+  :where(.root) :global(.why-figure-lead),
+  :where(.root) :global(.why-figure-tail) {
+    display: inline;
+    margin: 0;
+    line-height: var(--why-fact-leading);
+  }
+
+  :where(.root) :global(.why-figure-lead:first-child),
+  :where(.root) :global(.why-figure-tail) {
+    display: block;
+  }
+
+  :where(.root) :global(.why-figure-tail) {
+    text-wrap: balance;
+  }
+
+  // The source line footnotes the sentence directly above it.
+  :where(.root) :global(.why-figure-note) {
+    margin-top: 8px;
+  }
+
+  :where(.root) :global(.why-figure-before),
+  :where(.root) :global(.why-figure-tail) {
+    font-weight: 400;
+  }
+
+  :global(.home-2026):where(.root) :global(.why-title[data-page-title]) {
+    font-size: var(--page-title-size) !important;
+    line-height: var(--page-title-leading) !important;
+  }
+
+  :where(.root) :global(.why-stage) {
+    min-height: 560px;
+  }
+
+  // one column: title, figure, fact
+  :where(.root) :global(.why-frame) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: 96px 0 24px;
+  }
+
+  :where(.root) :global(.why-stagebox) {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 20px 0 12px;
+  }
+
+  // One column: the plate takes the full column again, so the drawing keeps
+  // its presence beside the stacked sentence.
+  :where(.root) :global(.why-hl) {
+    // The drawing only fills ~65% of its viewBox, so the plate overflows the
+    // column to bring the ink close to full width; centered by explicit margins
+    // because auto margins collapse once the box is wider than its container.
+    --why-plate-w: min(185cqw, 150cqh);
+
+    right: auto;
+
+    // Seat the larger plate lower so the ink centres between title and fact.
+    margin-top: calc(var(--why-plate-w) * -0.4);
+    margin-right: 0;
+    margin-left: calc((100cqw - var(--why-plate-w)) / 2);
+  }
+
+  :where(.root) :global(.why-figures) {
+    grid-row: 3;
+    margin-bottom: 24px;
+  }
+
+  // Nothing sits below the facts in one column, so they share the foot of
+  // their cell: the two-line facts keep to the bottom edge instead of
+  // leaving the tallest one's source line as an empty band beneath them.
+  :where(.root) :global(.why-figure) {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(.why-section) {
+    height: auto;
+  }
+
+  :where(.root) :global(.why-stage) {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+
+  :where(.root) :global(.why-frame) {
+    grid-template-rows: auto auto;
+    row-gap: 48px;
+    padding: 104px 0;
+  }
+
+  // Title across the top, then the facts down the left and the figures at rest
+  // down the right, below it.
+  :where(.root) :global(.why-stagebox) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  :where(.root) :global(.why-hairline) {
+    position: relative;
+    container-type: normal;
+    display: grid;
+    gap: 16px;
+  }
+
+  :where(.root) :global(.why-hl) {
+    position: relative;
+    top: auto;
+    width: 100%;
+
+    // At rest the plates stack in flow, so the bleed margin does not apply.
+    margin: 0;
+  }
+
+  :where(.root) :global(.why-figures) {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    align-self: start;
+  }
+}

@@ -1,0 +1,30 @@
+# Ignore artifacts:
+build
+coverage
+
+**/.git
+**/.svn
+**/.hg
+**/node_modules 
+**/dist
+**/public
+.next
+out
+dist
+
+*-lock.yaml
+*-lock.yml
+
+messages/*
+
+# 脚手架模板：模板文件单独格式化；vendor 进来的 skill 保持上游格式
+scaffold/vendor
+
+CHANGELOG.md
+
+# vendored skills keep upstream formatting
+.claude
+
+# 导出脚本生成，不参与格式化
+SCAFFOLD.md
+SCAFFOLD_VERSION.md

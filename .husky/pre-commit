@@ -1,0 +1,8 @@
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "test" ] || [ "$BRANCH" = "uat" ]; then
+  echo "Error: Direct commits to '$BRANCH' branch are not allowed."
+  echo "Please create a new branch and submit a Pull Request."
+  exit 1
+fi
+
+pnpm exec lint-staged

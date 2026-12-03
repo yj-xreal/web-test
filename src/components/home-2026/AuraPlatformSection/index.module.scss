@@ -1,0 +1,847 @@
+// 上游用 --stage-h（= 舞台视口高；手机端 100lvh）与 --content-h
+// （= 舞台内容高，手机端再减掉工具条的预留高）；站点舞台与 hero / lineup /
+// why / optics / scenes / aura-intro 一致用 100dvh（工具栏收起时随视口变高，
+// 模块始终满一屏）。本段 7 处引用按此折算：
+// 2 处 var(--stage-h)（基础规则）与 2 处（笔记本媒体查询里的 .aura-points-visual）
+// 按 100dvh，2 处 calc((var(--content-h) - 500px) * 16 / 9) 按 100dvh，
+// 1 处 min-height: var(--content-h) 按 100dvh。
+// Scoped styles retain source order and original selector specificity.
+:where(.root) :global(a) {
+  font: inherit;
+}
+
+:where(.root) :global(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) :global(p),
+:where(.root) :global(h1),
+:where(.root) :global(h2),
+:where(.root) :global(h3) {
+  margin: 0;
+}
+
+:where(.root) :global(p) {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.root) :global(.shell) {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+:where(.root):global(.section) {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.root) :global(h1) {
+  max-width: 700px;
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem);
+  font-weight: 560;
+  line-height: 0.91;
+}
+
+:where(.root) :global(h2) {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: 0.98;
+}
+
+:where(.root) :global(h3) {
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.12;
+}
+
+:where(.root) :global(.section-head) {
+  max-width: 860px;
+  margin-bottom: 48px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 760px;
+  margin-top: 22px;
+  font-size: 1.05rem;
+}
+
+:where(.root) :global(.btn-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.root) :global(.button) {
+  cursor: pointer;
+
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+
+  font-weight: 620;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+:where(.root) :global(.button.primary) {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.root) :global(.image-box) {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  min-height: 230px;
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--soft);
+}
+
+:where(.root) :global(.image-box > span) {
+  position: relative;
+
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+
+  background: var(--paper);
+}
+
+:where(.root):global(.aura-points-section) {
+  background: var(--paper);
+}
+
+:where(.root) :global(.aura-points-head) {
+  display: flex;
+  gap: 30px;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 42px;
+}
+
+:where(.root) :global(.aura-points-head .story-kicker) {
+  margin-bottom: 0;
+}
+
+:where(.root) :global(.aura-points-head h2) {
+  max-width: 650px;
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 64px 0;
+  }
+}
+
+:where(.root) :global(.aura-points-title-wrap) {
+  max-width: 900px;
+}
+
+:where(.root) :global(.aura-points-description) {
+  max-width: 900px;
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+:where(.root) :global(.aura-points-actions) {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 28px;
+}
+
+:where(.root) :global(.aura-points-actions p) {
+  max-width: 420px;
+  font-size: 0.86rem;
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.aura-points-head) {
+    display: block;
+  }
+
+  :where(.root) :global(.aura-points-head h2) {
+    margin-top: 18px;
+  }
+
+  :where(.root) :global(.aura-points-actions) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+:where(.root):global(.aura-points-section) {
+  background: #faf9f8;
+}
+
+:where(.root) :global(.aura-points-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: stretch;
+}
+
+:where(.root) :global(.aura-points-visual) {
+  overflow: hidden;
+  min-height: 720px;
+  background: #eee;
+}
+
+:where(.root) :global(.aura-points-visual img) {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+:where(.root) :global(.aura-points-content) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 0 8px;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-head) {
+  display: block;
+  margin-bottom: 38px;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-head h2) {
+  margin-top: 20px;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-actions) {
+  margin-top: auto;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-actions p) {
+  color: var(--muted);
+}
+
+@media (width <= 900px) {
+  :where(.root) :global(.aura-points-layout) {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  :where(.root) :global(.aura-points-visual) {
+    min-height: min(90vw, 620px);
+  }
+
+  :where(.root) :global(.aura-points-content) {
+    padding: 0;
+  }
+
+  :where(.root) :global(.aura-points-content .aura-points-actions) {
+    margin-top: 28px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.aura-points-visual) {
+    min-height: 110vw;
+  }
+
+  :where(.root) :global(.aura-points-content .aura-points-head h2) {
+    font-size: 12vw;
+  }
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.root) :global(h2) {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: 0.96;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:where(.root):global(.section) {
+  padding: 104px 0;
+}
+
+:where(.root) :global(.section-head) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+
+  max-width: none;
+  margin-bottom: 56px;
+}
+
+:where(.root) :global(.section-head h2) {
+  max-width: 680px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+:where(.root) :global(.button) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root) :global(.button) {
+  min-height: 42px;
+  font-size: 0.8125rem;
+}
+
+:where(.root) :global(.image-box > span) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+@media (width <= 900px) {
+  :where(.root):global(.section) {
+    padding: 82px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  :where(.root) :global(.section-head > p) {
+    max-width: 680px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 68px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+}
+
+:where(.root):global(.aura-points-section > .shell) {
+  width: min(1600px, calc(100vw - clamp(24px, 3vw, 48px)));
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.aura-points-section > .shell) {
+    width: calc(100vw - 24px);
+  }
+}
+
+:where(.root):global(.aura-points-section) {
+  isolation: isolate;
+  position: relative;
+  z-index: 2;
+
+  overflow: hidden;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+  min-height: calc(100 * var(--home-vh, 1dvh));
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+
+  color: #111;
+
+  background: #fff;
+}
+
+:where(.root):global(.aura-points-section::after) {
+  display: none;
+}
+
+:where(.root) :global(.aura-points-layout) {
+  display: block;
+}
+
+:where(.root) :global(.aura-points-visual) {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  aspect-ratio: auto;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+
+  background: #fff;
+}
+
+:where(.root) :global(.aura-points-visual video) {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  // Visible from the first paint (its poster is the clip's first frame),
+  // not only once the controller marks it active after hydration; only the
+  // fade-out at the end of the intro hides it.
+  opacity: 1;
+  object-fit: cover;
+  object-position: center;
+
+  transition: none;
+}
+
+:where(.root) :global(.aura-points-visual video.is-fading) {
+  transform: scale(1.02);
+  opacity: 0;
+  filter: blur(18px);
+  transition:
+    opacity 1s ease,
+    filter 1s ease,
+    transform 1s ease;
+}
+
+// The card slot sits in the content column between the copy and the topic
+// selector, so the three space out by plain margins. Its cards stack in it
+// and slide a full stage width per step; the section clips them. The
+// controller marks the direction on the section.
+:where(.root) :global(.aura-points-overlays) {
+  --aura-slide-distance: 100vw;
+  --aura-slide-dir: 1;
+  --aura-slide-duration: 0.6s;
+  --aura-slide-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  pointer-events: none;
+
+  position: relative;
+
+  aspect-ratio: 16 / 9;
+
+  // 16:9, as wide as the stage allows once the copy, selector and gaps
+  // (about 500px together) are taken out of its height.
+  width: min(70vw, 1120px, calc((calc(100 * var(--home-vh, 1dvh)) - 500px) * 16 / 9));
+  margin: 0 auto;
+}
+
+// Desktop: on a short window the one-screen fit above shrinks the card to a
+// thumbnail. Floor it at 840px wide (still within 70vw) and let the section
+// grow past one screen to hold it: the one-screen height only matters for the
+// intro film, which keeps its own one-screen box at the top, where it plays.
+@media (width >= 761px) {
+  :where(.root):global(.aura-points-section) {
+    height: auto;
+  }
+
+  // Once the section outgrows the screen, the card's foot is its last edge
+  // before the next section: give it a margin that reads as the section's end.
+  // (Scoped through the section so it outranks the base padding further down.)
+  :where(.root):global(.aura-points-section) :global(.aura-points-content) {
+    padding-bottom: clamp(56px, 9vh, 96px);
+  }
+
+  :where(.root) :global(.aura-points-overlays) {
+    width: min(70vw, 1120px, max(calc((calc(100 * var(--home-vh, 1dvh)) - 500px) * 16 / 9), 840px));
+  }
+
+  // The film covers the whole (possibly taller than one screen) section and
+  // scrolls with it; anchoring the crop to its foot keeps the figure standing
+  // on the section's bottom edge.
+  :where(.root) :global(.aura-points-visual video) {
+    object-position: center bottom;
+  }
+}
+
+// The topic selector stays hidden through the intro video and fades in with
+// the first card, on the same 0.35s curve; the controller sets the flag.
+:where(.root) :global(.aura-points-grid) {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+
+:where(.root):global(.aura-points-section[data-aura-intro-done]) :global(.aura-points-grid) {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+:where(.root):global(.aura-points-section[data-aura-slide='prev']) :global(.aura-points-overlays) {
+  --aura-slide-dir: -1;
+}
+
+/* One card per topic: the room photo, then the artwork on top of it at 60%
+   in normal mode and again at full strength in screen mode for the glow.
+   The card clips all three to its rounded frame and carries the slide. The
+   photo is a little wider than the frame so it can drift inside it, which
+   gives the switch its parallax, without exposing an edge. */
+:where(.root) :global(.aura-points-card) {
+  --aura-card-radius: clamp(14px, 1.8vw, 28px);
+
+  will-change: transform;
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  // Gives the photo's drift a unit relative to this card's width.
+  container-type: inline-size;
+
+  visibility: hidden;
+  clip-path: inset(0 round var(--aura-card-radius));
+}
+
+:where(.root) :global(.aura-points-card img) {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+:where(.root) :global(.aura-points-card-base) {
+  // How far the photo drifts inside the frame on a switch (parallax depth).
+  // It overhangs the frame by this much on each side; cover crops the
+  // matching sliver off its top and bottom.
+  --aura-base-drift: 20cqw;
+
+  will-change: transform;
+  inset: 0 auto 0 calc(var(--aura-base-drift) * -1);
+  width: calc(100% + var(--aura-base-drift) * 2);
+}
+
+:where(.root) :global(.aura-points-card-normal) {
+  opacity: 0.6;
+}
+
+:where(.root) :global(.aura-points-card-screen) {
+  mix-blend-mode: screen;
+}
+
+:where(.root) :global(.aura-points-card.is-current) {
+  z-index: 2;
+}
+
+:where(.root) :global(.aura-points-card.is-visible) {
+  visibility: visible;
+}
+
+/* The card slides the full stage width; the photo inside drifts against
+   that motion, so it travels a little less than the artwork above it and
+   reads as the deeper layer. No fades on a switch. */
+:where(.root) :global(.aura-points-card.is-entering),
+:where(.root) :global(.aura-points-card.is-manual-entering) {
+  animation: aura-points-card-slide-in var(--aura-slide-duration) var(--aura-slide-ease) both;
+}
+
+:where(.root) :global(.aura-points-card.is-entering .aura-points-card-base),
+:where(.root) :global(.aura-points-card.is-manual-entering .aura-points-card-base) {
+  animation: aura-points-base-drift-in var(--aura-slide-duration) var(--aura-slide-ease) both;
+}
+
+:where(.root) :global(.aura-points-card.is-leaving) {
+  visibility: visible;
+  animation: aura-points-card-slide-out var(--aura-slide-duration) var(--aura-slide-ease) both;
+}
+
+:where(.root) :global(.aura-points-card.is-leaving .aura-points-card-base) {
+  animation: aura-points-base-drift-out var(--aura-slide-duration) var(--aura-slide-ease) both;
+}
+
+// The first reveal runs alongside the intro video's 1s blur-out: the card
+// fades in while its layers sharpen. The blur sits on the images, not the
+// card, so the screen-blended layer keeps blending with the page behind it.
+:where(.root) :global(.aura-points-card.is-fade-entering) {
+  animation: aura-points-card-fade 1s ease both;
+}
+
+:where(.root) :global(.aura-points-card.is-fade-entering img) {
+  animation: aura-points-card-unblur 1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root) :global(.aura-points-card.is-entering),
+  :where(.root) :global(.aura-points-card.is-manual-entering),
+  :where(.root) :global(.aura-points-card.is-leaving),
+  :where(.root) :global(.aura-points-card .aura-points-card-base),
+  :where(.root) :global(.aura-points-card.is-fade-entering img) {
+    animation: none;
+  }
+
+  :where(.root) :global(.aura-points-card.is-leaving) {
+    visibility: hidden;
+  }
+}
+
+:where(.root) :global(.aura-points-content) {
+  position: relative;
+  z-index: 2;
+
+  justify-content: center;
+
+  width: 100%;
+  min-height: calc(100 * var(--home-vh, 1dvh));
+  margin: 0 auto;
+  padding: 104px 0 clamp(24px, 3.5vh, 40px);
+
+  color: #fff;
+}
+
+:where(.root) :global(.aura-points-content h2) {
+  color: #111;
+}
+
+:where(.root) :global(.aura-points-content .story-kicker),
+:where(.root) :global(.aura-points-content .aura-points-description) {
+  color: #111;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-actions p) {
+  color: rgb(255 255 255 / 78%);
+}
+
+:where(.root) :global(.aura-points-content .button) {
+  border-color: #fff;
+  color: #fff;
+}
+
+:where(.root) :global(.aura-points-content .button.primary) {
+  color: #111;
+  background: #fff;
+}
+
+// Copy, selector and card stack as one group, centred in the stage.
+:where(.root) :global(.aura-points-content) {
+  --aura-gap-copy: clamp(40px, 6vh, 64px);
+  --aura-gap-nav: clamp(28px, 4vh, 44px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-head) {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 var(--aura-gap-copy);
+  text-align: center;
+}
+
+// The selector sits between the copy and the card, in the flow. Outranks
+// the shared absolute bottom anchor in StepNavigator.
+.root:global(.aura-points-section) :global(.aura-points-grid[data-step-navigator]) {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 auto var(--aura-gap-nav) !important;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-title-wrap) {
+  width: 100%;
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-head h2) {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-description) {
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+:where(.root) :global(.aura-points-content .aura-points-actions) {
+  display: none;
+}
+
+@media (width <= 700px) {
+  // Phones: the section is as tall as its content instead of one fixed
+  // viewport, so a short stack of copy, card and selector no longer leaves a
+  // blank band. The video still fills whatever height results.
+  :where(.root):global(.aura-points-section) {
+    height: auto;
+    min-height: 0;
+  }
+
+  :where(.root) :global(.aura-points-content) {
+    --aura-gap-copy: 40px;
+    --aura-gap-nav: 24px;
+
+    min-height: auto;
+    padding: 70px 0;
+  }
+
+  // Phones: a 4:3 card on the same 12px gutters as the floating nav bar
+  // (`--nav-shell-gutter` in Header.module.scss), so their edges line up.
+  :where(.root) :global(.aura-points-overlays) {
+    aspect-ratio: 4 / 3;
+    width: calc(100vw - 24px);
+  }
+
+  // The 16:9 artwork sits inside the 4:3 card at about 90% of its width
+  // instead of filling it, so nothing is cropped and the room photo frames
+  // it on every side. Two classes so it outranks the shared
+  // `.aura-points-card img` fill above.
+  :where(.root) :global(.aura-points-card .aura-points-card-normal),
+  :where(.root) :global(.aura-points-card .aura-points-card-screen) {
+    inset: 0;
+
+    width: 90%;
+    height: 90%;
+    margin: auto;
+
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(.aura-points-section) {
+    margin-top: 0;
+  }
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+:where(.root) :global(h2),
+:where(.root) :global(.section-head h2),
+:where(.root) :global(.aura-points-head h2) {
+  font-size: var(--type-heading) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.button) {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+// Keep keyframes and animation declarations in the same CSS Modules scope.
+@keyframes aura-points-card-slide-in {
+  from {
+    transform: translateX(calc(var(--aura-slide-distance) * var(--aura-slide-dir)));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes aura-points-card-slide-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(var(--aura-slide-distance) * var(--aura-slide-dir) * -1));
+  }
+}
+
+@keyframes aura-points-base-drift-in {
+  from {
+    transform: translateX(calc(var(--aura-base-drift) * var(--aura-slide-dir) * -1));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes aura-points-base-drift-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(var(--aura-base-drift) * var(--aura-slide-dir)));
+  }
+}
+
+@keyframes aura-points-card-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aura-points-card-unblur {
+  from {
+    filter: blur(18px);
+  }
+
+  to {
+    filter: none;
+  }
+}

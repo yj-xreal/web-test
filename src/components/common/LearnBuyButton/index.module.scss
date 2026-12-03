@@ -1,0 +1,60 @@
+.glowWrapper {
+  position: relative;
+  display: inline-flex;
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-radius: 999px;
+}
+
+.btnContent {
+  cursor: pointer;
+
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 126px;
+  height: 38px;
+  padding: 0 20px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #000000;
+  white-space: nowrap;
+
+  transition: all 0.3s ease;
+
+  @media screen and (width <= 1000px) {
+    min-width: 108px;
+    height: 36px;
+  }
+}
+
+.btnText {
+  line-height: 1;
+}
+
+.arrowSvg {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+}
+
+.btnMore {
+  .arrowSvg {
+    right: 15px;
+  }
+}
+
+.btnBuy {
+  .arrowSvg {
+    right: 17px;
+  }
+}

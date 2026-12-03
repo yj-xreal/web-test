@@ -1,0 +1,1557 @@
+// Scoped styles retain source order and original selector specificity.
+:where(.root) :global(a) {
+  font: inherit;
+}
+
+:where(.root) :global(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) :global(p),
+:where(.root) :global(h1),
+:where(.root) :global(h2),
+:where(.root) :global(h3) {
+  margin: 0;
+}
+
+:where(.root) :global(p) {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.root) :global(.shell) {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+:where(.root):global(.section) {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.root) :global(.immersive-stage) {
+  touch-action: pan-y;
+}
+
+:where(.root) :global(h1) {
+  max-width: 700px;
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem);
+  font-weight: 560;
+  line-height: 0.91;
+}
+
+:where(.root) :global(h2) {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: 0.98;
+}
+
+:where(.root) :global(h3) {
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.12;
+}
+
+:where(.root) :global(.section-head) {
+  max-width: 860px;
+  margin-bottom: 48px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 760px;
+  margin-top: 22px;
+  font-size: 1.05rem;
+}
+
+:where(.root) :global(.btn-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.root) :global(.button) {
+  cursor: pointer;
+
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+
+  font-weight: 620;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+:where(.root) :global(.button.primary) {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.root) :global(.image-box) {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  min-height: 230px;
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--soft);
+}
+
+:where(.root) :global(.image-box > span) {
+  position: relative;
+
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+
+  background: var(--paper);
+}
+
+:where(.root):global(.immersive-hero) {
+  position: relative;
+
+  overflow: hidden;
+
+  // dvh：iOS 工具栏收起后视口变高，舞台跟着长，始终恰好一屏（svh 会矮一截）。
+  min-height: calc(100 * var(--home-vh, 1dvh));
+
+  color: #fff;
+
+  background: #030303;
+}
+
+:where(.root):global(.immersive-hero::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(180deg, rgb(0 0 0 / 18%) 0%, rgb(0 0 0 / 5%) 42%, rgb(0 0 0 / 78%) 100%);
+}
+
+:where(.root) :global(.immersive-media),
+:where(.root) :global(.immersive-slide) {
+  position: absolute;
+  inset: 0;
+}
+
+:where(.root) :global(.immersive-slide) {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.55s ease,
+    visibility 0.55s;
+}
+
+:where(.root) :global(.immersive-slide.is-active) {
+  visibility: visible;
+  opacity: 1;
+}
+
+:where(.root) :global(.immersive-slide video),
+:where(.root) :global(.immersive-slide img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.root) :global(.immersive-slide picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.root) :global(.immersive-copy) {
+  position: absolute;
+  z-index: 2;
+  top: 38%;
+  left: 28.8%;
+
+  width: min(540px, 42vw);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+:where(.root) :global(.immersive-copy.is-changing) {
+  transform: translateY(12px);
+  opacity: 0;
+}
+
+:where(.root) :global(.immersive-copy h1) {
+  max-width: 740px;
+
+  font-size: clamp(3.6rem, 6vw, 5.9rem);
+  font-weight: 700;
+  line-height: 0.91;
+  color: #fff;
+}
+
+:where(.root) :global(.immersive-copy p) {
+  max-width: 320px;
+  margin: 24px 0 35px;
+
+  font-size: 13px;
+  line-height: 1.3;
+  color: rgb(255 255 255 / 72%);
+}
+
+.root :global(.immersive-copy h1).copyTitleEmpty {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: calc(var(--hero-title-leading) * 2) !important;
+}
+
+.root :global(.immersive-copy > p).copyDescriptionEmpty {
+  min-block-size: calc(clamp(19px, 2.67vh, 24px) * 1.42 * 2) !important;
+}
+
+.copyDescriptionPlaceholderLine {
+  display: block;
+  min-block-size: calc(clamp(19px, 2.67vh, 24px) * 1.42);
+}
+
+:where(.root) :global(.immersive-controls) {
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+
+:where(.root) :global(.immersive-arrow) {
+  pointer-events: auto;
+  cursor: pointer;
+
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+
+  font-size: 21px;
+  color: #fff;
+
+  background: rgb(0 0 0 / 15%);
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+:where(.root) :global(.immersive-arrow:hover) {
+  color: #111;
+  background: #fff;
+}
+
+:where(.root) :global(.immersive-prev) {
+  left: 3.5vw;
+}
+
+:where(.root) :global(.immersive-dots) {
+  pointer-events: auto;
+
+  position: absolute;
+  bottom: calc(3.3 * var(--home-vh, 1dvh));
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 7px;
+  align-items: center;
+
+  height: 15px;
+  padding: 0 6.5px;
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 13%);
+}
+
+:where(.root) :global(.immersive-dot) {
+  cursor: pointer;
+
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 45%);
+
+  transition:
+    width 0.25s,
+    background 0.25s;
+}
+
+:where(.root) :global(.immersive-dot.is-active) {
+  width: 25px;
+  background: #fff;
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 64px 0;
+  }
+}
+
+@media (width <= 700px) {
+  :where(.root):global(.immersive-hero) {
+    min-height: 820px;
+  }
+
+  :where(.root) :global(.immersive-arrow) {
+    display: none;
+  }
+
+  :where(.root) :global(.immersive-copy) {
+    top: 42%;
+    left: 5vw;
+    width: 90%;
+  }
+
+  :where(.root) :global(.immersive-copy h1) {
+    font-size: 14.5vw;
+  }
+
+  :where(.root) :global(.immersive-copy p) {
+    width: min(300px, 84vw);
+    margin: 18px 0 24px;
+  }
+
+  .root :global(.immersive-copy h1).copyTitleEmpty {
+    min-block-size: calc(53px * 4) !important;
+  }
+
+  .root :global(.immersive-copy > p).copyDescriptionEmpty {
+    min-block-size: calc(24px * 2) !important;
+  }
+
+  :where(.root) :global(.immersive-dots) {
+    bottom: calc(2.4 * var(--home-vh, 1dvh));
+  }
+}
+
+:where(.root):global(.immersive-hero) {
+  overflow: visible;
+  height: calc(250 * var(--home-vh, 1dvh));
+  min-height: 900px;
+  background: var(--mid);
+}
+
+:where(.root):global(.immersive-hero::after) {
+  display: none;
+}
+
+:where(.root) :global(.immersive-stage) {
+  position: sticky;
+  top: 0;
+
+  overflow: hidden;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+
+  perspective: 1000px;
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-stage::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(180deg, rgb(0 0 0 / 18%) 0%, rgb(0 0 0 / 5%) 42%, rgb(0 0 0 / 78%) 100%);
+}
+
+:where(.root) :global(.immersive-video-frame) {
+  will-change: transform, left, top, width, height;
+
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+
+  overflow: hidden;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-video-frame .immersive-media) {
+  position: absolute;
+  inset: 0;
+}
+
+:where(.root) :global(.immersive-copy),
+:where(.root) :global(.immersive-controls) {
+  will-change: opacity, transform;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(.immersive-hero) {
+    height: calc(180 * var(--home-vh, 1dvh));
+    min-height: 820px;
+  }
+
+  :where(.root) :global(.immersive-stage) {
+    height: calc(100 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.immersive-video-frame) {
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(.immersive-hero) {
+    height: auto;
+    min-height: 820px;
+  }
+
+  :where(.root) :global(.immersive-stage) {
+    position: relative;
+    height: 820px;
+  }
+
+  :where(.root) :global(.immersive-video-frame) {
+    inset: 0 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+  }
+}
+
+:where(.root):global(.immersive-hero) {
+  height: calc(250 * var(--home-vh, 1dvh));
+  min-height: 900px;
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-stage) {
+  position: relative;
+
+  overflow: visible;
+
+  height: 100%;
+
+  perspective: none;
+  background: transparent;
+}
+
+:where(.root) :global(.immersive-stage::after) {
+  display: none;
+}
+
+:where(.root) :global(.immersive-video-frame) {
+  will-change: transform;
+
+  position: absolute;
+  z-index: 1;
+
+  /* A 16:9 box that covers the media stage and stays centred on it. The
+     compact screen it animates to is also 16:9, so the whole move is a
+     uniform transform: scale() with no layout change to score. */
+  top: calc(50% - max(50%, 28.125vw));
+  left: calc(50% - max(50%, 88.8889 * var(--home-vh, 1dvh)));
+  transform-origin: 50% 100%;
+
+  overflow: hidden;
+
+  width: max(100%, 177.7778 * var(--home-vh, 1dvh));
+  height: max(calc(100 * var(--home-vh, 1dvh)), 56.25vw);
+  border-radius: 0;
+
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-video-frame::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: radial-gradient(circle at 30% 45%, transparent 0, rgb(0 0 0 / 52%) 55%, rgb(0 0 0 / 94%) 100%);
+}
+
+:where(.root) :global(.immersive-video-frame .immersive-media) {
+  z-index: 0;
+}
+
+:where(.root) :global(.immersive-copy) {
+  will-change: opacity, transform;
+
+  position: fixed;
+  z-index: 3;
+  top: calc(38 * var(--home-vh, 1dvh));
+  left: auto;
+
+  width: 460px;
+  margin-left: 28.8%;
+}
+
+:where(.root) :global(.immersive-controls) {
+  will-change: opacity;
+
+  position: fixed;
+  z-index: 5;
+
+  /* 上游为 inset: 0 0 auto + height: var(--stage-h)（手机端 100lvh，为工具条
+     留空间）；站点舞台统一 100dvh（工具栏收起时随视口变高，模块始终满一屏），
+     使箭头的 top: 50% 仍以首屏舞台为基准垂直居中。 */
+  inset: 0 0 auto;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+}
+
+:where(.root) :global(.immersive-assembly) {
+  height: calc(500 * var(--home-vh, 1dvh));
+  background: #000;
+}
+
+:where(.root) :global(.immersive-assembly-stage) {
+  position: sticky;
+  top: 0;
+
+  overflow: hidden;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+
+  background: #000;
+}
+
+:where(.root) :global(.immersive-assembly-video) {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+:where(.root) :global(.immersive-assembly-screen) {
+  will-change: transform, opacity, filter;
+
+  position: absolute;
+  z-index: 2;
+  top: calc(22 * var(--home-vh, 1dvh));
+  left: 11vw;
+  transform-origin: 50% 100%;
+
+  overflow: hidden;
+
+  width: 78vw;
+  height: calc(78vw * 9 / 21);
+  border-radius: 20px;
+
+  visibility: hidden;
+  opacity: 0;
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-assembly-screen video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.root) :global(.immersive-assembly-screen::after) {
+  display: none;
+}
+
+:where(.root) :global(.immersive-assembly-screen span) {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 14px;
+
+  font:
+    9px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: #fff;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(.immersive-hero) {
+    height: calc(110 * var(--home-vh, 1dvh));
+    min-height: 820px;
+  }
+
+  :where(.root) :global(.immersive-stage) {
+    height: 100%;
+  }
+
+  :where(.root) :global(.immersive-copy) {
+    top: calc(42 * var(--home-vh, 1dvh));
+    left: auto;
+    width: 90%;
+    margin-left: 5vw;
+  }
+
+  :where(.root) :global(.immersive-assembly) {
+    height: calc(220 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.immersive-assembly-screen) {
+    top: calc(26 * var(--home-vh, 1dvh));
+    left: 5vw;
+    width: 90vw;
+    height: calc(90vw * 9 / 21);
+  }
+
+  :where(.root) :global(.immersive-assembly-screen span) {
+    right: 12px;
+    bottom: 10px;
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(.immersive-hero) {
+    height: calc(100 * var(--home-vh, 1dvh));
+    min-height: 820px;
+  }
+
+  :where(.root) :global(.immersive-video-frame) {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    opacity: 1 !important;
+  }
+
+  :where(.root) :global(.immersive-copy),
+  :where(.root) :global(.immersive-controls) {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  :where(.root) :global(.immersive-assembly) {
+    height: calc(100 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.immersive-assembly-stage) {
+    position: relative;
+  }
+
+  :where(.root) :global(.immersive-assembly-video) {
+    display: none;
+  }
+
+  :where(.root) :global(.immersive-assembly-screen) {
+    transform: none !important;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+:where(.root) :global(.gradient-line) {
+  --bg-progress: 30;
+
+  /* 标题永远是最终色；首帧就画成白字，不再依赖 JS 回填 --color-final。 */
+  --color-final: #fff;
+
+  display: block;
+
+  color: transparent;
+
+  /* 常驻可见 + 高光带掠过：渐变主体就是最终色，只有一条窄高光带。
+     background-size 350% 时可见窗口只占渐变的中间 28.6%，随 --bg-progress
+     从高光带右侧（30）滑到左侧（100）——两端窗口里都只有最终色，所以扫光的
+     起点/终点都是完整可读的白字，中间过程才是高光划过。 */
+  background-image: linear-gradient(
+    90deg,
+    var(--color-final) 0%,
+    var(--color-final) 43%,
+    var(--sweep-accent) 45%,
+    var(--color-final) 47%,
+    var(--color-final) 100%
+  );
+  background-repeat: no-repeat;
+  background-position-x: calc((100 - var(--bg-progress)) * 1%);
+  background-clip: text;
+  background-size: 350% 100%;
+}
+
+:where(.root) :global(.immersive-hero-media) {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+
+  overflow: hidden;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+
+  background: transparent;
+}
+
+:where(.root) :global(.immersive-transition-cap) {
+  will-change: height, opacity;
+
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+
+  overflow: hidden;
+
+  width: 100%;
+  height: 65vh;
+
+  visibility: hidden;
+  opacity: 0;
+
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+}
+
+:where(.root) :global(.immersive-transition-backdrop) {
+  will-change: transform;
+
+  position: absolute;
+  top: -7vh;
+  left: -7vw;
+  transform: scale(1.08);
+
+  width: 114vw;
+  height: 114vh;
+
+  object-fit: cover;
+  filter: blur(46px) saturate(1.18) brightness(0.68);
+}
+
+:where(.root) :global(.immersive-video-frame) {
+  will-change: left, top, width, height, transform;
+
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+
+  overflow: hidden;
+
+  width: 100%;
+  height: 100%;
+
+  backface-visibility: hidden;
+  background: #030303;
+}
+
+:where(.root) :global(.immersive-video-frame::after) {
+  display: none;
+}
+
+:where(.root) :global(.immersive-slide::after) {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 6%) 38%, rgb(0 0 0 / 49%) 100%);
+}
+
+:where(.root) :global(.immersive-copy) {
+  top: calc(38 * var(--home-vh, 1dvh));
+  width: min(720px, 65vw);
+}
+
+:where(.root) :global(.immersive-copy > p) {
+  width: 320px;
+}
+
+:where(.root) :global(.immersive-assembly-screen) {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+:where(.root) :global(.immersive-controls) {
+  position: fixed;
+}
+
+@media (width <= 700px) {
+  :where(.root) :global(.immersive-copy) {
+    top: calc(38 * var(--home-vh, 1dvh));
+    width: 90%;
+    margin-left: 5vw;
+  }
+
+  :where(.root) :global(.immersive-copy h1) {
+    font-size: 12.5vw;
+  }
+
+  :where(.root) :global(.immersive-copy > p) {
+    width: min(300px, 84vw);
+    margin: 18px 0 24px;
+  }
+
+  :where(.root) :global(.immersive-arrow) {
+    display: grid;
+  }
+
+  :where(.root) :global(.immersive-controls) {
+    position: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root) :global(.gradient-line) {
+    --bg-progress: 100;
+  }
+
+  :where(.root) :global(.immersive-hero-media) {
+    position: sticky;
+    z-index: 0;
+    inset: auto;
+
+    height: calc(100 * var(--home-vh, 1dvh));
+    margin-bottom: calc(-100 * var(--home-vh, 1dvh));
+
+    background: #030303;
+  }
+}
+
+:where(.root):global(.immersive-hero) {
+  height: calc(580 * var(--home-vh, 1dvh));
+}
+
+:where(.root) :global(.immersive-assembly) {
+  pointer-events: none;
+
+  position: absolute;
+  top: calc(100 * var(--home-vh, 1dvh));
+  left: 0;
+
+  width: 100%;
+  height: calc(320 * var(--home-vh, 1dvh));
+
+  background: transparent;
+}
+
+:where(.root) :global(.immersive-transition-cap),
+:where(.root) :global(.immersive-transition-backdrop) {
+  display: none !important;
+}
+
+:where(.root) :global(.immersive-assembly-stage) {
+  will-change: opacity;
+
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+
+  overflow: hidden;
+
+  width: 100%;
+  height: calc(100 * var(--home-vh, 1dvh));
+
+  visibility: hidden;
+  opacity: 0;
+  background: #000;
+}
+
+:where(.root) :global(.immersive-assembly-video) {
+  will-change: opacity, transform;
+
+  width: 100%;
+  height: 100%;
+
+  visibility: hidden;
+  opacity: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+:where(.root):global(.immersive-hero ~ section) {
+  isolation: isolate;
+  position: relative;
+  z-index: 10;
+}
+
+:where(.root):global(.immersive-hero ~ section.section) {
+  background: var(--paper);
+}
+
+:where(.root) :global(.immersive-copy) {
+  --hero-copy-follow-y: 0px;
+
+  translate: 0 var(--hero-copy-follow-y);
+}
+
+/* 文案随 SSR 一起绘制（首帧即可见、可作为 LCP 元素），所以这里没有从
+   opacity: 0 起步的隐藏态。出场只靠 transform：各段从 26px 的下方位移归位，
+   标题的扫光另行由 --bg-progress 驱动（见 .gradient-line）。 */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.root) :global(.immersive-copy > h1),
+  :where(.root) :global(.immersive-copy > p),
+  :where(.root) :global(.immersive-copy > [data-hero-actions]) {
+    will-change: transform;
+    transform: translateY(26px);
+  }
+}
+
+:where(.root) :global(.immersive-sequence-mask) {
+  pointer-events: none;
+  will-change: opacity;
+
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+
+  visibility: hidden;
+  opacity: 0;
+  background: rgb(0 0 0 / 50%);
+}
+
+:where(.root) :global(.immersive-hero-blur) {
+  pointer-events: none;
+  will-change: backdrop-filter;
+
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+
+  opacity: 1;
+  background: transparent;
+  backdrop-filter: blur(0);
+}
+
+:where(.root) :global(.immersive-assembly-screen) {
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 20px;
+  background: transparent;
+}
+
+:where(.root) :global(.immersive-assembly-screen-content) {
+  will-change: transform;
+
+  position: absolute;
+  inset: 0;
+
+  overflow: visible;
+
+  border-radius: inherit;
+}
+
+:where(.root) :global(.immersive-assembly-screen-content > video),
+:where(.root) :global(.immersive-assembly-screen-content > img) {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+
+  visibility: hidden;
+  opacity: 0;
+  object-fit: cover;
+}
+
+:where(.root) :global(.immersive-assembly-screen-content > video.is-active),
+:where(.root) :global(.immersive-assembly-screen-content > img.is-active) {
+  visibility: visible;
+  opacity: 1;
+}
+
+:where(.root) :global(.immersive-assembly-three-screen) {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 0;
+  top: -42%;
+  left: -32%;
+
+  display: block;
+
+  width: 164%;
+  height: 184%;
+
+  opacity: 0;
+
+  transition: opacity 0.16s linear;
+}
+
+:where(.root) :global(.immersive-assembly-screen.is-three-screen-ready .immersive-assembly-three-screen) {
+  opacity: 1;
+}
+
+:where(.root) :global(.immersive-assembly-screen.is-three-screen-ready .immersive-assembly-screen-content > video),
+:where(.root) :global(.immersive-assembly-screen.is-three-screen-ready .immersive-assembly-screen-content > img) {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+:where(.root) :global(.immersive-assembly-screen::after) {
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 20px;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(.immersive-hero) {
+    height: calc(520 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.immersive-assembly) {
+    top: calc(100 * var(--home-vh, 1dvh));
+    height: calc(260 * var(--home-vh, 1dvh));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(.immersive-hero) {
+    height: calc(100 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.immersive-assembly) {
+    display: none;
+  }
+
+  :where(.root) :global(.immersive-assembly-stage) {
+    position: relative;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  :where(.root) :global(.immersive-copy) {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  :where(.root) :global(.immersive-sequence-mask) {
+    display: none;
+  }
+}
+
+:where(.root) :global(.immersive-slide::after) {
+  display: none;
+}
+
+:where(.root) :global(.immersive-dots) {
+  gap: 8px;
+  height: 20px;
+  padding: 0 10px;
+}
+
+:where(.root) :global(.immersive-dot) {
+  width: 8px;
+  height: 8px;
+}
+
+:where(.root) :global(.immersive-dot.is-active) {
+  width: 32px;
+}
+
+:where(.root) :global(.immersive-arrow) {
+  top: auto;
+  bottom: calc(3.3 * var(--home-vh, 1dvh));
+  transform: none;
+
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 50%;
+
+  font-size: 0 !important;
+  line-height: 0;
+  color: transparent;
+
+  background: rgb(0 0 0 / 12%);
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+:where(.root) :global(.immersive-arrow::before) {
+  content: '';
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+
+  display: block;
+
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid rgb(255 255 255 / 90%);
+  border-right: 1.5px solid rgb(255 255 255 / 90%);
+}
+
+:where(.root) :global(.immersive-arrow:hover),
+:where(.root) :global(.immersive-arrow:focus-visible) {
+  transform: translateY(-2px);
+  border-color: #fff;
+  background: rgb(255 255 255 / 16%);
+}
+
+:where(.root) :global(.immersive-prev) {
+  right: calc(3.5vw + 48px);
+  left: auto;
+}
+
+:where(.root) :global(.immersive-next) {
+  right: 3.5vw;
+}
+
+:where(.root) :global(.immersive-prev::before) {
+  left: calc(50% + 2px);
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+:where(.root) :global(.immersive-next::before) {
+  left: calc(50% - 2px);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.root) :global(h2) {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: 0.96;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:where(.root):global(.section) {
+  padding: 104px 0;
+}
+
+:where(.root) :global(.section-head) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+
+  max-width: none;
+  margin-bottom: 56px;
+}
+
+:where(.root) :global(.section-head h2) {
+  max-width: 680px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+:where(.root) :global(.button) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root) :global(.button) {
+  min-height: 42px;
+  font-size: 0.8125rem;
+}
+
+:where(.root) :global(.image-box > span) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+:where(.root) :global(.immersive-copy h1) {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.root) :global(.immersive-copy p) {
+  max-width: 360px;
+  margin: 24px 0 34px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+@media (width <= 900px) {
+  :where(.root):global(.section) {
+    padding: 82px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  :where(.root) :global(.section-head > p) {
+    max-width: 680px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 68px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+}
+
+:where(.root) :global(.immersive-copy) {
+  top: calc(34 * var(--home-vh, 1dvh));
+  transition: opacity 0.3s ease;
+}
+
+:where(.root) :global(.immersive-assembly-screen) {
+  height: calc(78vw * 9 / 16);
+}
+
+@media (width <= 700px) {
+  :where(.root) :global(.immersive-assembly-screen) {
+    height: calc(90vw * 9 / 16);
+  }
+}
+
+:where(.root) :global(.immersive-dots) {
+  --indicator-surface: rgb(17 17 17 / 8%);
+  --indicator-idle: rgb(17 17 17 / 28%);
+  --indicator-active: #111;
+
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  width: max-content;
+  height: 20px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--indicator-surface);
+}
+
+:where(.root) :global(.immersive-dot) {
+  cursor: pointer;
+
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--indicator-idle);
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+:where(.root) :global(.immersive-dot.is-active) {
+  width: 32px;
+  border-radius: 999px;
+  background: var(--indicator-active);
+}
+
+:where(.root) :global(.immersive-dot:hover) {
+  transform: scale(1.15);
+  background: rgb(17 17 17 / 60%);
+}
+
+:where(.root) :global(.immersive-dot:focus-visible) {
+  transform: scale(1.15);
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+:where(.root) :global(.immersive-copy > p) {
+  width: min(420px, 90vw) !important;
+  max-width: 420px !important;
+  font-size: 18px !important;
+  color: rgb(255 255 255 / 100%) !important;
+}
+
+:where(.root) :global(.immersive-copy) {
+  right: 0 !important;
+  left: 0 !important;
+
+  margin-right: auto !important;
+  margin-left: auto !important;
+
+  text-align: center !important;
+}
+
+:where(.root) :global(.immersive-copy > p) {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* The CMS button is a block-level pill; flex keeps it at content width and
+   centred, so the hover/click target is the pill itself, not the whole row. */
+:where(.root) [data-hero-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phones: the same compact pair as the product lineup cards (32px / 12px),
+   so the two button rows read as one size. */
+@media (width <= 700px) {
+  :where(.root) [data-hero-actions] {
+    gap: 8px;
+  }
+
+  :where(.root) [data-hero-actions] a {
+    min-width: 0;
+    height: 32px;
+    padding: 0 22px;
+    font-size: 12px;
+  }
+
+  :where(.root) [data-hero-actions] a > :last-child {
+    right: 12px;
+  }
+}
+
+@media (width <= 700px) {
+  :where(.root) :global(.immersive-copy > p) {
+    width: min(320px, 84vw) !important;
+    max-width: 320px !important;
+  }
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+/* 字号与行高都来自 home.css 的 vh 驱动 token（短屏按比例缩），别再写回 130px。 */
+.root :global(.immersive-copy h1) {
+  font-size: var(--hero-title-size) !important;
+  font-weight: 700 !important;
+  line-height: var(--hero-title-leading) !important;
+}
+
+.root :global(.immersive-copy > p) {
+  width: min(620px, 90vw) !important;
+  max-width: 620px !important;
+
+  /* One step above the section copy, and down with the window height on
+     short desktop windows (full 24px from 900px of height up). */
+  font-size: clamp(19px, calc(2.67vh), 24px) !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+}
+
+:where(.root) :global(h2),
+:where(.root) :global(.section-head h2) {
+  font-size: var(--type-heading) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+:where(.root) :global(h3),
+:where(.root) :global(.immersive-arrow) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.button) {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+:where(.root) :global(.gradient-line) {
+  display: inline !important;
+}
+
+:where(.root) :global(.gradient-line + .gradient-line::before) {
+  content: ' ';
+}
+
+.root :global(.immersive-copy .gradient-line) {
+  display: block !important;
+  margin-block: -0.15em;
+
+  /* 行高被 --hero-title-leading 压到 1.0，小于字体（含中文回退字体）的天然
+     content area，带下伸部的字形 ink 会画出行盒；background-clip: text 只在
+     padding box 内绘制背景，出界 ink 无背景可显示，descender 底部就被裁掉。
+     上下加 padding 撑大背景绘制区，等量负 margin 抵消布局——行距不变。 */
+  padding-block: 0.15em;
+}
+
+.root :global(.immersive-copy .gradient-line + .gradient-line::before) {
+  content: none;
+}
+
+/* Give the rotating hero titles enough room for each authored line. The
+   product titles are intentionally two lines; the wider box prevents a line
+   such as “Your biggest screen,” from wrapping a second time. */
+.root :global(.immersive-copy) {
+  width: min(1400px, calc(100vw - 32px)) !important;
+}
+
+.root :global(.immersive-copy h1) {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+@media (width <= 700px) {
+  .root :global(.immersive-copy) {
+    width: calc(100vw - 32px) !important;
+  }
+
+  .root :global(.immersive-copy h1) {
+    font-size: 48px !important;
+    line-height: 53px !important;
+  }
+
+  .root :global(.immersive-copy > p) {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+
+  /* Sit higher on phones, and hold the title block at four lines (the longest
+     slide at phone widths) with the text on its bottom edge: the description
+     and buttons then land in the same place on every slide, whatever the
+     title's line count.
+     注：上游这里用 --content-h（手机端 100dvh）；站点舞台同为 100dvh，照旧折算。 */
+  .root :global(.immersive-copy) {
+    top: calc(calc(100 * var(--home-vh, 1dvh)) * 0.15);
+  }
+
+  .root :global(.immersive-copy h1) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: calc(53px * 4) !important;
+  }
+}
+
+/* Sits under the fixed nav: a page-level progressive blur at the top of the
+   viewport, so content scrolling beneath the header fades into blur. */
+.blurLayer {
+  --nav-blur-height: 4.5rem;
+
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  height: var(--nav-blur-height);
+
+  visibility: hidden;
+  opacity: 0;
+
+  transition:
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+/* The guard reveals this only after the desktop nav has finished shrinking,
+   and suppresses it while a viewport-filling media section is active. */
+:where(.root)[data-blur-visible='true']:not([data-blur-suppressed='true']) .blurLayer {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 220ms ease,
+    visibility 0s linear;
+}
+
+@media (width <= 1100px) {
+  .blurLayer {
+    display: none;
+  }
+}
+
+/* These layers are fixed to the viewport for the hero sequence. Once the hero
+   has scrolled past, hide them so they cannot paint over the footer now that
+   the page surface is no longer clipped. The nav blur is intentionally not
+   included: it stays at the top of every viewport. */
+:where(.root):global(.is-past-hero) :global(.immersive-copy),
+:where(.root):global(.is-past-hero) :global(.immersive-controls),
+:where(.root):global(.is-past-hero) :global(.immersive-sequence-mask),
+:where(.root):global(.is-past-hero) :global(.immersive-video-frame) {
+  visibility: hidden !important;
+}
+
+/* Keep the passed hero blur out of the compositor entirely. Hiding this fixed
+   backdrop-filter layer can still leave GPU paint residue over later sections,
+   especially the footer, while scrolling or capturing the page. */
+:where(.root):global(.is-past-hero) :global(.immersive-hero-blur) {
+  display: none !important;
+  backdrop-filter: none !important;
+}

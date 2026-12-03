@@ -1,0 +1,20 @@
+.hero {
+  position: relative;
+
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 70svh;
+
+  &::before {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(circle at 50% 0%, rgb(255 255 255 / 12%), transparent 60%);
+  }
+}

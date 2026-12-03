@@ -1,0 +1,25 @@
+.gradual-blur {
+  pointer-events: none;
+  isolation: isolate;
+  transition: opacity 0.3s ease-out;
+}
+
+.gradual-blur-parent {
+  overflow: hidden;
+}
+
+.gradual-blur-inner {
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Progressive blur is painted as a stack of full-size layers, each one
+   feathered by a gradient mask so neighbouring layers overlap. Blur radius and
+   mask come from the component. */
+.gradual-blur-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}

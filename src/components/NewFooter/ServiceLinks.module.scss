@@ -1,0 +1,257 @@
+.service-links-section {
+  padding: 56px 0;
+  background: #fff;
+}
+
+.service-links-section-embedded {
+  padding: 0;
+  background: transparent;
+}
+
+.service-links-shell {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.service-links-shell-embedded {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.service-links {
+  display: grid;
+  grid-auto-rows: minmax(178px, auto);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-entry {
+  position: relative;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  min-height: 178px;
+  padding: 28px;
+  border: 1px solid rgb(11 11 13 / 10%);
+  border-radius: 20px;
+
+  background: transparent;
+
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.service-entry:global(#where-to-buy) {
+  grid-column: 7 / -1;
+  grid-row: 2;
+}
+
+.service-entry:global(#prescription-lenses) {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+}
+
+.service-entry:global(#firmware-update) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Footer variant: three equal cards in one row. */
+.service-links-section-embedded .service-links {
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-links-section-embedded .service-entry {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  justify-content: space-between;
+
+  min-height: 168px;
+  padding: 28px;
+
+  /* Match the footer e-mail input pill border. */
+  border-color: rgb(255 255 255 / 16%);
+
+  background: #0b0e16;
+}
+
+/* Illustrated cards: the artwork is drawn on black, so the image fills the
+   card unfiltered, with a black fade on the left keeping the copy readable.
+   The standalone variant has no artwork at all. */
+.card-image,
+.card-veil {
+  display: none;
+}
+
+.service-links-section-embedded .card-image {
+  display: block;
+}
+
+.service-links-section-embedded .card-veil {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  display: block;
+
+  background:
+    linear-gradient(90deg, #000 42%, rgb(0 0 0 / 80%) 56%, rgb(0 0 0 / 0%) 84%),
+    /* The artwork at 60% opacity: over the #000 base, a 40% black veil is the
+       same blend. */ linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%));
+}
+
+.service-links-section-embedded .service-entry:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 32%);
+}
+
+.service-links-section-embedded .service-entry h3 {
+  position: relative;
+  z-index: 2;
+
+  max-width: 320px;
+
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  color: #f5f5f7;
+}
+
+.service-links-section-embedded .action {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 32px;
+
+  color: #5aa2ff;
+
+  opacity: 0.8;
+}
+
+.service-entry h3 {
+  max-width: 420px;
+
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: #1d1d1f;
+  letter-spacing: 0;
+}
+
+.service-entry:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  border-color: rgb(11 11 13 / 24%);
+}
+
+.service-entry p {
+  max-width: 360px;
+  margin-top: 10px;
+
+  font-size: var(--type-small) !important;
+  line-height: 1.45;
+  color: #86868b;
+}
+
+.action {
+  margin-top: 22px;
+
+  font-size: var(--type-small) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading);
+  color: #1d1d1f;
+}
+
+@media (width <= 900px) {
+  .service-entry:global(#firmware-update) {
+    min-height: 178px;
+  }
+}
+
+@media (width <= 700px) {
+  .service-links-section {
+    padding: 40px 0;
+  }
+
+  .service-links-section-embedded {
+    padding: 0;
+  }
+
+  .service-links {
+    grid-template-columns: 1fr;
+  }
+
+  .service-entry,
+  .service-entry:global(#where-to-buy),
+  .service-entry:global(#prescription-lenses),
+  .service-entry:global(#firmware-update) {
+    grid-column: auto;
+    min-height: 180px;
+    padding: 24px;
+  }
+
+  .service-entry:global(#where-to-buy),
+  .service-entry:global(#prescription-lenses) {
+    min-height: 180px;
+  }
+
+  .service-entry:global(#firmware-update) {
+    min-height: 180px;
+  }
+}
+
+@media (width <= 1100px) {
+  .service-links-shell {
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+
+  .service-links-shell-embedded {
+    width: 100%;
+  }
+}
+
+@media (width <= 900px) {
+  .service-links-section-embedded .service-links {
+    grid-template-columns: 1fr;
+  }
+
+  .service-links-section-embedded .service-entry {
+    min-height: 0;
+    padding: 24px;
+  }
+}
+
+/* Footer cards on phones: one step down in type and spacing so three stacked
+   cards read as a compact list instead of three full-height panels. */
+@media (width <= 700px) {
+  .service-links-section-embedded .service-links {
+    gap: 10px;
+  }
+
+  /* The #id selectors match the specificity of the generic 700px card rules
+     above, which would otherwise keep the 180px height and 24px padding. */
+  .service-links-section-embedded .service-entry,
+  .service-links-section-embedded .service-entry:global(#firmware-update),
+  .service-links-section-embedded .service-entry:global(#prescription-lenses),
+  .service-links-section-embedded .service-entry:global(#where-to-buy) {
+    min-height: 124px;
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+
+  .service-links-section-embedded .service-entry h3 {
+    max-width: 230px;
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+  }
+
+  .service-links-section-embedded .action {
+    margin-top: 18px;
+    font-size: 13px !important;
+  }
+}

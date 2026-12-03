@@ -1,0 +1,208 @@
+// 移动端轮播图
+.slidesContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 20px 20px 30px;
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+
+    .tip1 {
+      font-size: 14px;
+      color: rgb(255 255 255 / 60%);
+    }
+
+    .devName {
+      margin-top: 8px;
+      margin-bottom: 6px;
+
+      font-size: 32px;
+      text-align: center;
+      letter-spacing: -0.03em;
+    }
+
+    .desc {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .freeCarBtn {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+.auraSwiperTool,
+.blogSwiperTool {
+  :global(.swiper-wrapper) {
+    margin-bottom: 20px;
+  }
+
+  :global(.swiper-slide) {
+    overflow: hidden;
+    width: calc(100vw - 40px) !important;
+    border-radius: 20px;
+  }
+
+  :global(.swiper-pagination) {
+    bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    height: 2px !important;
+
+    :global(.swiper-pagination-bullet) {
+      width: 14px;
+      height: 2px;
+      border-radius: 0;
+      border-radius: 4px;
+
+      opacity: 1;
+      background: rgb(0 0 0 / 20%);
+    }
+
+    :global(.swiper-pagination-bullet-active) {
+      background: #000;
+    }
+  }
+}
+
+.blogSwiperTool {
+  :global(.swiper-slide) {
+    overflow: hidden;
+    width: calc(100vw - 40px) !important;
+    border-radius: 20px;
+  }
+
+  :global(.swiper-pagination) {
+    bottom: 40px !important;
+    display: flex;
+    justify-content: center;
+    height: 2px !important;
+
+    :global(.swiper-pagination-bullet) {
+      width: 14px;
+      height: 2px;
+      border-radius: 0;
+      border-radius: 4px;
+
+      opacity: 1;
+      background: rgb(0 0 0 / 20%);
+    }
+
+    :global(.swiper-pagination-bullet-active) {
+      background: #000;
+    }
+  }
+}
+
+.cnStoresBox {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+
+  button {
+    all: unset;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    padding: 12px 24px;
+    border-radius: 64px;
+
+    color: #fff;
+  }
+
+  .btnShine {
+    cursor: pointer;
+
+    background: rgb(0 0 0 / 10%);
+    background-repeat: no-repeat;
+    background-position: center;
+
+    /* 添加这些属性以确保渐变能够正确显示 */
+    background-size: 100% 100%;
+    backdrop-filter: blur(6px);
+
+    transition: border 0.3s ease;
+  }
+
+  .btnShine::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    padding: 1px;
+    border-radius: 999px;
+
+    background: rgb(255 255 255 / 20%);
+
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+
+  .btnShine::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    padding: 1px;
+    border-radius: 999px;
+
+    opacity: 0;
+    background: linear-gradient(90deg, rgb(255 255 255 / 10%) 40%, rgb(255 255 255 / 100%) 50%, rgb(255 255 255 / 10%) 60%);
+    background-size: 400% 200%;
+
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+
+  .btnShine:hover::before {
+    opacity: 1;
+    transition: opacity 1s ease;
+    animation:
+      border-glow 8s linear infinite,
+      pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes border-glow {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    100% {
+      background-position: 400% 50%;
+    }
+  }
+
+  @media screen and (width <= 1000) {
+    flex-direction: column;
+    gap: 10px;
+
+    button {
+      justify-content: center;
+    }
+  }
+}

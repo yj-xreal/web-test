@@ -1,0 +1,300 @@
+.gradientContainer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.gradientCanvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  /* 首帧由 CSS 渐变兜底，WebGL 就绪后淡入，避免移动端黑屏 */
+  opacity: 0;
+
+  transition: opacity 0.9s ease;
+}
+
+.hero[data-ready='true'] .gradientCanvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradientCanvas {
+    transition: none;
+  }
+}
+
+.hero {
+  overflow-x: clip;
+  font-family: var(--font-geist-xreal-diatype), Arial, sans-serif;
+  color: white;
+}
+
+.hero p,
+.hero h1 {
+  margin: 0;
+}
+
+.background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  /* 静态兜底：近似 KV 的暖金渐变，SSR/慢设备首屏不再是纯黑 */
+  background: radial-gradient(130% 85% at 50% 26%, rgb(183 126 62 / 90%) 0%, rgb(150 96 45 / 55%) 30%, rgb(66 41 19 / 25%) 52%, rgb(0 0 0 / 0%) 72%), #000;
+}
+
+.composition {
+  position: relative;
+
+  width: min(1280px, calc(100% - 80px));
+  height: 100lvh;
+  min-height: 500px;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) and (width >= 960px) {
+  .composition .glasses {
+    animation: reveal-content 1s ease-out 1s backwards;
+  }
+
+  .composition :is(.xrealLogo, .eventName, .tagline, .subtitle, .actions button) {
+    --entry-x: -100vw;
+
+    animation: slide-in 1.25s cubic-bezier(0.24, 1, 0.28, 1) 900ms backwards;
+  }
+
+  .composition :is(.eventName, .subtitle, .actions button) {
+    --entry-x: 100vw;
+  }
+}
+
+/* 移动端不等 WebGL：短暂 CSS 入场即出现 */
+@media (prefers-reduced-motion: no-preference) and (width < 960px) {
+  .composition {
+    animation: reveal-content 0.7s ease-out 0.1s backwards;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--entry-x));
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-content {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.glasses {
+  pointer-events: none;
+
+  position: absolute;
+  top: 44.667%;
+  left: calc(39.92% - 24px);
+  transform: translate(-50%, -50%);
+
+  aspect-ratio: 1;
+  width: min(672px, 52.5%, 74.667lvh);
+  height: auto;
+
+  object-fit: contain;
+}
+
+.hero h1,
+.subtitle,
+.hero footer {
+  position: absolute;
+}
+
+.hero h1,
+.hero footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hero h1 {
+  /* Interpolate tracking from 0px at 680px to 30px at 1360px. */
+  --title-spacing: clamp(0px, calc((100vw - 680px) * 30 / 680), 30px);
+
+  top: 40.667%;
+  font-size: 48px;
+  line-height: 1.5;
+}
+
+.subtitle {
+  top: 34.444%;
+  right: -4.8px;
+
+  font:
+    700 24px/1.5 var(--font-noto-sans-jp),
+    'Hiragino Kaku Gothic ProN',
+    sans-serif;
+  color: rgb(255 255 255 / 80%);
+  letter-spacing: 4.8px;
+}
+
+.hero footer {
+  top: 84.111%;
+}
+
+.tagline {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+}
+
+.actions button {
+  padding: 10px 36px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font:
+    500 14px/1.2 var(--font-geist-xreal-diatype),
+    Arial,
+    sans-serif;
+  color: #111;
+  letter-spacing: -0.28px;
+
+  opacity: 1;
+  background: white;
+}
+
+.actions button + button {
+  border-color: #fff3;
+  color: white;
+  background: transparent;
+}
+
+/* Compensate for the SVG margins and the rounded capitals in AURATHON. */
+.xrealLogo {
+  position: relative;
+  top: 0.036em;
+
+  display: block;
+  flex: none;
+
+  aspect-ratio: 183 / 72;
+  width: auto;
+  height: 1.897cap;
+}
+
+/* Align the final letters despite the two different tracking values. */
+.eventName {
+  margin-inline-end: calc(-1 * var(--title-spacing));
+  letter-spacing: var(--title-spacing);
+}
+
+@media (width < 960px) {
+  .background {
+    top: -23.58svh;
+  }
+
+  .composition {
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* svh：以浏览器工具栏收起前的可视高度为准，按钮不会被压到首屏外 */
+    width: 100%;
+    height: auto;
+    min-height: 100lvh;
+    min-height: 100svh;
+    padding-block: min(34px, 4.2svh) max(24px, min(59px, 7.28svh));
+
+    text-align: center;
+  }
+
+  .glasses {
+    position: static;
+    transform: translateX(calc(-2.1% - 12px));
+    width: min(476px, 122.05vw, max(240px, calc(100svh - 334px)));
+  }
+
+  .hero footer {
+    display: contents;
+  }
+
+  .hero .tagline {
+    order: 1;
+    margin-top: 5px;
+    color: rgb(255 255 255 / 40%);
+    letter-spacing: normal;
+  }
+
+  .xrealLogo {
+    top: calc(0.036em - 2px);
+    height: calc(1.897cap - 2px);
+  }
+
+  .hero h1 {
+    --title-spacing: 0px;
+
+    position: static;
+
+    flex-wrap: wrap;
+    column-gap: 12px;
+    justify-content: center;
+    order: 2;
+
+    margin-top: 4px;
+
+    font-size: min(36px, 10.75vw);
+    letter-spacing: normal;
+  }
+
+  .subtitle {
+    position: static;
+
+    order: 3;
+
+    font-family: var(--font-noto-sans-jp), sans-serif;
+    font-size: 18px;
+    letter-spacing: normal;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    order: 4;
+
+    width: min(270px, calc(100% - 32px));
+    margin-top: 40px;
+  }
+
+  .actions button {
+    padding: 11px 37px;
+  }
+
+  .actions button:first-child {
+    border: 0;
+  }
+}

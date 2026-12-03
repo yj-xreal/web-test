@@ -1,0 +1,139 @@
+// The X1 intro: a real-time three.js scene played fullscreen. The chip lands right on
+// top of the first card, the white backdrop fades so the page comes up round it, and
+// the same canvas then stays in the card on the landed chip. Nothing shrinks or slides
+// at the hand-over.
+
+$reveal: 0.55s ease;
+
+// Card slot. Hidden until the intro has handed over, so the reveal shows an empty
+// white card under the fullscreen chip rather than a second chip.
+.still {
+  // The landed chip is shown larger than the card's own framing (cropped round it);
+  // the component reads this so the fullscreen chip lands at that size too.
+  --chip-zoom: 1.3;
+
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  opacity: 0;
+  background: transparent;
+}
+
+.still.done {
+  cursor: pointer;
+  opacity: 1;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+// In the card the canvas is the card's size times the zoom, centred so the zoom crops
+// round the chip. Its size and offset are set by the component on whole device pixels.
+.still .canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.portal {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+
+  opacity: 0;
+  background: transparent;
+
+  transition: opacity 0.6s ease;
+}
+
+// Stopped on the section by the intro itself: no fade, so a fling iOS carries on with is
+// never seen sliding the page under it.
+.portal[data-instant='true'] {
+  transition: none;
+}
+
+.portal[data-visible='true'] {
+  // While the intro plays, touches land here rather than on the page under the white:
+  // the card rail, its dots and the header must not take a swipe or a tap meant for nothing.
+  pointer-events: auto;
+  touch-action: none;
+  opacity: 1;
+}
+
+// A backdrop in the section's colour behind the frame, so nothing of the page shows round
+// the scene while it is fullscreen. At the hand-over it fades and the page comes up round
+// the chip.
+.portal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f5f5f7;
+}
+
+// Kept mounted after the intro only to hold a swipe still under way (IndustryChipVideo);
+// nothing of it shows.
+.portal[data-chip-phase='done'] {
+  opacity: 0;
+  transition: none;
+}
+
+.portal[data-chip-phase='revealing']::before {
+  opacity: 0;
+  transition: opacity $reveal;
+}
+
+// Fixed to the viewport the whole time: at the hand-over the component cuts it down to the
+// card's box with clip-path instead of resizing it (a resize or a move here is scored as
+// layout shift), so the canvas inside keeps the size and place the intro drew it at.
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+// Fullscreen the canvas is pinned to the viewport size; on the card it is sized to the card
+// times the phone zoom and centred (all set by the component, on whole device pixels).
+.frame .canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+// The press halo, laid over the page so it spreads past the card and its rail (both clip).
+// The canvas is white where there is no halo, so multiplying it onto the page leaves the
+// page as it was and tints whatever the halo crosses, the neighbouring cards included.
+.haloOverlay {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+
+  // Width and height are set in pixels by the component, to match what it draws.
+
+  mix-blend-mode: multiply;
+}
+
+// Phones: the card is square there, so its own framing already shows the chip 16/9 larger
+// than on a 16:9 card. This zoom keeps it at the size it had on the 16:9 card (2.34 * 9/16).
+@media (width <= 700px) {
+  .still {
+    --chip-zoom: 1.32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    transition: none;
+  }
+
+  .portal[data-chip-phase='revealing']::before {
+    transition: none;
+  }
+}

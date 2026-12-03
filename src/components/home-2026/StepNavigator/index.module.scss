@@ -1,0 +1,350 @@
+// Legacy section selectors retain positioning/visibility; this shared skin owns geometry.
+.root[data-step-navigator] {
+  --step-surface: rgb(0 0 0 / 10%);
+  --step-surface-hover: rgb(0 0 0 / 18%);
+  --step-idle: rgb(255 255 255 / 56%);
+  --step-active: rgb(255 255 255 / 94%);
+  --step-ink: rgb(255 255 255 / 96%);
+  --step-active-ink: rgb(0 0 0 / 78%);
+  --step-edge: rgb(255 255 255 / 20%);
+  --step-panel-edge: clamp(20px, 3.3vh, 40px);
+  --step-height: 40px;
+  --step-track-height: 22px;
+
+  display: flex !important;
+  gap: 9px !important;
+  align-items: center !important;
+
+  width: max-content !important;
+  max-width: 100%;
+  height: var(--step-height) !important;
+  padding: 0 !important;
+  border: 0 !important;
+
+  color: #868593;
+
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+
+  &::before {
+    display: none !important;
+  }
+
+  &:is(:global(.immersive-dots), :global(.lineup-dots), :global(.screen-validation-card-dots), :global(.scene-nav), :global(.aura-points-grid)) {
+    position: absolute !important;
+
+    // These sit in full-height stages; lift them out of the band a mobile
+    // toolbar covers (0 on desktop).
+    // 上游为 calc(--step-panel-edge + --toolbar-gap)；站点没有工具条
+    // （--toolbar-gap 恒为 0），故折算为单值。
+    bottom: var(--step-panel-edge) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    margin: 0 !important;
+  }
+
+  [data-step-track] {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+
+    height: var(--step-track-height);
+    padding: 0 8px;
+    border-radius: 999px;
+
+    background: var(--step-surface);
+    backdrop-filter: blur(6px);
+    box-shadow: inset 0 0 0 1px var(--step-edge);
+  }
+
+  // The shared indicator skin uses !important for its flex layout. Keep a
+  // deliberately stronger opt-out for navigators that expose arrows only.
+  &[data-hide-track] [data-step-track] {
+    display: none !important;
+  }
+
+  [data-step-track] > :is(button, article) {
+    cursor: pointer;
+
+    position: relative;
+    transform: none !important;
+
+    flex: 0 0 auto !important;
+
+    width: 6px !important;
+    min-width: 0 !important;
+    height: 6px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+
+    background: var(--step-idle) !important;
+
+    transition:
+      width 420ms cubic-bezier(0.22, 1.15, 0.36, 1),
+      background 260ms ease !important;
+
+    // Extend the hit area vertically without overlapping neighbouring steps.
+    &::before {
+      content: '';
+
+      position: absolute;
+      inset: -15px -3.5px;
+
+      display: block !important;
+
+      background: transparent;
+    }
+
+    &::after {
+      display: none !important;
+    }
+
+    > * {
+      display: none !important;
+    }
+
+    &:global(.is-active) {
+      width: 45px !important;
+      background: var(--step-active) !important;
+    }
+
+    &:hover {
+      background: var(--step-active) !important;
+    }
+  }
+
+  button[data-step-arrow] {
+    touch-action: manipulation;
+    cursor: pointer;
+
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    color: var(--step-ink);
+
+    background: var(--step-surface) !important;
+    backdrop-filter: blur(6px);
+    box-shadow: inset 0 0 0 1px var(--step-edge);
+
+    transition:
+      transform 250ms cubic-bezier(0.22, 1.3, 0.36, 1),
+      background 260ms ease !important;
+
+    &:hover {
+      transform: none;
+      background: var(--step-surface-hover) !important;
+    }
+
+    &:active {
+      transform: scale(0.88) !important;
+    }
+
+    &[data-step-arrow='previous'] svg {
+      transform: translateX(-0.75px);
+    }
+
+    &[data-step-arrow='next'] svg {
+      transform: translateX(0.75px);
+    }
+  }
+
+  // Edge arrows: the navigator fills its positioned controls layer so the
+  // arrows can sit centred on the stage sides while the track keeps the
+  // shared bottom position. They fade in while the stage is hovered.
+  &[data-arrow-placement='edges'] {
+    pointer-events: none;
+
+    inset: 0 !important;
+    transform: none !important;
+
+    display: block !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    [data-step-track] {
+      pointer-events: auto;
+
+      position: absolute;
+
+      // 上游为 calc(… + --toolbar-gap + (--step-height - --step-track-height)/2)；
+      // --toolbar-gap 在站点恒为 0，其余两项本文件自带，保留。
+      bottom: calc(var(--step-panel-edge) + (var(--step-height) - var(--step-track-height)) / 2);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    button[data-step-arrow] {
+      pointer-events: auto;
+
+      position: absolute;
+      top: calc(50% - 20px);
+
+      opacity: 0;
+
+      transition:
+        opacity 280ms ease,
+        transform 250ms cubic-bezier(0.22, 1.3, 0.36, 1),
+        background 260ms ease !important;
+
+      &:focus-visible {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+      }
+    }
+
+    button[data-step-arrow='previous'] {
+      left: clamp(16px, 2.6vw, 40px);
+    }
+
+    button[data-step-arrow='next'] {
+      right: clamp(16px, 2.6vw, 40px);
+    }
+  }
+
+  :global([data-step-surface]):hover &[data-arrow-placement='edges'] button[data-step-arrow] {
+    opacity: 1;
+  }
+
+  // The AURA selector names content categories, so it keeps its labels and
+  // reads as a light segmented control: the section sits on white paper, not
+  // over video. One black pill slides to the active topic; the controller
+  // writes its offset and width as --aura-tab-x / --aura-tab-width.
+  &:global(.aura-points-grid) {
+    --step-surface: rgb(17 17 17 / 6%);
+    --step-ink: rgb(17 17 17 / 58%);
+    --step-ink-hover: #111;
+    --step-active: #111;
+    --step-active-ink: #fff;
+
+    height: auto !important;
+
+    [data-step-track] {
+      isolation: isolate;
+      position: relative;
+
+      gap: 2px;
+
+      height: auto;
+      padding: 3px;
+
+      backdrop-filter: none;
+      box-shadow: none;
+
+      &::before {
+        pointer-events: none;
+        content: '';
+
+        position: absolute;
+        z-index: 0;
+        top: 3px;
+        bottom: 3px;
+        left: 0;
+        transform: translateX(var(--aura-tab-x, 0));
+
+        width: var(--aura-tab-width, 0);
+        border-radius: 999px;
+
+        background: var(--step-active);
+
+        transition:
+          transform 420ms cubic-bezier(0.22, 0.8, 0.24, 1),
+          width 420ms cubic-bezier(0.22, 0.8, 0.24, 1);
+      }
+    }
+
+    [data-step-track] > article:global(.aura-point) {
+      z-index: 1;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: auto !important;
+      height: 34px !important;
+      padding: 0 20px !important;
+
+      color: var(--step-ink);
+
+      background: transparent !important;
+
+      transition: color 260ms ease !important;
+
+      > strong {
+        display: block !important;
+
+        font-size: 14px !important;
+        font-weight: 560 !important;
+        line-height: 1 !important;
+        color: inherit !important;
+        white-space: nowrap;
+      }
+
+      &:hover {
+        color: var(--step-ink-hover);
+      }
+
+      &:global(.is-active) {
+        color: var(--step-active-ink);
+      }
+    }
+
+    :is(button, [role='tab']):focus-visible {
+      outline-color: #111 !important;
+      outline-offset: 2px !important;
+    }
+
+    @media (width <= 560px) {
+      [data-step-track] > article:global(.aura-point) {
+        height: 32px !important;
+        padding: 0 14px !important;
+
+        > strong {
+          font-size: 13px !important;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-step-track]::before {
+        transition: none;
+      }
+    }
+  }
+
+  :is(button, [role='tab']):focus-visible {
+    outline: 2px solid #868593 !important;
+    outline-offset: 4px !important;
+  }
+
+  // Phones and touch-first tablets step by swiping (or the native rail), so
+  // the arrows only show where a pointer can hover them.
+  @media (width <= 700px), (hover: none) {
+    button[data-step-arrow] {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-step-track] > :is(button, article),
+    button[data-step-arrow] {
+      transition: none !important;
+    }
+  }
+}

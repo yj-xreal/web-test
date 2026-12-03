@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-geist-xreal-diatype: 'geistXrealDiatype';
+  --neo-blue-bg-gradient: linear-gradient(180deg, #ffffff 0%, #ffffff 39.9%, #ffffff 62.02%, #d6e3fc 84.62%, #d6e3fc 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #000000;
+  }
+}
+
+html body {
+  font-family: var(--font-geist-xreal-diatype), var(--font-barlow), var(--font-poppins), Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+  color: var(--foreground);
+
+  background: #ffffff;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 0 40px 40px;
+}
+
+@media screen and (width >= 1000px) {
+  .app-container {
+    min-height: 100vh;
+  }
+}
+
+.banner-prev,
+.banner-next {
+  @apply hidden md:block bg-black/10 hover:bg-black/20 rounded-full p-4 cursor-pointer transition-colors;
+
+  backdrop-filter: blur(40px);
+}
+
+@media screen and (width >= 768px) {
+  .text-mask-container {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+    -webkit-mask-mode: alpha;
+    mask-mode: alpha;
+    mask-repeat: no-repeat;
+    mask-size: cover;
+  }
+}
+
+.prose {
+  @apply break-words;
+}
+
+.prose table {
+  @apply block w-full overflow-x-auto;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose pre {
+  @apply overflow-x-auto;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose td,
+.prose th {
+  white-space: nowrap;
+}
+
+.prose img {
+  @apply max-w-full h-auto;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 120px;
+}
+
+/* news and blog */
+.min-2-lines {
+  min-height: calc(1.2em * 2);
+  line-height: 1.2em;
+}
+
+.min-3-lines {
+  min-height: calc(1.2em * 3);
+  line-height: 1.2em;
+}
+
+.min-4-lines {
+  min-height: calc(1.2em * 4);
+  line-height: 1.2em;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  text-overflow: ellipsis;
+}
+
+/* 分页 */
+.ant-pagination-item {
+  a {
+    color: rgb(0 0 0 / 20%) !important;
+  }
+}
+
+.ant-pagination-item-active {
+  border-color: #ffffff !important;
+
+  a {
+    color: #000000 !important;
+  }
+}
+
+/* ces2026 page */
+
+/* 
+         Animation Utilities 
+      */
+
+@keyframes slide-up-blur {
+  0% {
+    transform: translateY(60px) scale(0.9);
+    filter: blur(25px) brightness(0.5);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+.animate-enter {
+  animation: slide-up-blur 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+/* Delays for staggered effect */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Slow Spin for Background Ring */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+/* hebe Reviews 双排引言轮播（内容渲染两遍，translateX(-50%) 无缝循环） */
+@keyframes marquee-hebe {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-hebe {
+  animation: marquee-hebe 60s linear infinite;
+}
+
+.animate-marquee-hebe-reverse {
+  animation: marquee-hebe 60s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-hebe,
+  .animate-marquee-hebe-reverse {
+    animation: none;
+  }
+}
+
+/* Button Border Beam Animation - White */
+
+/* Wave/Ripple Border Effect for Button Hover */
+
+/* Dynamic Background - Deep Black/Grey */
+
+/* Prism Container */
+
+/* CES 2026 END */
+
+/* 重置douyinfe/semi-ui-19 组件样式 */
+.semi-chat-chatBox-action-delete-wrap,
+.semi-chat-chatBox-action-copy-wrap,
+.semi-chat-chatBox-action-thumbsup-wrap,
+.semi-chat-chatBox-action-thumbsdown-wrap {
+  display: none !important;
+}
+
+/* Video fit: avoid crop in fullscreen */
+.video-fit {
+  object-fit: cover;
+}
+
+.video-fit:fullscreen {
+  object-fit: contain;
+  background: #000;
+}
+
+/* 智齿客服按钮样式 */
+/* stylelint-disable selector-id-pattern */
+#zc__sdk__sys__btn {
+  z-index: 199999 !important;
+  right: 20px !important;
+  bottom: 20px !important;
+}
+
+#zc__sdk__sys__btn:hover svg path {
+  fill: #46d3ec;
+  fill-opacity: 1;
+}
+
+#zc__sdk__sys__btn:hover svg .chatBoxDot {
+  fill: #fff;
+  fill-opacity: 1;
+}
+
+/* stylelint-enable selector-id-pattern */

@@ -1,0 +1,13 @@
+<svg width="190" height="184" viewBox="0 0 190 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_137_59)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.47714 0 0 4.47717 0 10V163C0 168.523 4.47714 173 10 173H81.3431C82.404 173 83.4214 173.421 84.1716 174.172L92.1716 182.172C93.7336 183.734 96.2664 183.734 97.8284 182.172L105.828 174.172C106.579 173.421 107.596 173 108.657 173H180C185.523 173 190 168.523 190 163V10C190 4.47717 185.523 0 180 0H10Z" fill="#F4F4F4" fill-opacity="0.9"/>
+</g>
+<defs>
+<filter id="filter0_b_137_59" x="-40" y="-40" width="270" height="263.343" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="20"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_137_59"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_137_59" result="shape"/>
+</filter>
+</defs>
+</svg>

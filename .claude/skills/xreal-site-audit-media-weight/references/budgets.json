@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "notes": "xreal-site CDN 媒体体积预算。audit-media.mjs 唯一读取的阈值来源；references/compression-playbook.md 解释每个数字的依据与调参方法。每条资产按多条判据（体积/分辨率/编码倍率/试编码收益…）分别定级，最终严重度取最重的一档。",
+  "severityOrder": ["broken", "blocker", "warn", "info", "ok"],
+  "image": {
+    "bytes": {
+      "info": 150000,
+      "warn": 400000,
+      "blocker": 1000000
+    },
+    "longEdge": {
+      "info": 3200,
+      "warn": 4096
+    },
+    "bitsPerPixel": {
+      "info": 1.0,
+      "warn": 2.0
+    },
+    "pngBytes": {
+      "warn": 200000,
+      "blocker": 600000
+    },
+    "svgBytes": {
+      "info": 50000
+    },
+    "savingsRatio": {
+      "info": 0.2,
+      "warn": 0.35,
+      "blocker": 0.55
+    },
+    "targets": {
+      "webpQuality": 80,
+      "avifQuality": 60,
+      "longEdgeCap": 2880
+    },
+    "note": "longEdgeCap 取 2880 = 1440 CSS px × 2 DPR，覆盖桌面全宽 hero。bpp 只用来抓明显浪费的编码（PNG 存照片、JPEG q95），不作为主判据。"
+  },
+  "video": {
+    "bytes": {
+      "info": 1500000,
+      "warn": 4000000,
+      "blocker": 10000000
+    },
+    "bytesCapByEfficiency": {
+      "enabled": true,
+      "cap": "warn",
+      "note": "体积判据量的是出口流量成本，与时长强相关：长视频即便编码效率已达标也会超线，而这类资产转码压不出空间。开启后，编码倍率（BPPS）达标的资产其体积判据级别最高只到 cap，使「严重超标」等价于「改编码能省」；体积信号仍保留在 warn 档可见。设 enabled=false 回到纯绝对体积定级。"
+    },
+    "targetBitsPerPixelSecond": {
+      "avc1": 0.06,
+      "hvc1": 0.045,
+      "hev1": 0.045,
+      "av01": 0.04,
+      "vp09": 0.045,
+      "default": 0.05
+    },
+    "bitsPerPixelSecondMultiple": {
+      "info": 1.5,
+      "warn": 2.5,
+      "blocker": 4
+    },
+    "fps": {
+      "info": 31,
+      "warn": 61
+    },
+    "audioBitsPerSecond": 128000,
+    "targets": {
+      "crfByCodec": {
+        "avc1": 24,
+        "hvc1": 28,
+        "hev1": 28,
+        "av01": 32,
+        "vp09": 32,
+        "default": 26
+      },
+      "longEdgeCap": 1920,
+      "fpsCap": 30,
+      "dropAudioBitsPerSecond": 128000
+    },
+    "note": "BPPS = 码率(bps) / (宽 × 高 × 帧率)，跨分辨率可比。0.06 约等于 1080p30 H.264 3.7 Mbps，是营销背景视频的合理上限。"
+  },
+  "confidence": {
+    "estimateRequiredForSavings": true,
+    "note": "只有跑过内存试编码的图片才会输出「实测可省」，其 savingsRatio 参与严重度判定；视频没有 ffmpeg，收益由码率模型推算（confidence=modeled），只在报告里作参考，不参与定级。未估算的资源 savingsRatio 为 null。"
+  }
+}

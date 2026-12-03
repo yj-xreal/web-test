@@ -1,0 +1,13 @@
+@keyframes hebe-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 30px));
+  }
+}
+
+.marquee {
+  animation: hebe-marquee 30s linear infinite;
+}

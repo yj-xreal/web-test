@@ -1,0 +1,356 @@
+/*
+  当页面宽度<1000时，显示为手机布局
+  当1000=<页面宽度<1360时，页面内容区域为 页面宽度-20*2px（两边留20px的padding）
+  当1360=<页面宽度<1920时，页面内容区域为1280
+  当1920=<页面宽度时，页面内容区域为1440
+
+  📢 2025.9.26 更新适配规则
+  768(md)以下移动端
+  768(md)以上pc端
+  w<1280(xl): 宽度100%，padding20；
+  1280(xl)<w<1536(2xl): 最大宽度1280(max-w-7xl)；
+  w>1536(2xl)：最大宽度1440
+*/
+.home_detail_box {
+  max-width: 1440px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  border-radius: 20px;
+
+  @media screen and (width <= 1920px) {
+    max-width: 1280px;
+  }
+
+  @media screen and (width <= 1360px) {
+    width: 100%;
+    max-width: none;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+.home_detail_box_bgImg {
+  aspect-ratio: 16 / 9;
+  background-position: center;
+  background-size: cover;
+
+  @media screen and (width <= 1000px) {
+    aspect-ratio: unset;
+    height: 525px;
+  }
+}
+
+.flex_column_between {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/*
+  当页面宽度<1000时，显示为手机布局
+  当1000=<页面宽度<1280时，页面内容区域为960
+  当1280=<页面宽度<1920时，页面内容区域为1200
+  当1920=<页面宽度时，页面内容区域为1440
+
+  📢 2025.9.26 更新适配规则
+  768(md)以下移动端
+  768(md)以上pc端
+  w<1280(xl): 宽度100%，padding20；
+  1280(xl)<w<1536(2xl): 最大宽度1280(max-w-7xl)；
+  w>1536(2xl)：最大宽度1440
+*/
+
+.detail_box {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @media screen and (width <= 1536px) {
+    max-width: 1200px;
+  }
+
+  @media screen and (width <= 1280px) {
+    max-width: 960px;
+  }
+
+  @media screen and (width <= 1000px) {
+    padding: 0 20px;
+  }
+}
+
+.padding_box {
+  padding-right: 240px;
+  padding-left: 240px;
+
+  @media screen and (width <= 1440px) {
+    padding-right: 120px;
+    padding-left: 120px;
+  }
+
+  @media screen and (width <= 768px) {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+.padding_box_2 {
+  padding: 0 240px;
+
+  @media screen and (width <= 1440px) {
+    padding: 0 120px;
+  }
+
+  @media screen and (width <= 768px) {
+    padding: 0 60px;
+  }
+}
+
+.video_box {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sticky_box {
+  position: sticky;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+}
+
+.background_cover {
+  background-position: center;
+  background-size: cover;
+}
+
+.font_100_500 {
+  font-size: 100px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 48px;
+  }
+}
+
+.font_100_500_2 {
+  font-size: 100px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 64px;
+  }
+}
+
+.font_72_400 {
+  font-size: 72px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 48px;
+  }
+}
+
+.font_64_400 {
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.font_56_400 {
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.font_48_400 {
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.font_48_400_2 {
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+
+  @media screen and (width <= 768px) {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+}
+
+.font_32_400 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+
+  @media screen and (width <= 768px) {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+}
+
+.font_24_400 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 18px;
+  }
+}
+
+.font_22_500 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+
+  @media screen and (width <= 768px) {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+}
+
+.font_18_400 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 14px;
+  }
+}
+
+.font_18_250 {
+  font-size: 18px;
+  font-weight: 250;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 14px;
+  }
+}
+
+.font_16_500 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 14px;
+  }
+}
+
+.font_14_400 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 12px;
+  }
+}
+
+.font_14_250 {
+  font-size: 14px;
+  font-weight: 250;
+  letter-spacing: -0.02em;
+
+  @media screen and (width <= 768px) {
+    font-size: 12px;
+  }
+}
+
+.text_100_500 {
+  font-size: 100px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.text_72_500 {
+  font-size: 72px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.text_56_500 {
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.text_48_500 {
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.text_36_500 {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.text_32_500 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.text_24_500 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.text_18_500 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.text_18_300 {
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.text_14_500 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.text_14_300 {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.text_12_500 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,1311 @@
+/* NewFooter: wireframe FooterText 骨架 + 旧 Footer 业务件（社交 / 法务 / 门店）合并样式。
+   Token 局部定义，不污染全局。 */
+
+.section {
+  --page: min(100% - 96px, 1120px);
+  --page-title-size: 80px;
+  --page-title-leading: 84px;
+  --page-title-weight: 600;
+  --type-small: 0.875rem;
+  --type-label-leading: 18px;
+
+  isolation: isolate;
+  position: relative;
+  z-index: 10;
+
+  /* Keep the footer above fixed hero layers during scroll restoration. */
+  color: #f5f5f7;
+
+  background: #000;
+
+  /* wireframe body 为 antialiased，站点全局是 auto；同字体同字重下
+     subpixel 渲染观感更粗，这里局部对齐 wireframe 的渲染效果。 */
+  -webkit-font-smoothing: antialiased;
+}
+
+.root {
+  position: relative;
+  z-index: 1;
+
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: clamp(64px, 7vw, 104px) 64px;
+
+  color: #f5f5f7;
+}
+
+/* 标题：桌面 80/84，≤700px 收敛为 34/38 */
+.title {
+  max-width: none;
+  margin: 0 0 64px;
+
+  font-size: var(--page-title-size) !important;
+  font-weight: var(--page-title-weight) !important;
+  line-height: var(--page-title-leading) !important;
+  color: #f5f5f7;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+
+.services {
+  padding-bottom: 72px;
+}
+
+.content {
+  display: grid;
+  gap: clamp(48px, 5vw, 72px);
+  padding-top: 104px;
+}
+
+/* Newsletter signup and social icons stack as two centered rows. */
+.brandRow {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  align-items: center;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Neon pill: one conic ring stretched to the pill and masked to the rim,
+   drawn three times (halo / soft / line). Animations run only while the
+   field is focused or filled.
+   --------------------------------------------------------------------------- */
+
+@property --ring-boost {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+@property --pulse-a-boost {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+@property --pulse-b-boost {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+@property --ring-angle {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+@property --pulse-a {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+@property --pulse-b {
+  inherits: true;
+  initial-value: 140deg;
+  syntax: '<angle>';
+}
+
+@keyframes signup-boost-ring {
+  to {
+    --ring-boost: 360deg;
+  }
+}
+
+@keyframes signup-boost-a {
+  to {
+    --pulse-a-boost: 360deg;
+  }
+}
+
+@keyframes signup-boost-b {
+  to {
+    --pulse-b-boost: 360deg;
+  }
+}
+
+@keyframes signup-ring-turn {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+@keyframes signup-pulse-a {
+  from {
+    --pulse-a: 0deg;
+  }
+
+  to {
+    --pulse-a: 360deg;
+  }
+}
+
+@keyframes signup-pulse-b {
+  from {
+    --pulse-b: 140deg;
+  }
+
+  to {
+    --pulse-b: 500deg;
+  }
+}
+
+.inputField {
+  /* The pill's width over its 56px height: the ring's colour travels the
+     outline at an even pace; stepped down with the pill below. */
+  --ring-stretch: 11.43;
+
+  isolation: isolate;
+  position: relative;
+
+  width: 100%;
+  max-width: 640px;
+  border-radius: 999px;
+
+  background: #04050f;
+
+  animation:
+    signup-ring-turn 28s linear infinite,
+    signup-pulse-a 13.4s linear infinite,
+    signup-pulse-b 21.8s linear infinite,
+    signup-boost-ring 28s linear infinite,
+    signup-boost-a 13.4s linear infinite,
+    signup-boost-b 21.8s linear infinite;
+  animation-play-state: running, running, running, paused, paused, paused;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  padding: var(--rim);
+  border-radius: 999px;
+
+  /* stylelint-disable property-no-vendor-prefix, order/properties-order -- iOS Safari 需要带前缀的 mask 写法，且前缀版必须紧跟标准版 */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  /* stylelint-enable property-no-vendor-prefix, order/properties-order */
+}
+
+.ring::before,
+.ring::after {
+  content: '';
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scaleX(var(--ring-stretch));
+
+  /* Sized so the stretch lands exactly on the pill, and rounded with radii
+     that the stretch turns into the pill's round ends. The colour is then
+     pill-shaped by its own painting: iOS WebKit drops the parent's rounded
+     clip on these composited, blurred layers, which showed the stretched
+     square's corners as a square box. */
+  width: calc(100% / var(--ring-stretch));
+  height: 100%;
+  border-radius: calc(28px / var(--ring-stretch)) / 50%;
+}
+
+/* Colour, with white-hot swells riding the second clock on top. */
+.ring::before {
+  background:
+    conic-gradient(
+      from calc(var(--pulse-b) + var(--pulse-b-boost)),
+      rgb(255 255 255 / 85%) 0%,
+      rgb(255 255 255 / 0%) 8%,
+      rgb(255 255 255 / 0%) 42%,
+      rgb(255 255 255 / 70%) 50%,
+      rgb(255 255 255 / 0%) 57%,
+      rgb(255 255 255 / 0%) 92%,
+      rgb(255 255 255 / 85%) 100%
+    ),
+    conic-gradient(
+      from calc(var(--ring-angle) + var(--ring-boost)),
+      #2f6bff,
+      #6a3cff 22%,
+      #8a3cff 30%,
+      #3f5cff 44%,
+      #1f8bff 58%,
+      #00e0ff 72%,
+      #00c8ff 80%,
+      #2f6bff
+    );
+}
+
+/* Dim stretches on both clocks; where they overlap the rim nearly goes out. */
+.ring::after {
+  background:
+    conic-gradient(
+      from calc(var(--pulse-a) + var(--pulse-a-boost)),
+      rgb(4 5 15 / 0%) 0%,
+      rgb(4 5 15 / 97%) 13%,
+      rgb(4 5 15 / 97%) 17%,
+      rgb(4 5 15 / 0%) 31%,
+      rgb(4 5 15 / 0%) 54%,
+      rgb(4 5 15 / 90%) 67%,
+      rgb(4 5 15 / 90%) 70%,
+      rgb(4 5 15 / 0%) 83%
+    ),
+    conic-gradient(
+      from calc(var(--pulse-b) + var(--pulse-b-boost)),
+      rgb(4 5 15 / 0%) 11%,
+      rgb(4 5 15 / 85%) 25%,
+      rgb(4 5 15 / 0%) 39%,
+      rgb(4 5 15 / 0%) 63%,
+      rgb(4 5 15 / 92%) 76%,
+      rgb(4 5 15 / 0%) 89%
+    );
+}
+
+.halo {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  opacity: 0.85;
+  filter: blur(14px) saturate(1.3);
+
+  transition: opacity 240ms ease;
+}
+
+.halo .ring {
+  --rim: 12px;
+}
+
+/* Active (focused, or holding an address): every layer burns hotter. */
+.halo,
+.glowWide,
+.glowSoft,
+.glowLine,
+.ring::after {
+  transition:
+    filter 280ms ease,
+    opacity 280ms ease;
+}
+
+.inputField:focus-within .halo,
+.inputFieldFilled .halo {
+  filter: blur(14px) saturate(1.5) brightness(1.5);
+}
+
+.inputField:focus-within .halo .ring,
+.inputFieldFilled .halo .ring {
+  --rim: 9px;
+}
+
+.inputField:focus-within .glowWide,
+.inputFieldFilled .glowWide {
+  opacity: 0.55;
+  filter: blur(5px);
+}
+
+.inputField:focus-within .glowWide .ring,
+.inputFieldFilled .glowWide .ring {
+  --rim: 7px;
+}
+
+.inputField:focus-within .glowSoft,
+.inputFieldFilled .glowSoft {
+  filter: blur(2.5px) brightness(1.4);
+}
+
+.inputField:focus-within .glowSoft .ring,
+.inputFieldFilled .glowSoft .ring {
+  --rim: 3.5px;
+}
+
+.inputField:focus-within .glowLine,
+.inputFieldFilled .glowLine {
+  filter: blur(0.3px) brightness(1.35);
+}
+
+.inputField:focus-within .glowLine .ring,
+.inputFieldFilled .glowLine .ring {
+  --rim: 1.2px;
+}
+
+.inputField:focus-within .ring::after,
+.inputFieldFilled .ring::after {
+  opacity: 0.3;
+}
+
+.inputField:focus-within .glow,
+.inputFieldFilled .glow {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+}
+
+.inputField:focus-within,
+.inputFieldFilled {
+  animation-play-state: running;
+}
+
+/* Once the field is in use the button steps out in front of the light. */
+.inputField:focus-within :global(button),
+.inputFieldFilled :global(button) {
+  z-index: 4;
+}
+
+/* ---------------------------------------------------------------------------
+   提交中 / 成功态（wireframe .inputFieldSending / .inputFieldSuccess）
+   --------------------------------------------------------------------------- */
+
+/* 提交中：环光提亮一档，与按钮 spinner 呼应（wireframe 对齐）。 */
+.inputFieldSending .glowLine {
+  filter: blur(0.3px) brightness(1.7);
+}
+
+/* 成功：邮箱文字淡出，成功文案淡入胶囊内（wireframe .successText）。 */
+.successText {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 124px;
+  left: 20px;
+  translate: 0 -50%;
+
+  overflow: hidden;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  opacity: 0;
+
+  transition: opacity 240ms ease;
+}
+
+.inputFieldSuccess .successText {
+  opacity: 1;
+}
+
+.inputFieldSuccess :global(input) {
+  opacity: 0;
+}
+
+.inputField :global(input) {
+  transition: opacity 200ms ease;
+}
+
+/* 成功时一道白光沿胶囊边缘扫一圈后消散；复用环光的 rim 遮罩与拉伸方块，
+   仅替换其颜色（wireframe .sweep）。 */
+@property --sweep-angle {
+  inherits: true;
+  initial-value: 0deg;
+  syntax: '<angle>';
+}
+
+.sweep {
+  --rim: 2px;
+
+  filter: blur(0.6px);
+  animation: footer-sweep 1100ms cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.sweep::before {
+  background: conic-gradient(
+    from var(--sweep-angle),
+    rgb(255 255 255 / 0%) 0deg,
+    rgb(255 255 255 / 0%) 250deg,
+    rgb(190 245 255 / 70%) 320deg,
+    #fff 352deg,
+    rgb(255 255 255 / 0%) 360deg
+  );
+}
+
+.sweep::after {
+  display: none;
+}
+
+@keyframes footer-sweep {
+  0% {
+    --sweep-angle: 0deg;
+
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    --sweep-angle: 360deg;
+
+    opacity: 0;
+  }
+}
+
+/* The rim light rides above the input and the button, so the glow washes
+   over the button's edge too; it takes no pointer events, so both stay
+   usable underneath. */
+.glow {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  overflow: hidden;
+
+  border-radius: inherit;
+
+  /* The blurred rim layers inside are composited, and iOS WebKit clips
+     those to this box's plain rectangle, not its rounded corners, so their
+     blur filled both ends as square blocks. A mask image on the clipping
+     parent is what makes WebKit apply the rounded clip to composited
+     children; clip-path alone was not enough. Only the prefixed property
+     is set: in Safari mask-image is an alias of it, so an unprefixed
+     line after it replaced the radial-gradient and the fix never applied. */
+  clip-path: inset(0 round 999px);
+
+  /* A base light stroke under the rim light, so the pill keeps its outline
+     where the light dims. */
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+
+  /* stylelint-disable-next-line property-no-vendor-prefix, value-no-vendor-prefix, order/properties-order -- Safari 中 mask-image 是 -webkit-mask-image 的别名，标准写法会覆盖前缀版导致修复失效 */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+/* The dark core over the halo's inward spill, feathered so the light near
+   the rim survives. */
+.inputField::before {
+  content: '';
+
+  position: absolute;
+  z-index: 0;
+  inset: 5px 12px;
+
+  border-radius: 999px;
+
+  background: #04050f;
+  filter: blur(5px);
+}
+
+.glowWide,
+.glowSoft,
+.glowLine {
+  position: absolute;
+  inset: 0;
+
+  /* Each blurred layer also cuts itself to the pill: its own clip-path runs
+     after its own filter, so this holds even if the parent clip is dropped. */
+  border-radius: 999px;
+  clip-path: inset(0 round 999px);
+}
+
+.glowWide {
+  opacity: 0.35;
+  filter: blur(7px);
+}
+
+.glowWide .ring {
+  --rim: 10px;
+}
+
+.glowSoft {
+  filter: blur(3.5px);
+}
+
+.glowSoft .ring {
+  --rim: 5px;
+}
+
+.glowLine {
+  filter: blur(0.3px);
+}
+
+.glowLine .ring {
+  --rim: 1.5px;
+}
+
+/* Speculars: white strokes fixed on the top and bottom edges. */
+.specTop,
+.specBottom {
+  pointer-events: none;
+
+  position: absolute;
+
+  height: 2px;
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 95%) 50%, transparent);
+  filter: blur(0.5px);
+}
+
+.specTop {
+  top: 0;
+  left: 19%;
+  width: 34%;
+  opacity: 0.75;
+}
+
+.specBottom {
+  bottom: 0;
+  left: 50%;
+  width: 40%;
+}
+
+/* The soft ring's copy is thicker, so its blur reads as a bloom. */
+.glowSoft .specTop,
+.glowSoft .specBottom {
+  height: 5px;
+}
+
+/* ---------------------------------------------------------------------------
+   Email 组件皮肤（类名经 formBoxCusSty / inputCusSty / tipsCusSty 透传）。
+   基础组件样式是单类选择器且 CSS 后加载，会反杀同为单类的皮肤类，
+   故统一加 .inputField 前缀提特异性；tips 绝对定位到胶囊下方，
+   不撑破光圈按 56px 设计的几何。
+   --------------------------------------------------------------------------- */
+
+.inputField .emailFormBox {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+
+  text-align: center;
+}
+
+.inputField .emailInput {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+
+  transition: none;
+
+  :global(input) {
+    position: relative;
+    z-index: 1;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    height: 56px;
+
+    /* 上下对称 padding：无浮动 label，输入文字与 placeholder 始终同位垂直居中 */
+    padding: 0 124px 0 20px;
+    border: 0;
+
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff;
+
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Drop iOS's native text-field chrome so only the pill shows. */
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    outline: 0;
+
+    &::placeholder {
+      color: rgb(255 255 255 / 20%);
+    }
+  }
+
+  /* 胶囊文字按钮：嵌在 pill 右端（wireframe .signupForm button）。
+     width/margin 必须显式声明：基础组件在 <= 1000px 会把按钮拉成 100% 宽并下移
+     10px，特异性相同时后加载的基础样式会反杀这里的定位。 */
+  :global(button) {
+    cursor: pointer;
+
+    position: absolute;
+    z-index: 2;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+
+    width: auto;
+    min-width: 104px;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+
+    /* 站点无全局 button 字体重置，表单控件默认用系统字体；
+       显式继承以对齐 wireframe 的全局 button { font: inherit }。 */
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: normal;
+
+    /* 基础组件 <= 1000px 给按钮加的毛玻璃，胶囊内无内容可透，去掉。 */
+    backdrop-filter: none;
+
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      box-shadow 220ms ease,
+      transform 120ms ease;
+  }
+
+  /* wireframe .signupForm button:not(:disabled):hover：白底 + 环光同源的青/紫双色外发光 */
+  :global(button:not(:disabled):hover) {
+    color: #04060c !important;
+    background: #fff !important;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 55%),
+      0 0 14px rgb(0 224 255 / 45%),
+      0 0 28px rgb(138 60 255 / 35%);
+  }
+
+  :global(button:not(:disabled):active) {
+    transform: scale(0.97);
+  }
+
+  /* 提交中 / 已成功（statusIcons 图标态）：白底黑图标保持不变，不再邀请点击 */
+  :global(.formBoxButtonLoading),
+  :global(.formBoxButtonSuccess) {
+    cursor: default;
+
+    transform: none;
+
+    color: #04060c !important;
+
+    background: #f5f5f7 !important;
+    box-shadow: none;
+  }
+
+  :global(button:focus-visible) {
+    outline: 2px solid rgb(61 139 255 / 45%);
+    outline-offset: 3px;
+  }
+}
+
+/* wireframe .signupMessage：胶囊下方内联提示，13px / 400 / 1.3 行高 / 72% 白 */
+.inputField .emailTips {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: 0;
+
+  height: auto;
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgb(245 245 247 / 72%);
+  text-align: center;
+  letter-spacing: normal;
+}
+
+/* 提交按钮 disabled 态（xreal-site Email 组件以 inline style 设底色，
+   与 wireframe 的 .signupForm button:disabled 对齐） */
+.inputField .emailInput :global(button:disabled) {
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Social icons (NewSocialMedia)
+   --------------------------------------------------------------------------- */
+
+.socials {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .mediaIcons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mediaIconItem {
+    cursor: pointer;
+
+    position: relative;
+
+    width: 60px;
+    height: 60px;
+    margin-left: 36px;
+    border-radius: 50%;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    transition:
+      background 180ms ease,
+      transform 180ms ease;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      background-color: rgb(255 255 255 / 8%);
+
+      .weixinWindow {
+        opacity: 1;
+      }
+    }
+
+    .alink {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .weixinWindow {
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 60px;
+    }
+  }
+}
+
+/* 微信二维码弹窗（链接组 + 社交图标共用一份） */
+.weixinWindow {
+  pointer-events: none;
+
+  position: absolute;
+  bottom: 25px;
+  left: -5%;
+
+  width: 100px;
+  height: 110px;
+
+  opacity: 0;
+
+  transition: 0.2s;
+}
+
+.weixinImg {
+  width: 100px;
+  height: 110px;
+  object-fit: contain;
+}
+
+/* ---------------------------------------------------------------------------
+   Link groups
+   --------------------------------------------------------------------------- */
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.group h3 {
+  margin-bottom: 18px;
+
+  /* Override the global !important h3 title size. */
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: #f5f5f7;
+  letter-spacing: 0;
+}
+
+.groupLinks {
+  a {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: rgb(245 245 247 / 62%);
+
+    transition: color 160ms ease;
+  }
+
+  a:hover {
+    color: #f5f5f7;
+  }
+
+  .weixin {
+    cursor: pointer;
+
+    position: relative;
+
+    display: block;
+
+    margin: 0 0 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: rgb(245 245 247 / 62%);
+
+    transition: color 160ms ease;
+
+    &:hover {
+      color: #fff;
+
+      .weixinWindow {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Legal row (NewPrivacyGlobal)
+   --------------------------------------------------------------------------- */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 72px;
+}
+
+.privacyGlobal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: rgb(245 245 247 / 48%);
+  letter-spacing: 0;
+
+  .privacy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .privacyRights {
+      margin-right: 24px;
+      color: rgb(245 245 247 / 48%);
+    }
+
+    .privacyPolicy {
+      display: inline-flex;
+      flex-wrap: wrap;
+    }
+
+    .policyItem {
+      margin-right: 24px;
+      color: rgb(245 245 247 / 48%);
+      transition: color 160ms ease;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+
+    .policyItem:hover {
+      color: #f5f5f7;
+    }
+  }
+}
+
+/* 移动端智能客服入口（固定定位）可见时，为隐私行预留入口空间 */
+:global(body.support-chat-visible) .privacyGlobal {
+  @media screen and (width <= 700px) {
+    .privacy {
+      margin-bottom: 53px;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   CN stores (NewCnStores)
+   --------------------------------------------------------------------------- */
+
+.cnStoresBox {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+
+  padding: 48px 0 72px;
+
+  :global(button) {
+    all: unset;
+
+    position: relative;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    padding: 20px 40px;
+    border-radius: 64px;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+  }
+}
+
+.btnShine {
+  cursor: pointer;
+
+  background: rgb(0 0 0 / 10%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  backdrop-filter: blur(6px);
+
+  transition: border 0.3s ease;
+}
+
+.btnShine::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  padding: 1px;
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 20%);
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.btnShine::before {
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  padding: 1px;
+  border-radius: 999px;
+
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 10%) 40%, rgb(255 255 255 / 100%) 50%, rgb(255 255 255 / 10%) 60%);
+  background-size: 400% 200%;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.btnShine:hover::before {
+  opacity: 1;
+  transition: opacity 1s ease;
+  animation:
+    border-glow 8s linear infinite,
+    pulse 2s ease-in-out infinite;
+}
+
+@keyframes border-glow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
+
+@media (width <= 700px) {
+  .section {
+    --page: min(100% - 32px, 1120px);
+    --page-title-size: 34px;
+    --page-title-leading: 38px;
+  }
+
+  .root {
+    padding-block: 56px 48px;
+  }
+
+  .cnStoresBox {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 48px;
+  }
+
+  .title {
+    margin-bottom: 40px;
+  }
+
+  .services {
+    padding-bottom: 40px;
+  }
+
+  .content {
+    padding-top: 0;
+  }
+
+  .brandRow {
+    gap: 48px;
+  }
+
+  /* 五枚 60px 图标 + 36px 间距需要换行以适配窄屏（wireframe 同步为 44px / 12px）。
+     必须嵌套在 .socialMedia 下保持与桌面规则相同的特异性（0,2,0），
+     否则媒体查询内的裸 .mediaIconItem（0,1,0）会被桌面 60px/36px 反杀。 */
+  .socials {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .socialMedia {
+    .mediaIconItem {
+      width: 44px;
+      height: 44px;
+      margin-left: 12px;
+
+      .weixinWindow {
+        margin-bottom: 44px;
+      }
+    }
+  }
+
+  /* 窄屏胶囊：提交按钮取消 104px 最小宽改为内容宽，输入文字右距同步收窄（wireframe 同步） */
+  .inputField .emailInput :global(input) {
+    padding-right: 96px;
+  }
+
+  .inputField .emailInput :global(button) {
+    min-width: 0;
+    padding: 0 16px;
+  }
+
+  /* 链接组：单列手风琴，每组折叠在标题后，上下 1px 分隔线 */
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .group {
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .group h3 {
+    margin: 0;
+  }
+
+  .groupToggle {
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+
+    font: inherit;
+    color: inherit;
+    text-align: left;
+
+    background: none;
+  }
+
+  .groupToggle:focus-visible {
+    outline: 2px solid #f5f5f7;
+    outline-offset: 2px;
+  }
+
+  /* ＋ 号随展开转为 － */
+  .groupChevron {
+    position: relative;
+
+    display: block;
+    flex: none;
+
+    width: 12px;
+    height: 12px;
+  }
+
+  .groupChevron::before,
+  .groupChevron::after {
+    content: '';
+
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    width: 12px;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 1px;
+
+    background: currentcolor;
+
+    transition: transform 260ms ease;
+  }
+
+  .groupChevron::after {
+    transform: rotate(90deg);
+  }
+
+  .group[data-open] .groupChevron::after {
+    transform: rotate(0deg);
+  }
+
+  /* 折叠态 0fr，展开 1fr，高度经 grid-row 动画（280ms） */
+  .groupLinks {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 280ms ease,
+      visibility 0s linear 280ms;
+  }
+
+  .group[data-open] .groupLinks {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 280ms ease,
+      visibility 0s;
+  }
+
+  .groupLinksInner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .group[data-open] .groupLinksInner {
+    padding-bottom: 8px;
+  }
+
+  /* 法务链接在上（两列网格），版权收尾在下（wireframe 同步）。
+     桌面规则是 .privacyGlobal .privacy .xxx 三层嵌套（0,3,0），这里必须
+     保持相同层级，否则 margin-right / display: inline-flex 等无法被覆盖。 */
+  .bottom {
+    margin-top: 32px;
+  }
+
+  .privacyGlobal {
+    align-items: stretch;
+
+    .privacy {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 24px;
+      align-items: flex-start;
+
+      .privacyRights {
+        margin-right: 0;
+      }
+
+      .privacyPolicy {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 20px;
+        width: 100%;
+      }
+
+      .policyItem {
+        margin-right: 0;
+
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (width <= 620px) {
+  .inputField {
+    --ring-stretch: 10.5;
+  }
+
+  /* iOS WebKit cuts the halo's blur at its square box, which showed a
+     rectangular outline round the pill's ends. On phones the halo is
+     dropped; the inner glow and the rim light still outline the pill. */
+  .halo {
+    display: none;
+  }
+}
+
+@media (width <= 460px) {
+  .inputField {
+    --ring-stretch: 7.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputField {
+    animation: none;
+  }
+
+  .sweep {
+    opacity: 0;
+    animation: none;
+  }
+
+  .btnShine:hover::before {
+    animation: none;
+  }
+}

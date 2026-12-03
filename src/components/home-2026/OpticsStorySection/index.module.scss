@@ -1,0 +1,981 @@
+// Scoped styles retain source order and original selector specificity.
+:where(.root) :global(a) {
+  font: inherit;
+}
+
+:where(.root) :global(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) :global(p),
+:where(.root) :global(h1),
+:where(.root) :global(h2),
+:where(.root) :global(h3) {
+  margin: 0;
+}
+
+:where(.root) :global(p) {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.root) :global(.shell) {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+:where(.root):global(.section) {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.root) :global(h1) {
+  max-width: 700px;
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem);
+  font-weight: 560;
+  line-height: 0.91;
+}
+
+:where(.root) :global(h2) {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: 0.98;
+}
+
+:where(.root) :global(h3) {
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.12;
+}
+
+:where(.root) :global(.section-head) {
+  max-width: 860px;
+  margin-bottom: 48px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 760px;
+  margin-top: 22px;
+  font-size: 1.05rem;
+}
+
+:where(.root) :global(.btn-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.root) :global(.button) {
+  cursor: pointer;
+
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+
+  font-weight: 620;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+:where(.root) :global(.button.primary) {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.root) :global(.image-box) {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  min-height: 230px;
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--soft);
+}
+
+:where(.root) :global(.image-box > span) {
+  position: relative;
+
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+
+  background: var(--paper);
+}
+
+:where(.root):global(.optic-story) {
+  position: relative;
+
+  height: calc(700 * var(--home-vh, 1dvh));
+  padding: 0 !important;
+  border-bottom: 0;
+
+  background: var(--mid);
+}
+
+:where(.root) :global(.optic-stage) {
+  isolation: isolate;
+  position: sticky;
+  top: 0;
+
+  overflow: hidden;
+
+  height: calc(100 * var(--home-vh, 1dvh));
+  min-height: 620px;
+
+  background: #161719;
+}
+
+:where(.root) :global(.optic-panorama) {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  opacity: 0;
+
+  transition: opacity 0.7s ease;
+}
+
+:where(.root):global(.optic-story.is-panorama-ready .optic-panorama) {
+  opacity: 1;
+}
+
+:where(.root) :global(.optic-panorama canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.root) :global(.optic-stage::after) {
+  display: none;
+}
+
+:where(.root) :global(.optic-panorama-title) {
+  --optic-title-shift: 0px;
+
+  pointer-events: none;
+  will-change: opacity, transform;
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  transform: translateY(var(--optic-title-shift)) !important;
+
+  display: grid;
+  place-items: center;
+
+  padding: 24px;
+
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 28px rgb(0 0 0 / 32%);
+}
+
+:where(.root) :global(.optic-panorama-title h2) {
+  max-width: 590px;
+  font-size: clamp(3.25rem, 5.15vw, 4.75rem);
+  line-height: 0.96;
+  color: inherit;
+}
+
+:where(.root) :global(.optic-frame) {
+  --frame-radius: 20px;
+
+  pointer-events: none;
+  will-change: width, transform;
+
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) scale(0.86);
+
+  aspect-ratio: 21/9;
+  width: min(1167px, calc(100vw - 48px), calc((calc(100 * var(--home-vh, 1dvh)) - 220px) * 2.3333));
+}
+
+:where(.root) :global(.optic-frame-media) {
+  will-change: opacity;
+
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  transform: none;
+
+  width: 100%;
+  height: 100%;
+  border-radius: var(--frame-radius);
+
+  opacity: 0;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+:where(.root) :global(.optic-frame-outline) {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  overflow: visible;
+
+  width: 100%;
+  height: 100%;
+}
+
+:where(.root) :global(.optic-frame-outline path) {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.root) :global(.optic-panorama-label) {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 42%);
+}
+
+:where(.root) :global(.optic-panorama-label strong) {
+  will-change: opacity, transform;
+
+  position: absolute;
+
+  width: 100%;
+  padding: 24px;
+
+  font-size: clamp(2.7rem, 4.1vw, 4rem);
+  font-weight: 520;
+  line-height: 1.02;
+
+  opacity: 0;
+}
+
+:where(.root) :global(.optic-panorama-caption) {
+  --optic-caption-shift: 0px;
+
+  will-change: opacity, transform;
+
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(22px, 4.5vh, 50px);
+  left: 50%;
+  transform: translate(-50%, var(--optic-caption-shift));
+
+  width: min(680px, calc(100% - 48px));
+  margin: 0;
+
+  font-size: 1rem;
+  color: rgb(255 255 255 / 76%);
+  text-shadow: 0 1px 16px rgb(0 0 0 / 42%);
+
+  opacity: 0;
+}
+
+:where(.root):global(.optic-story.is-panorama-fallback) {
+  height: auto;
+  padding: 80px 0 !important;
+}
+
+:where(.root):global(.optic-story.is-panorama-fallback .optic-stage) {
+  position: relative;
+  height: min(900px, calc(100 * var(--home-vh, 1dvh)));
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 64px 0;
+  }
+
+  :where(.root):global(.optic-story) {
+    height: calc(600 * var(--home-vh, 1dvh));
+  }
+
+  :where(.root) :global(.optic-stage) {
+    min-height: 520px;
+  }
+
+  :where(.root) :global(.optic-panorama-title h2) {
+    max-width: 340px;
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  :where(.root) :global(.optic-frame) {
+    aspect-ratio: 21/9;
+    width: calc(100vw - 32px);
+  }
+
+  :where(.root) :global(.optic-panorama-label strong) {
+    font-size: clamp(2.05rem, 9.4vw, 3rem);
+  }
+
+  :where(.root) :global(.optic-panorama-caption) {
+    bottom: 20px;
+    width: calc(100% - 32px);
+    font-size: 0.86rem;
+    line-height: 1.42;
+  }
+}
+
+:global(.immersive-hero ~ section):where(.root):global(.optic-story) {
+  background: var(--mid);
+}
+
+:where(.root) :global(.optic-panorama-caption) {
+  width: min(1000px, calc(100% - 48px));
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.optic-panorama-caption) {
+    white-space: normal;
+  }
+}
+
+:where(.root) :global(.optic-panorama-title h2),
+:where(.root) :global(.optic-panorama-label strong) {
+  --bg-progress: 30;
+  --color-final: #fff;
+
+  color: transparent;
+
+  background-image: linear-gradient(
+    90deg,
+    var(--color-final) 0%,
+    var(--color-final) 30%,
+    var(--sweep-accent) 40%,
+    transparent 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-position-x: calc((100 - var(--bg-progress)) * 1%);
+  background-clip: text;
+  background-size: 350% 100%;
+}
+
+:where(.root) :global(.optic-panorama-caption) {
+  --bg-progress: 30;
+  --color-final: #000;
+  --caption-sweep: #c7c7c7;
+
+  top: clamp(12vh, 18vh, 190px);
+  bottom: auto;
+
+  width: min(1000px, calc(100% - 48px));
+
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  line-height: 31px !important;
+  color: transparent;
+  text-align: center;
+  text-shadow: none;
+  white-space: normal !important;
+
+  background-image: linear-gradient(
+    90deg,
+    var(--color-final) 0%,
+    var(--color-final) 30%,
+    var(--caption-sweep) 40%,
+    transparent 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-position-x: calc((100 - var(--bg-progress)) * 1%);
+  background-clip: text;
+  background-size: 350% 100%;
+}
+
+@media (width >= 561px) {
+  :where(.root) :global(.optic-frame) {
+    aspect-ratio: 16/9;
+    width: min(960px, calc(100vw - 96px), calc((calc(100 * var(--home-vh, 1dvh)) - 220px) * 1.7778));
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.optic-frame) {
+    aspect-ratio: 16/9;
+    width: calc(100vw - 32px);
+  }
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.root) :global(h2) {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: 0.96;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:where(.root):global(.section) {
+  padding: 104px 0;
+}
+
+:where(.root) :global(.section-head) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+
+  max-width: none;
+  margin-bottom: 56px;
+}
+
+:where(.root) :global(.section-head h2) {
+  max-width: 680px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+:where(.root) :global(.button) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root) :global(.button) {
+  min-height: 42px;
+  font-size: 0.8125rem;
+}
+
+:where(.root) :global(.image-box > span) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+:where(.root) :global(.optic-fact strong) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root) :global(.optic-grid) {
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+:where(.root) :global(.optic-copy) {
+  padding: 24px 0;
+}
+
+:where(.root) :global(.optic-copy > p:not(.story-kicker)) {
+  max-width: 520px;
+  margin-top: 24px;
+  font-size: var(--type-body);
+}
+
+:where(.root) :global(.optic-facts) {
+  padding-top: 52px;
+}
+
+:where(.root) :global(.optic-fact strong) {
+  font-size: var(--type-feature);
+}
+
+:where(.root) :global(.optic-fact span) {
+  margin-top: 12px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+@media (width <= 900px) {
+  :where(.root):global(.section) {
+    padding: 82px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  :where(.root) :global(.section-head > p) {
+    max-width: 680px;
+  }
+
+  :where(.root) :global(.optic-grid) {
+    gap: 38px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 68px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+
+  :where(.root) :global(.optic-copy) {
+    padding: 0;
+  }
+}
+
+:where(.root) :global(.optic-stage.is-title-handoff .optic-frame) {
+  display: block;
+}
+
+:where(.root) :global(.optic-stage.is-title-handoff .optic-frame-media) {
+  visibility: hidden;
+}
+
+:where(.root):global(.optic-story),
+:where(.root) :global(.optic-stage) {
+  overflow-anchor: none;
+}
+
+:where(.root):global(.optic-story) {
+  // One viewport for the pinned layout plus 120dvh of animation travel.
+  --optic-story-runway: calc(220 * var(--home-vh, 1dvh));
+
+  z-index: 10;
+  height: var(--optic-story-runway);
+  background: #fff !important;
+}
+
+:where(.root):global(.optic-story.is-optic-flow-released) {
+  // Release the pin back to the content-sized section. The layout keeps its
+  // normal bottom padding; the animation runway must not become empty space.
+  height: auto !important;
+}
+
+:where(.root):global(.optic-story.is-optic-flow-released .optic-layout) {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+}
+
+:global(.immersive-hero ~ section):where(.root):global(.optic-story) {
+  background: #fff !important;
+}
+
+// 上游用 --stage-h（= 舞台视口高；手机端 100lvh）与 --toolbar-gap
+// （= --stage-h − --content-h，手机端为工具条留出的高度）；站点舞台与
+// hero / lineup / why 一致用 100dvh（工具栏收起时随视口变高，模块始终满一
+// 屏），工具条预留机制未引入，故 --toolbar-gap 恒为 0：下面 3 处
+// `calc(… + var(--toolbar-gap))` 与 2 处 var(--stage-h) 均已按 0 / 100dvh 折算。
+:where(.root) :global(.optic-layout) {
+  position: relative;
+  top: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: calc(100 * var(--home-vh, 1dvh));
+
+  // The extra bottom padding keeps the centered content above a mobile toolbar.
+  padding: clamp(72px, 9vh, 104px) 0 clamp(28px, 3.5vh, 44px);
+}
+
+:where(.root) :global(.optic-stage) {
+  position: relative;
+  top: auto;
+
+  overflow: visible;
+  flex: 0 0 auto;
+
+  width: var(--page);
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  border-radius: clamp(18px, 2.4vw, 32px);
+
+  background: transparent;
+}
+
+@media (width >= 761px) {
+  :where(.root) :global(.optic-layout) {
+    justify-content: center;
+    padding-top: clamp(48px, 6vh, 80px);
+
+    /* Keep the animation runway independent from the visible content gap. */
+    padding-bottom: clamp(32px, 4vh, 56px);
+  }
+
+  // The content group is centered as one unit; do not offset only the title
+  // and stage, otherwise the caption creates a second, uneven gap.
+  :where(.root) :global(.optic-layout > .optic-panorama-copy),
+  :where(.root) :global(.optic-layout > .optic-stage),
+  :where(.root) :global(.optic-layout > .optic-panorama-caption) {
+    top: 0;
+  }
+
+  :where(.root) :global(.optic-stage) {
+    flex: 0 0 auto;
+    height: min(calc(58 * var(--home-vh, 1dvh)), 620px);
+  }
+
+  /* The layout is pinned, so whatever runs past the window stays cut off for
+     the whole sequence. Hold it to the window, clear the fixed nav, and let
+     the stage give up the shortfall: the frame is sized from the stage at
+     16:9, so it scales down without changing shape. */
+  :where(.root) :global(.optic-layout) {
+    height: calc(100 * var(--home-vh, 1dvh));
+    padding-top: max(clamp(48px, 6vh, 80px), 88px);
+  }
+
+  :where(.root) :global(.optic-layout > .optic-panorama-copy) {
+    flex-shrink: 0;
+  }
+
+  :where(.root) :global(.optic-stage) {
+    flex-shrink: 1;
+    min-height: 200px;
+  }
+}
+
+:where(.root) :global(.optic-stage .optic-panorama) {
+  --optic-background-blur: 0px;
+  --optic-background-opacity: 1;
+  --optic-background-scale: 1;
+  --optic-canvas-bleed: clamp(48px, 7vh, 96px);
+
+  inset: 0 auto 0 50%;
+  transform: translateX(-50%);
+
+  overflow: visible;
+
+  width: 100vw;
+  border-radius: 0;
+}
+
+:where(.root) :global(.optic-stage .optic-panorama canvas) {
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--optic-canvas-bleed)) 0;
+
+  width: 100%;
+  height: calc(100% + var(--optic-canvas-bleed) + var(--optic-canvas-bleed));
+}
+
+:where(.root) :global(.optic-panorama-backdrop) {
+  position: absolute;
+  z-index: 0;
+  inset: 0 var(--optic-panorama-gutter, 0) 0 var(--optic-panorama-gutter, 0);
+
+  overflow: hidden;
+
+  border-radius: var(--optic-panorama-radius, 0);
+
+  background: #f1f0ef;
+}
+
+:where(.root) :global(.optic-stage .optic-panorama video[data-optic-panorama-video]) {
+  will-change: filter, opacity, transform;
+
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transform: scale(var(--optic-background-scale));
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  backface-visibility: hidden;
+  opacity: var(--optic-background-opacity);
+  object-fit: fill;
+  filter: blur(var(--optic-background-blur));
+}
+
+:where(.root) :global(.optic-panorama-copy) {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  width: min(var(--page-title-box-width), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 clamp(26px, 3vh, 38px);
+
+  color: #111;
+  text-align: center;
+}
+
+:where(.root) :global(.optic-panorama-title) {
+  pointer-events: none;
+
+  position: relative;
+  inset: auto;
+  transform: translateY(var(--optic-title-shift, 0)) !important;
+
+  display: block;
+
+  padding: 0;
+
+  color: #111;
+  text-align: center;
+  text-shadow: none;
+
+  opacity: 1 !important;
+}
+
+:where(.root):global(.optic-story .optic-panorama-title h2) {
+  --color-final: #111;
+  --title-reveal-color: #111;
+
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: clamp(3.75rem, 5.2vw, 4.5rem) !important;
+  line-height: 0.96 !important;
+}
+
+:where(.root) :global(.optic-panorama-caption) {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  transform: translateY(var(--optic-caption-shift, 0)) !important;
+
+  flex-shrink: 0;
+
+  width: min(1000px, calc(100% - 32px));
+  margin: clamp(24px, 3vh, 36px) auto 0;
+
+  font-size: clamp(16px, 1.3vw, 19px) !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  color: rgb(17 17 17 / 72%) !important;
+  text-align: center;
+  text-shadow: none;
+
+  opacity: 1 !important;
+  background: none !important;
+
+  -webkit-text-fill-color: rgb(17 17 17 / 72%) !important;
+}
+
+:where(.root) :global(.optic-frame) {
+  width: min(1167px, calc(100% - 48px), calc((calc(100 * var(--home-vh, 1dvh)) - 220px) * 2.3333));
+}
+
+@media (width <= 760px) {
+  :where(.root) :global(.optic-layout) {
+    padding: clamp(52px, 7vh, 72px) 0 24px;
+  }
+
+  :where(.root) :global(.optic-stage) {
+    height: min(calc(58 * var(--home-vh, 1dvh)), 520px);
+  }
+
+  :where(.root) :global(.optic-stage .optic-panorama) {
+    --optic-canvas-bleed: clamp(32px, 6vh, 64px);
+  }
+
+  :where(.root) :global(.optic-panorama-copy) {
+    display: block;
+  }
+
+  :where(.root) :global(.optic-panorama-caption) {
+    max-width: 680px;
+    margin: 22px auto 0;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.optic-layout) {
+    // Phones: the title, card and caption run well short of the full-height
+    // pinned layout, so centring them left a tall blank band above the title
+    // as the section scrolled in. Seat the group just under the floating
+    // header instead; the spare height falls below the caption.
+    justify-content: flex-start;
+
+    // The FOV beat pushes the caption 32px down with a transform
+    // (opticTextPushDistance), which takes no layout space; reserve it so the
+    // caption never slides under the next section on short phone viewports.
+    padding: 96px 0 calc(20px + 32px);
+  }
+
+  :where(.root) :global(.optic-frame) {
+    width: calc(100% - 32px);
+  }
+
+  :where(.root) :global(.optic-stage) {
+    // Phones: the card takes whatever height the title and caption leave in
+    // the one-screen layout, so no blank band sits under the caption. 4:3 is
+    // the floor on short screens; the cap keeps it from turning into a strip
+    // on very tall ones. The scripts size the inner frame from the card.
+    flex: 1 1 auto;
+
+    width: calc(100% - 32px);
+    height: auto;
+    min-height: calc((100vw - 32px) * 3 / 4);
+    max-height: calc((100vw - 32px) * 1.6);
+  }
+
+  // The card is no longer the clip's 16:9, so crop the panorama instead of
+  // squeezing it into the box.
+  :where(.root) :global(.optic-stage .optic-panorama video[data-optic-panorama-video]) {
+    object-fit: cover;
+  }
+
+  :where(.root) :global(.optic-panorama-copy) {
+    width: calc(100% - 32px);
+  }
+
+  :where(.root):global(.optic-story .optic-panorama-title h2) {
+    font-size: clamp(2.75rem, 12vw, 3.5rem) !important;
+  }
+
+  :where(.root) :global(.optic-panorama-caption) {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+}
+
+:where(.root):global(.optic-story) {
+  min-height: 0;
+}
+
+@media (width <= 760px) {
+  :where(.root):global(.optic-story) {
+    --optic-story-runway: calc(300 * var(--home-vh, 1dvh));
+
+    height: var(--optic-story-runway);
+  }
+}
+
+:where(.root):global(.optic-story) {
+  scroll-padding-top: clamp(20px, 3vh, 40px);
+}
+
+:where(.root):global([data-optic-panorama] .optic-panorama-title),
+:where(.root):global([data-optic-panorama] .optic-panorama-label),
+:where(.root):global([data-optic-panorama] .optic-panorama-caption) {
+  text-shadow: none !important;
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+:where(.root) :global(h2),
+:where(.root) :global(.section-head h2),
+:where(.root) :global(.optic-panorama-title h2),
+:where(.root) :global(.optic-panorama-label strong) {
+  font-size: var(--type-heading) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.button) {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+:where(.root) :global(.optic-panorama-caption) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.optic-panorama-title h2) {
+  --title-reveal-color: #111;
+  --title-reveal-accent: var(--sweep-accent, #c7c7c7);
+  --title-reveal-progress: 30;
+
+  color: transparent !important;
+
+  background-image: linear-gradient(
+    90deg,
+    var(--title-reveal-color) 0%,
+    var(--title-reveal-color) 30%,
+    var(--title-reveal-accent) 40%,
+    transparent 50%,
+    transparent 60%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-position-x: calc((100 - var(--title-reveal-progress)) * 1%) !important;
+  background-clip: text !important;
+  background-size: 350% 100% !important;
+
+  -webkit-text-fill-color: transparent !important;
+}
+
+:where(.root) :global(.optic-panorama-title h2) {
+  background-position-x: calc((100 - var(--bg-progress, 30)) * 1%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root) :global(.optic-panorama-title h2) {
+    --title-reveal-progress: 100;
+    --bg-progress: 100;
+  }
+}
+
+@media (width <= 560px) {
+  // Match the Industry card media titles (REAL 3D) on phones.
+  :where(.root) :global(.optic-panorama-label strong) {
+    font-size: clamp(20px, 3.2vw, 56px) !important;
+    line-height: 1.1 !important;
+  }
+}

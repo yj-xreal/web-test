@@ -1,0 +1,324 @@
+/* 新版首页 ProductCatalog（CMS 驱动）。
+   上游 ProductCatalog.module.scss 迭代多轮，此处取其最终生效的一套：
+   浅灰底、单行 258×320 白卡横滑（≥701px）、手机 52vw 轨道、
+   产品图铺满卡片、底部白渐变托住标题 / Explore / 购物车按钮。 */
+
+/* 段根同时带 id="products"：用 ID 复合选择器压过首页的
+   `hero ~ section.section { background: var(--paper) }`（(0,2,1)），
+   否则浅灰底会被拍成白色。 */
+.root:global(.section):global(#products) {
+  isolation: isolate;
+  padding-block: clamp(64px, 7vw, 104px);
+  border: 0;
+  background: #f5f5f7;
+}
+
+/* 与 knowledge 段的左右安全边距对齐（home.css 的 #products 规则带 !important）。 */
+.root:global(#products) > :global(.shell) {
+  width: calc(100% - 32px) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+
+@media (width >= 1101px) {
+  .root:global(#products) > :global(.shell) {
+    width: min(1120px, calc(100% - 48px)) !important;
+    max-width: 1120px !important;
+  }
+}
+
+.catalog-head {
+  display: flex;
+  gap: 30px;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 42px;
+}
+
+@media (width <= 900px) {
+  .catalog-head {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+/* 单行横滑轨道：卡片不换行、不压缩，溢出时左右滚动。 */
+.catalog {
+  --catalog-gutter: 16px;
+
+  scrollbar-width: none;
+  scroll-padding-inline: var(--catalog-gutter);
+  scroll-snap-type: inline mandatory;
+
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+
+  padding-bottom: 10px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.catalog::-webkit-scrollbar {
+  display: none;
+}
+
+@media (width >= 701px) {
+  .catalog {
+    justify-content: safe center;
+
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-inline: calc(50% - 50vw) !important;
+    padding-inline: var(--catalog-gutter) !important;
+  }
+}
+
+@media (width >= 1101px) {
+  .catalog {
+    --catalog-gutter: max(24px, calc((100vw - 1120px) / 2));
+  }
+}
+
+@media (width >= 1200px) {
+  .catalog {
+    justify-content: start;
+  }
+}
+
+/* 卡片本体：固定宽高比，产品图绝对定位铺满，文案压在底部。 */
+.catalog > :global(.product-card) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  isolation: isolate;
+  position: relative;
+
+  overflow: hidden;
+  display: flex;
+  flex: 0 0 258px;
+  flex-direction: column;
+
+  aspect-ratio: 258 / 320;
+  width: 258px;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgb(11 11 13 / 10%);
+  border-radius: 24px;
+
+  text-align: center;
+
+  background: #fff;
+  box-shadow: none;
+}
+
+@media (width >= 1200px) {
+  .catalog > :global(.product-card) {
+    scroll-snap-stop: normal;
+    height: 320px !important;
+  }
+}
+
+/* 产品图铺满整卡；底部渐隐出白色卡脚。 */
+.catalog > :global(.product-card) > :global(.image-box) {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  overflow: hidden;
+  display: block;
+
+  aspect-ratio: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: calc(24px - 1px);
+
+  background: #efeff2;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalog > :global(.product-card)::before {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    to top,
+    #fff 0%,
+    rgb(255 255 255 / 97%) 4%,
+    rgb(255 255 255 / 90%) 8%,
+    rgb(255 255 255 / 78%) 13%,
+    rgb(255 255 255 / 65%) 17%,
+    rgb(255 255 255 / 50%) 21%,
+    rgb(255 255 255 / 35%) 25%,
+    rgb(255 255 255 / 22%) 29%,
+    rgb(255 255 255 / 10%) 34%,
+    rgb(255 255 255 / 3%) 38%,
+    rgb(255 255 255 / 0%) 42%
+  );
+}
+
+/* 标题：上游 24/28、700、左对齐，margin-top:auto 把文案块压到卡片底部。 */
+.catalog > :global(.product-card) > .product-title {
+  position: relative;
+  z-index: 2;
+  transform: translateY(2px);
+
+  margin: auto 0 0 !important;
+  padding: 0 6px;
+
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 28px !important;
+  color: #1d1d1f;
+  text-align: left;
+}
+
+/* 按钮行：Explore 撑满剩余宽度 + 34px 圆形购物车按钮（上游同款）。 */
+.catalog > :global(.product-card) > :global(.btn-row) {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 0 !important;
+  padding: 26px 2px 2px;
+}
+
+.explore-button {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ShinyButtonCMS 内容是定宽 128px；在 Explore 槽里铺满宽度并压到 34px。 */
+.explore-button > div {
+  width: 100% !important;
+  height: 34px !important;
+}
+
+.explore-button > div > div {
+  width: 100% !important;
+  height: 34px !important;
+  font-size: 13px !important;
+}
+
+.secondary-button {
+  cursor: pointer;
+
+  display: grid;
+  flex: 0 0 34px !important;
+  place-items: center;
+
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(11 11 13 / 6%);
+  border-radius: 50%;
+
+  color: #86868b;
+  text-decoration: none;
+
+  background: #f5f5f7;
+}
+
+.secondary-button:is(:hover, :focus-visible) {
+  border-color: rgb(11 11 13 / 6%);
+  color: #86868b;
+  background: #f5f5f7;
+}
+
+.cart-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* 手机：轨道贴边滚动，一屏一张紧凑卡片。 */
+@media (width <= 700px) {
+  .catalog {
+    scroll-padding-inline: 16px;
+
+    box-sizing: border-box;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-inline: calc(50% - 50vw) !important;
+    padding-inline: 16px !important;
+  }
+
+  .catalog > :global(.product-card) {
+    scroll-snap-align: start;
+    flex: 0 0 min(52vw, 210px);
+    width: min(52vw, 210px);
+    max-width: min(52vw, 210px);
+  }
+
+  .catalog > :global(.product-card) > .product-title {
+    font-size: 20px !important;
+    line-height: 24px !important;
+  }
+
+  .catalog > :global(.product-card) > :global(.btn-row) {
+    padding-top: 16px;
+  }
+
+  .secondary-button {
+    flex-basis: 32px !important;
+
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+}
+
+/* 轨道入场：整条轨道进入视口时卡片依次上浮。 */
+.catalog.is-motion-ready > :global(.product-card) {
+  transform: translateY(28px);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) var(--product-delay, 0ms),
+    opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1) var(--product-delay, 0ms);
+}
+
+.catalog.is-motion-ready > :global(.product-card).is-inview {
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog.is-motion-ready > :global(.product-card) {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

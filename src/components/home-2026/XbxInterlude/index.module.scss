@@ -1,0 +1,372 @@
+.xbx-interlude {
+  isolation: isolate;
+  position: relative;
+
+  overflow: clip;
+
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+
+  color: var(--ink);
+
+  background: linear-gradient(to top, #bfe7ff 0%, #eaf7ff 46%, #ffffff 100%);
+}
+
+.xbx-ultralight-sticky {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: 100%;
+  min-height: 0;
+  padding: clamp(54px, 8vh, 104px) max(24px, calc((100% - min(1120px, calc(100% - 48px))) / 2)) clamp(32px, 5vh, 68px);
+}
+
+.xbx-ultralight-copy {
+  will-change: opacity, transform;
+
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vh, 18px);
+  align-items: center;
+
+  max-width: 920px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.xbx-ultralight-copy h2 {
+  max-width: 900px;
+
+  font-size: clamp(2.7rem, 4.15vw, 4.1rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.xbx-ultralight-copy > p:last-child {
+  max-width: 720px;
+
+  font-size: clamp(0.88rem, 1.18vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.xbx-product-card {
+  pointer-events: none;
+  will-change: transform;
+
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(18px, 3vw, 48px);
+  left: clamp(18px, 3vw, 48px);
+  transform-origin: left bottom;
+  transform: scale(0);
+
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(108px, 38%) minmax(0, 1fr);
+  align-items: start;
+
+  width: min(300px, calc(100% - clamp(36px, 6vw, 96px)));
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgb(15 23 42 / 8%);
+  border-radius: 22px;
+
+  color: var(--ink);
+
+  /* Same glass as the scrolled header shell. */
+  background: rgb(255 255 255 / 52%);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: 0 20px 55px rgb(0 0 0 / 16%);
+
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.xbx-product-card:global(.is-visible) {
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* The card itself is the link, so the whole surface is clickable. */
+a.xbx-product-card {
+  cursor: pointer;
+}
+
+.xbx-product-image {
+  /* Nudge the shot toward the copy; it overlaps the details' left padding. */
+  position: relative;
+  left: 10px;
+
+  overflow: hidden;
+  align-self: start;
+
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: 21px 0 0 21px;
+
+  background: transparent;
+}
+
+.xbx-product-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+.xbx-product-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+
+  min-width: 0;
+  padding: 18px 16px 18px 8px;
+
+  text-align: center;
+}
+
+.xbx-product-details h3 {
+  margin: 0;
+  font-size: 1.5rem !important;
+  line-height: 1 !important;
+}
+
+.xbx-product-details h3 :where(.xbx-product-logo) {
+  display: block;
+  width: auto;
+  height: 23px;
+
+  /* The lineup wordmark is white; render it in ink on the frosted card. */
+  filter: brightness(0);
+}
+
+.xbx-product-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin-top: 16px;
+}
+
+.xbx-product-actions :global(.button) {
+  min-height: 32px;
+  padding: 6px 22px;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+.xbx-product-actions :global(.button.primary) {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+}
+
+/* xbx brand yellow; light, so it takes ink rather than white. The homepage's
+   shared capsule skin (ProductCatalog) paints every button with !important, so
+   this needs the homepage root and !important to win. */
+:global(.home-2026) .xbx-product-actions :global(.button.primary) {
+  color: #111 !important;
+  background: #ebfa32 !important;
+}
+
+:global(.home-2026) .xbx-product-actions :global(.button.primary):is(:hover, :focus-visible) {
+  color: #111 !important;
+  background: #dcec1c !important;
+}
+
+.xbx-product-action-icon {
+  display: none;
+}
+
+.xbx-ultralight-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+  background: #dff3ff;
+}
+
+@media (width <= 700px) {
+  .xbx-ultralight-sticky {
+    padding: 48px 16px 28px;
+  }
+}
+
+/* A slim bar, centred at every width: a small shot, the logo, and the button
+   reduced to a round arrow on the logo's right (the same treatment as the AURA
+   card). */
+.xbx-product-card {
+  right: 0;
+  bottom: 20px;
+  left: 0;
+  transform-origin: center bottom;
+
+  grid-template-columns: 64px max-content;
+  align-items: center;
+
+  /* Hug the shot, logo and arrow, with no slack between them. */
+  width: max-content;
+  max-width: calc(100% - 48px);
+  margin-inline: auto;
+  border-radius: 999px;
+
+  box-shadow: none;
+}
+
+.xbx-product-image {
+  left: 14px;
+  border-radius: 0;
+}
+
+.xbx-product-details {
+  flex-direction: row;
+  gap: 16px;
+  justify-content: flex-start;
+  padding: 10px 12px 10px 20px;
+}
+
+.xbx-product-details h3 :where(.xbx-product-logo) {
+  /* The wordmark's weight sits low (only the b rises above the x-height),
+     so centring its box leaves it looking low against the arrow. */
+  transform: translateY(-2px);
+  height: 18px;
+}
+
+.xbx-product-actions {
+  flex: 0 0 auto;
+  width: auto;
+  margin-top: 0;
+}
+
+.xbx-product-actions :global(.button) {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.xbx-product-action-label {
+  position: absolute;
+
+  overflow: hidden;
+
+  width: 1px;
+  height: 1px;
+
+  white-space: nowrap;
+
+  clip-path: inset(50%);
+}
+
+.xbx-product-action-icon {
+  display: block;
+}
+
+/* Desktop: the same bar, raised higher in the section. */
+@media (width >= 701px) {
+  .xbx-product-card {
+    bottom: clamp(56px, 11vh, 120px);
+  }
+}
+
+@media (width <= 700px) {
+  .xbx-ultralight-copy h2 {
+    font-size: clamp(2.2rem, 9vw, 3.6rem) !important;
+    line-height: 1.02 !important;
+  }
+}
+
+@media (width <= 700px) {
+  .xbx-ultralight-copy > p:last-child {
+    max-width: 340px;
+    font-size: 0.84rem;
+  }
+}
+
+.xbx-interlude {
+  background: linear-gradient(to top, #bfe7ff 0%, #eaf7ff 46%, #ffffff 100%);
+}
+
+.xbx-interlude {
+  min-height: 0;
+}
+
+.xbx-interlude .xbx-ultralight-sticky {
+  position: relative;
+  top: auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.xbx-interlude h2 {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+.xbx-ultralight-copy h2 {
+  font-size: var(--type-display) !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+.xbx-ultralight-copy h2:global(.is-title-reveal-ready) {
+  --title-reveal-color: #111;
+
+  font-weight: 600 !important;
+  color: transparent !important;
+}
+
+/* Phones: drop the 16:9 frame for a full-screen portrait stage. The film
+   covers it edge to edge (cropped to its centre), the copy sits at the top
+   and the card at the bottom, clear of a mobile toolbar. */
+@media (width <= 700px) {
+  /* 上游用 --stage-h / --content-h（手机端 100lvh / 100dvh）设高；站点舞台与
+     hero / lineup / why / optics / scenes 一致用 100dvh（工具栏收起时随视口
+     变高，模块始终满一屏），故此处 2 处一并折算。 */
+  .xbx-interlude {
+    aspect-ratio: auto;
+    height: calc(100 * var(--home-vh, 1dvh));
+  }
+
+  .xbx-interlude .xbx-ultralight-sticky {
+    height: calc(100 * var(--home-vh, 1dvh));
+    padding: 104px 16px 28px;
+  }
+}

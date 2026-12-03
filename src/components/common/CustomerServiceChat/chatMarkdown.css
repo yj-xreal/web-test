@@ -1,0 +1,86 @@
+/* CustomerServiceChat AI 回复 markdown 样式
+   排版主体用项目统一的 @tailwindcss/typography（prose prose-sm，ChatPanel 中挂载），
+   本文件只覆盖 prose 中不适合聊天气泡的少量属性，保持气泡视觉与设计稿一致。 */
+
+/* 气泡内文字颜色/行高继承气泡本身（prose 默认深灰），段落/标题间距收敛 */
+
+/* 长串字符防溢出（prose 已有 break-words 全局覆盖，这里兜底 anywhere） */
+.chat-markdown {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* 段落/列表：行高 120%，段间距 6px */
+.chat-markdown p,
+.chat-markdown ul,
+.chat-markdown ol {
+  margin: 6px 0;
+  line-height: 1.2;
+}
+
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+
+.chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3,
+.chat-markdown h4,
+.chat-markdown h5,
+.chat-markdown h6 {
+  margin: 0.6em 0 0.3em;
+  font-size: 1em;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* 加粗/链接沿用气泡文字色，链接下划线 */
+.chat-markdown strong {
+  color: inherit;
+}
+
+.chat-markdown a {
+  color: inherit;
+}
+
+/* 行内代码：芯片样式（浅灰底圆角），并去掉 prose 默认给 code 前后加的反引号装饰 */
+.chat-markdown code {
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+
+  font-weight: 500;
+  color: inherit;
+
+  background: rgb(0 0 0 / 7%);
+}
+
+.chat-markdown code::before,
+.chat-markdown code::after {
+  content: none;
+}
+
+/* 代码块：浅底横向滚动，内部 code 恢复无芯片样式
+   color 必须显式覆盖：prose 默认给 pre 上的是 --tw-prose-pre-code（#e5e7eb 浅灰），
+   配深色底才可读；这里底已改为浅灰，浅灰字会被磨玻璃面板吞掉，故改为继承气泡文字色 */
+.chat-markdown pre {
+  overflow-x: auto;
+
+  margin: 0.5em 0;
+  padding: 0.6em 0.75em;
+  border-radius: 8px;
+
+  color: inherit;
+
+  background: rgb(0 0 0 / 7%);
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat-markdown pre code {
+  padding: 0;
+  background: none;
+}

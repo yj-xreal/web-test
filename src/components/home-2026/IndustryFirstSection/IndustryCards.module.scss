@@ -1,0 +1,107 @@
+// Swiper owns the between-card margins; retain the original native rail padding.
+.cards[data-revealed='false'] {
+  // Preserve measurable card bounds for the fullscreen-to-card transition.
+  :global(.screen-validation-card-chip .screen-validation-card-screen) {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  :global(.screen-validation-card-copy),
+  :global(.screen-validation-card-dots) {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  :global(.screen-validation-card:not(.screen-validation-card-chip)) {
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+
+.cards {
+  :global(.screen-validation-card-copy),
+  :global(.screen-validation-card-dots) {
+    opacity: 1;
+    transition: opacity 1.05s ease;
+  }
+
+  :global(.screen-validation-card:not(.screen-validation-card-chip)) {
+    opacity: 1;
+    transition: opacity 1.05s ease;
+  }
+}
+
+// Once revealed, only the current card shows; its neighbours are hidden (they
+// still swipe in). Swiper moves .swiper-slide-active as soon as the rail snaps
+// over. Visibility follows the fade so a hidden card takes no taps.
+.cards[data-revealed='true'] {
+  :global(.screen-validation-card) {
+    transition:
+      opacity 0.4s ease,
+      visibility 0s;
+  }
+
+  :global(.screen-validation-card:not(.swiper-slide-active)) {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+}
+
+.rail[data-swiper-ready='true'] {
+  gap: 0;
+}
+
+.navigation {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 100;
+  top: calc(50% - 60px); // Adjust based on card visual center
+  right: 0;
+  left: 0;
+  transform: translateY(-50%);
+
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0 10px;
+
+  @media (width >= 701px) {
+    display: none;
+  }
+}
+
+.navButton {
+  pointer-events: auto;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+
+  color: #fff;
+
+  background: rgb(255 255 255 / 20%);
+  backdrop-filter: blur(10px);
+
+  transition: all 0.3s ease;
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}

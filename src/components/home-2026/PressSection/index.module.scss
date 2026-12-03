@@ -1,0 +1,1806 @@
+// Preserve the authored selector specificity; runtime classes remain stable.
+
+:where(.root) :global(.press-grid) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+:where(.root) :global(.press-card) {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 230px;
+  padding: 18px;
+  border: 1px solid var(--line);
+
+  background: var(--white);
+}
+
+:where(.root) :global(.press-logo-wrap) {
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+:where(.root) :global(.press-logo) {
+  display: block;
+
+  width: auto;
+  max-width: 142px;
+  height: auto;
+  max-height: 25px;
+
+  opacity: 0.9;
+  filter: grayscale(1) brightness(0);
+}
+
+:where(.root) :global(.press-card blockquote) {
+  margin: 30px 0;
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+:where(.root) :global(.press-card a) {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+:where(.root) :global(.award-strip) {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+
+:where(.root) :global(.award) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  aspect-ratio: 1/1;
+  padding: 14px;
+
+  background: var(--mid);
+
+  transition: background 0.18s;
+}
+
+:where(.root) :global(.award:hover),
+:where(.root) :global(.award:focus-visible) {
+  background: var(--soft);
+}
+
+:where(.root) :global(.award-logo-wrap) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  width: 100%;
+  height: 42px;
+}
+
+:where(.root) :global(.award-logo) {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 38px;
+
+  object-fit: contain;
+  object-position: left top;
+}
+
+:where(.root) :global(.award-logo-awe) {
+  max-height: 34px;
+  filter: invert(1);
+}
+
+:where(.root) :global(.award-logo-fast-company) {
+  max-height: 24px;
+}
+
+:where(.root) :global(.award-logo-time) {
+  max-height: 28px;
+}
+
+:where(.root) :global(.award-logo-red-dot) {
+  max-height: 38px;
+}
+
+:where(.root) :global(.award span) {
+  font-size: 0.57rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+@media (width <= 900px) {
+  :where(.root) :global(.press-grid) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  :where(.root) :global(.award-strip) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.press-grid) {
+    scroll-snap-type: inline mandatory;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    grid-auto-columns: min(82vw, 340px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 12px;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :where(.root) :global(.press-card) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 270px;
+  }
+
+  :where(.root) :global(.award-strip) {
+    scroll-snap-type: inline mandatory;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    grid-auto-columns: min(58vw, 220px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 8px;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :where(.root) :global(.award) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+:where(.root) :global(.press-card small) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+:where(.root) :global(.press-carousel) {
+  position: relative;
+}
+
+:where(.root) :global(.press-carousel .press-grid) {
+  overflow: hidden;
+  display: block;
+}
+
+:where(.root) :global(.press-carousel .press-card) {
+  display: none;
+  min-height: 300px;
+  padding: 28px;
+}
+
+:where(.root) :global(.press-carousel .press-card.is-active) {
+  display: flex;
+}
+
+:where(.root) :global(.press-logo-nav) {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin-top: 14px;
+  border: 1px solid var(--line);
+}
+
+:where(.root) :global(.press-logo-button) {
+  cursor: pointer;
+
+  min-width: 0;
+  height: 64px;
+  padding: 14px 12px;
+  border: 0;
+  border-left: 1px solid var(--line);
+
+  background: transparent;
+
+  transition: background 0.18s;
+}
+
+:where(.root) :global(.press-logo-button:first-child) {
+  border-left: 0;
+}
+
+:where(.root) :global(.press-logo-button:hover),
+:where(.root) :global(.press-logo-button:focus-visible),
+:where(.root) :global(.press-logo-button.is-active) {
+  background: var(--soft);
+}
+
+:where(.root) :global(.press-logo-button img) {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24px;
+  margin: auto;
+
+  opacity: 0.82;
+  filter: grayscale(1) brightness(0);
+}
+
+:where(.root) :global(.press-logo-button.is-active img) {
+  opacity: 1;
+}
+
+:where(.root) :global(.press-carousel-controls) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+
+  margin-top: 14px;
+}
+
+:where(.root) :global(.press-carousel-count) {
+  min-width: 54px;
+  font:
+    600 var(--type-label) / 1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-align: center;
+}
+
+:where(.root) :global(.press-carousel-button) {
+  cursor: pointer;
+
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+
+  font-size: 1.2rem;
+  line-height: 1;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+
+:where(.root) :global(.press-carousel-button:hover),
+:where(.root) :global(.press-carousel-button:focus-visible) {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.root) :global(.press-grid) {
+  gap: 16px;
+}
+
+:where(.root) :global(.press-card) {
+  min-height: 240px;
+  padding: 20px;
+}
+
+:where(.root) :global(.press-card blockquote) {
+  margin: 34px 0;
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.3;
+}
+
+:where(.root) :global(.press-card a) {
+  font-size: 0.8125rem;
+}
+
+:where(.root) :global(.award-strip) {
+  margin-top: 24px;
+}
+
+:where(.root) :global(.award) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root):global(#press) {
+  // Section surface; the marquee edge fades read it so they blend into it.
+  --press-bg: #f5f5f7;
+
+  padding-top: clamp(88px, 10vw, 136px);
+  padding-bottom: clamp(88px, 10vw, 136px);
+  border-bottom: 0;
+  background: var(--press-bg);
+}
+
+:where(.root):global(#press .section-head) {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+:where(.root):global(#press .section-head::before) {
+  display: none;
+}
+
+:where(.root):global(#press .section-head h2) {
+  max-width: none;
+  font-size: clamp(2.7rem, 5.2vw, 5rem) !important;
+  line-height: 1 !important;
+}
+
+:where(.root):global(#press .section-head > p) {
+  max-width: 620px;
+  margin: 20px auto 0;
+
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #666;
+}
+
+:where(.root):global(#press .press-masonry) {
+  overflow-anchor: none;
+
+  position: relative;
+
+  padding: 8px;
+  border-radius: 14px;
+
+  background: #f1f1ef;
+  box-shadow: inset 0 0 0 1px rgb(17 17 17 / 5%);
+}
+
+:where(.root):global(#press .press-grid) {
+  overflow: visible;
+  display: block;
+  column-count: 4;
+  column-gap: 12px;
+}
+
+:where(.root):global(#press .press-masonry.is-looping) {
+  overflow: hidden;
+  height: min(680px, 72vh);
+}
+
+:where(.root):global(#press .press-masonry.is-looping .press-grid) {
+  overflow: visible;
+  display: grid;
+  column-count: initial;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+
+  height: 100%;
+}
+
+:where(.root):global(#press .press-column) {
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+  border-radius: 9px;
+}
+
+:where(.root):global(#press .press-column-track) {
+  --press-loop-distance: 0px;
+
+  will-change: transform;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  animation: press-column-scroll var(--press-duration, 18s) linear infinite;
+}
+
+:where(.root):global(#press .press-column-set) {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 12px;
+}
+
+:where(.root):global(#press .press-column-set .press-card) {
+  margin-bottom: 0;
+}
+
+:where(.root):global(#press .press-column:nth-child(2) .press-column-track) {
+  --press-duration: 21s;
+
+  animation-direction: reverse;
+}
+
+:where(.root):global(#press .press-column:nth-child(3) .press-column-track) {
+  --press-duration: 19s;
+}
+
+:where(.root):global(#press .press-column:nth-child(4) .press-column-track) {
+  --press-duration: 23s;
+
+  animation-direction: reverse;
+}
+
+@keyframes press-column-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, calc(-1 * var(--press-loop-distance)), 0);
+  }
+}
+
+:where(.root):global(#press .press-card) {
+  cursor: pointer;
+
+  position: relative;
+
+  display: flex;
+  break-inside: avoid;
+
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 22px 20px 20px;
+  border: 0;
+  border-radius: 9px;
+
+  color: #111;
+  text-decoration: none;
+
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(17 17 17 / 6%);
+}
+
+:where(.root):global(#press .press-card) {
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+:where(.root):global(#press .press-card:hover) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgb(17 17 17 / 9%);
+}
+
+:where(.root):global(#press .press-masonry.is-motion-ready .press-card) {
+  transform: translateY(34px) scale(0.975);
+  opacity: 0;
+  transition-delay: var(--press-delay, 0ms);
+}
+
+:where(.root):global(#press .press-masonry.is-motion-ready .press-card.is-inview) {
+  transform: none;
+  opacity: 1;
+}
+
+:where(.root):global(#press .press-masonry.is-motion-ready .press-card.is-inview:hover) {
+  transform: translateY(-3px);
+}
+
+:where(.root):global(#press .press-masonry.is-looping .press-card) {
+  transform: none;
+  opacity: 1;
+  transition: box-shadow 0.25s ease;
+}
+
+:where(.root):global(#press .press-masonry.is-looping .press-card:hover) {
+  transform: translateY(-3px);
+}
+
+:where(.root):global(#press .press-card::before) {
+  content: '“';
+
+  position: static;
+
+  display: block;
+  order: -1;
+
+  height: 34px;
+  margin: 0 0 10px;
+
+  font-family: inherit !important;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 0.85;
+  color: #b4b4ae;
+}
+
+:where(.root):global(#press .press-logo-wrap) {
+  align-items: flex-start;
+  height: 30px;
+  margin-bottom: clamp(20px, 2.1vw, 34px);
+}
+
+:where(.root):global(#press .press-logo) {
+  max-width: 142px;
+  max-height: 24px;
+  opacity: 0.84;
+  filter: grayscale(1) brightness(0);
+}
+
+:where(.root):global(#press .press-card blockquote) {
+  margin: auto 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.28rem) !important;
+  font-weight: var(--weight-heading);
+  line-height: 1.2 !important;
+}
+
+:where(.root):global(#press .press-card:nth-child(2)) {
+  min-height: 248px;
+}
+
+:where(.root):global(#press .press-card:nth-child(4)) {
+  min-height: 224px;
+}
+
+:where(.root):global(#press .press-card:nth-child(5)) {
+  min-height: 262px;
+}
+
+:where(.root):global(#press .press-card:nth-child(7)) {
+  min-height: 236px;
+}
+
+:where(.root):global(#press .press-card:hover) {
+  box-shadow: 0 8px 22px rgb(17 17 17 / 9%);
+}
+
+:where(.root):global(#press .press-card:focus-visible) {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+:where(.root):global(#press .award-strip) {
+  margin-top: 24px;
+}
+
+@media (width <= 900px) {
+  :where(.root):global(#press .press-grid) {
+    column-count: 2;
+  }
+
+  :where(.root):global(#press .press-masonry.is-looping .press-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(#press) {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  :where(.root):global(#press .section-head) {
+    margin-bottom: 34px;
+    text-align: left;
+  }
+
+  :where(.root):global(#press .section-head::before) {
+    margin-bottom: 15px;
+  }
+
+  :where(.root):global(#press .section-head > p) {
+    margin-left: 0;
+  }
+
+  :where(.root):global(#press .press-masonry) {
+    padding: 6px;
+    border-radius: 10px;
+  }
+
+  :where(.root):global(#press .press-grid) {
+    column-count: 1;
+  }
+
+  :where(.root):global(#press .press-masonry.is-looping) {
+    height: min(620px, 72vh);
+  }
+
+  :where(.root):global(#press .press-masonry.is-looping .press-grid) {
+    scroll-snap-type: none;
+
+    overflow: hidden;
+    overscroll-behavior: initial;
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+
+  :where(.root):global(#press .press-card) {
+    margin-bottom: 8px;
+    padding: 20px 18px 18px;
+  }
+
+  :where(.root):global(#press .press-card:nth-child(n)) {
+    min-height: 0;
+  }
+}
+
+:where(.root):global(#press > .shell),
+:where(.root):global(#press ~ .section > .shell) {
+  width: min(1600px, calc(100vw - clamp(24px, 3vw, 48px)));
+}
+
+@media (width <= 560px) {
+  :where(.root):global(#press > .shell),
+  :where(.root):global(#press ~ .section > .shell) {
+    width: calc(100vw - 24px);
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root) :global(.press-carousel .press-grid) {
+    scroll-snap-type: none;
+    overflow: hidden;
+    display: block;
+  }
+
+  :where(.root) :global(.press-carousel .press-card) {
+    display: none;
+    min-height: 270px;
+  }
+
+  :where(.root) :global(.press-carousel .press-card.is-active) {
+    display: flex;
+  }
+
+  :where(.root) :global(.press-logo-nav) {
+    scroll-snap-type: inline mandatory;
+    overflow-x: auto;
+    display: flex;
+  }
+
+  :where(.root) :global(.press-logo-button) {
+    scroll-snap-align: start;
+    flex: 0 0 132px;
+  }
+}
+
+:where(.root) :global(.press-card blockquote),
+:where(.root) :global(.press-carousel-button) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(.press-card a),
+:where(.root) :global(.press-carousel-count),
+:where(.root) :global(.award span) {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+:where(.root):global(#press .press-card blockquote) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root):global(#press .section-head h2) {
+  font-size: var(--type-heading) !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+:where(.root):global(#press .award-strip) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 3.2vw, 48px) clamp(20px, 2.4vw, 34px);
+  margin-top: clamp(34px, 5vw, 72px);
+}
+
+:where(.root):global(#press .award) {
+  position: relative;
+  transform: translateY(0);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  aspect-ratio: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+
+  color: var(--ink);
+  text-decoration: none;
+
+  background: transparent;
+
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:where(.root):global(#press .award-visual) {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: clamp(220px, 27vw, 390px);
+  border: 1px solid rgb(17 17 17 / 6%);
+
+  background: #e4e5e6;
+}
+
+:where(.root):global(#press .award-visual::after) {
+  display: none;
+}
+
+:where(.root):global(#press .award-logo-wrap) {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: min(68%, 340px);
+  height: auto;
+  margin: 0;
+}
+
+:where(.root):global(#press .award-logo) {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(76px, 10vw, 150px);
+
+  opacity: 0.9;
+  object-fit: contain;
+  object-position: center;
+  filter: grayscale(1) brightness(0);
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.35s ease;
+}
+
+:where(.root):global(#press .award-logo-awe) {
+  max-height: clamp(70px, 9vw, 132px);
+  filter: grayscale(1) brightness(0);
+}
+
+:where(.root):global(#press .award-logo-fast-company) {
+  max-height: clamp(54px, 7vw, 100px);
+}
+
+:where(.root):global(#press .award-logo-time) {
+  max-height: clamp(64px, 8vw, 116px);
+}
+
+:where(.root):global(#press .award-logo-red-dot) {
+  max-height: clamp(78px, 10vw, 146px);
+}
+
+:where(.root):global(#press .award-copy) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+
+  width: 100%;
+  padding: 20px 2px 0;
+}
+
+:where(.root):global(#press .award-kicker) {
+  font:
+    600 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: #777;
+  text-transform: uppercase;
+}
+
+:where(.root):global(#press .award-copy strong) {
+  max-width: 19ch;
+  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  font-weight: 560;
+  line-height: 1.02;
+}
+
+:where(.root):global(#press .award-copy span) {
+  transform: translateY(-6px);
+
+  overflow: hidden;
+
+  max-width: 34ch;
+  max-height: 0;
+  margin-top: -6px;
+
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.35;
+  color: #666;
+
+  opacity: 0;
+
+  transition:
+    max-height 0.42s cubic-bezier(0.22, 0.8, 0.24, 1),
+    margin-top 0.35s ease,
+    opacity 0.28s ease,
+    transform 0.42s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:where(.root):global(#press .award:hover),
+:where(.root):global(#press .award:focus-visible) {
+  z-index: 2;
+  transform: scale(1.035);
+}
+
+:where(.root):global(#press .award:hover .award-logo),
+:where(.root):global(#press .award:focus-visible .award-logo) {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+:where(.root):global(#press .award:hover .award-copy span),
+:where(.root):global(#press .award:focus-visible .award-copy span) {
+  transform: translateY(0);
+  max-height: 3em;
+  margin-top: 0;
+  opacity: 1;
+}
+
+:where(.root):global(#press .award:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award-strip) {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  :where(.root):global(#press .award-visual) {
+    min-height: min(68vw, 330px);
+  }
+
+  :where(.root):global(#press .award-logo-wrap) {
+    width: 62%;
+  }
+
+  :where(.root):global(#press .award-copy) {
+    padding-top: 16px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(#press .award-strip) {
+    scroll-snap-type: none !important;
+
+    overflow-x: visible !important;
+    grid-auto-columns: auto !important;
+    grid-auto-flow: row !important;
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(#press .award),
+  :where(.root):global(#press .award-logo),
+  :where(.root):global(#press .award-copy span) {
+    transition: none !important;
+  }
+}
+
+:where(.root):global(#press .award-strip) {
+  scrollbar-color: #b8b8b4 transparent;
+  scrollbar-width: thin;
+  scroll-snap-type: inline mandatory;
+
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  display: flex;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  gap: clamp(18px, 2.4vw, 34px);
+
+  padding: 0 0 14px;
+}
+
+:where(.root):global(#press .award) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  flex: 0 0 clamp(300px, 31vw, 430px);
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award-strip) {
+    scroll-snap-type: inline mandatory !important;
+
+    overflow: auto hidden !important;
+    display: flex;
+    grid-auto-columns: auto !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: none !important;
+    gap: 14px;
+
+    padding-bottom: 12px;
+  }
+
+  :where(.root):global(#press .award) {
+    flex-basis: min(82vw, 340px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(#press .award-strip) {
+    scroll-behavior: auto;
+  }
+}
+
+:where(.root):global(#press .award) {
+  transform: none;
+  transition:
+    flex-basis 0.62s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:where(.root):global(#press .award-visual) {
+  aspect-ratio: 1.38;
+  min-height: 0;
+}
+
+:where(.root):global(#press .award:hover),
+:where(.root):global(#press .award:focus-visible) {
+  transform: none;
+  flex-basis: clamp(380px, 40vw, 560px);
+}
+
+:where(.root):global(#press .award-copy span) {
+  transform: none;
+
+  max-height: none;
+  margin-top: 0;
+
+  opacity: 1;
+
+  transition: none;
+}
+
+:where(.root):global(#press .award-copy .award-more) {
+  transform: translateY(-6px);
+
+  overflow: hidden;
+
+  max-height: 0;
+  margin-top: -6px;
+
+  opacity: 0;
+
+  transition:
+    max-height 0.48s cubic-bezier(0.22, 0.8, 0.24, 1),
+    margin-top 0.35s ease,
+    opacity 0.3s ease,
+    transform 0.48s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:where(.root):global(#press .award:hover .award-more),
+:where(.root):global(#press .award:focus-visible .award-more) {
+  transform: none;
+  max-height: 3em;
+  margin-top: 0;
+  opacity: 1;
+}
+
+:where(.root):global(#press .award:hover .award-logo),
+:where(.root):global(#press .award:focus-visible .award-logo) {
+  transform: scale(1.03);
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award:hover),
+  :where(.root):global(#press .award:focus-visible) {
+    flex-basis: min(88vw, 390px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root):global(#press .award),
+  :where(.root):global(#press .award-copy .award-more) {
+    transition: none !important;
+  }
+}
+
+:where(.root):global(#press .award-strip) {
+  align-items: flex-start;
+}
+
+:where(.root):global(#press .award-strip) {
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
+}
+
+:where(.root):global(#press .award-strip::-webkit-scrollbar) {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:where(.root):global(#press .award) {
+  align-self: flex-start;
+  justify-content: flex-start;
+  transition:
+    flex-basis 0.62s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:where(.root):global(#press .award-copy) {
+  flex: none;
+  padding-top: clamp(18px, 2.1vw, 28px);
+}
+
+:where(.root):global(#press .award-kicker) {
+  display: none;
+}
+
+:where(.root):global(#press .award:hover),
+:where(.root):global(#press .award:focus-visible) {
+  transition-delay: 0ms;
+}
+
+:where(.root):global(#press .award) {
+  flex-basis: clamp(260px, 27vw, 380px);
+}
+
+:where(.root):global(#press .award-visual) {
+  border: 0;
+  background: transparent;
+}
+
+:where(.root):global(#press .award-logo) {
+  opacity: 1;
+  filter: none;
+}
+
+:where(.root):global(#press .award-logo-awe) {
+  filter: brightness(0);
+}
+
+:where(.root):global(#press .award:hover),
+:where(.root):global(#press .award:focus-visible) {
+  flex-basis: clamp(330px, 35vw, 500px);
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award) {
+    flex-basis: min(76vw, 315px);
+  }
+
+  :where(.root):global(#press .award:hover),
+  :where(.root):global(#press .award:focus-visible) {
+    flex-basis: min(84vw, 350px);
+  }
+}
+
+:where(.root):global(#press .press-logo),
+:where(.root):global(#press .press-logo-button img) {
+  opacity: 1;
+  filter: none;
+}
+
+:where(.root):global(#press .award-logo-wrap) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+
+  width: 100%;
+  height: clamp(44px, 4vw, 56px);
+  margin-inline: auto;
+}
+
+:where(.root):global(#press .award-logo),
+:where(.root):global(#press .award-logo-awe),
+:where(.root):global(#press .award-logo-fast-company),
+:where(.root):global(#press .award-logo-time),
+:where(.root):global(#press .award-logo-red-dot) {
+  width: auto;
+  max-width: min(58%, 260px);
+  height: clamp(44px, 4vw, 56px);
+  max-height: none;
+  margin-inline: auto;
+
+  object-position: center;
+}
+
+:where(.root):global(#press .award-visual) {
+  aspect-ratio: auto;
+  height: clamp(104px, 8vw, 120px);
+}
+
+:where(.root):global(#press .award-logo-time) {
+  height: clamp(36px, 3vw, 44px);
+}
+
+:where(.root):global(#press .award-logo-red-dot) {
+  height: clamp(56px, 5vw, 72px);
+}
+
+/* Recognition cards are intentionally static: every field is visible at
+   rest and the complete lockup is centred within a consistent card width. */
+:where(.root):global(#press .award),
+:where(.root):global(#press .award:hover),
+:where(.root):global(#press .award:focus-visible) {
+  transform: none;
+  flex-basis: clamp(260px, 27vw, 380px);
+  align-items: center;
+  transition: opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:where(.root):global(#press .award-logo),
+:where(.root):global(#press .award:hover .award-logo),
+:where(.root):global(#press .award:focus-visible .award-logo) {
+  transform: none;
+  transition: none;
+}
+
+:where(.root):global(#press .award-copy) {
+  gap: 4px;
+  align-items: center;
+  padding-top: clamp(14px, 1.2vw, 18px);
+  text-align: center;
+}
+
+:where(.root):global(#press .award-copy strong),
+:where(.root):global(#press .award-copy span) {
+  margin-inline: auto;
+}
+
+:where(.root):global(#press .award-copy strong) {
+  width: 100%;
+  max-width: none;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+:where(.root):global(#press .press-card blockquote) {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+}
+
+:where(.root):global(#press .press-card:hover),
+:where(.root):global(#press .press-masonry.is-motion-ready .press-card.is-inview:hover),
+:where(.root):global(#press .press-masonry.is-looping .press-card:hover) {
+  transform: none;
+  box-shadow: 0 1px 0 rgb(17 17 17 / 6%);
+}
+
+:where(.root):global(#press .award-copy span) {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 16px !important;
+  color: #6f6f6f;
+}
+
+:where(.root):global(#press .award-copy .award-more),
+:where(.root):global(#press .award:hover .award-more),
+:where(.root):global(#press .award:focus-visible .award-more) {
+  transform: none;
+
+  overflow: visible;
+
+  max-height: none;
+  margin-top: 0;
+
+  opacity: 1;
+
+  transition: none;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award),
+  :where(.root):global(#press .award:hover),
+  :where(.root):global(#press .award:focus-visible) {
+    flex-basis: min(76vw, 315px);
+  }
+}
+
+/* Three identical sets keep both autoplay and bidirectional manual swipes
+   seamless, while the edge layers soften each card's entry and exit. */
+:where(.root):global(#press .award-marquee) {
+  --award-marquee-gap: clamp(12px, 1.4vw, 22px);
+  --award-cycle-gap: clamp(40px, 4vw, 64px);
+
+  position: relative;
+  overflow: visible;
+  margin-top: clamp(34px, 5vw, 72px);
+  box-shadow: none;
+}
+
+:where(.root):global(#press .award-marquee-frame) {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.root):global(#press .award-viewport) {
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  scrollbar-width: none;
+
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+
+  box-shadow: none;
+
+  -ms-overflow-style: none;
+}
+
+:where(.root):global(#press .award-viewport::-webkit-scrollbar) {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:where(.root):global(#press .award-viewport:active) {
+  cursor: grabbing;
+  user-select: none;
+}
+
+:where(.root):global(#press .award-strip) {
+  scroll-snap-type: none;
+
+  position: relative;
+  z-index: 1;
+  transform: none;
+
+  overflow: visible;
+  display: flex;
+  gap: var(--award-cycle-gap);
+
+  width: max-content;
+  margin-top: 0;
+  padding: 0;
+
+  box-shadow: none;
+
+  animation: none;
+}
+
+:where(.root):global(#press .award) {
+  user-select: none;
+  box-shadow: none;
+
+  -webkit-user-drag: none;
+}
+
+:where(.root):global(#press .award img) {
+  user-select: none;
+
+  -webkit-user-drag: none;
+}
+
+:where(.root):global(#press .award-set) {
+  display: flex;
+  flex: none;
+  gap: var(--award-marquee-gap);
+  align-items: flex-start;
+
+  padding-right: 0;
+}
+
+/* 注意：两侧遮罩的共享声明必须拆成 ::before / ::after 两条独立规则。
+   Next 的 Lightning CSS 管线会把 `a::before, a::after` 分组选择器合并成
+   `a:is(:before, :after)` 之类的 `:is()` 形式，而 `:is()` 内不允许出现伪元素，
+   整条规则会被浏览器判非法丢弃，遮罩就整条消失（content 计算成 none）。 */
+:where(.root):global(#press .award-marquee-frame::before) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  bottom: -8px;
+
+  width: clamp(64px, 9vw, 150px);
+}
+
+:where(.root):global(#press .award-marquee-frame::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  bottom: -8px;
+
+  width: clamp(64px, 9vw, 150px);
+}
+
+:where(.root):global(#press .award-marquee-frame::before) {
+  left: 0;
+  background: linear-gradient(90deg, var(--press-bg) 0%, rgb(245 245 247 / 84%) 36%, rgb(245 245 247 / 0%) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+:where(.root):global(#press .award-marquee-frame::after) {
+  right: 0;
+  background: linear-gradient(270deg, var(--press-bg) 0%, rgb(245 245 247 / 84%) 36%, rgb(245 245 247 / 0%) 100%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award-marquee-frame::before) {
+    width: 54px;
+  }
+
+  :where(.root):global(#press .award-marquee-frame::after) {
+    width: 54px;
+  }
+}
+
+/* Three copies make the four-card media pages a continuous bidirectional
+   marquee while preserving direct touch, trackpad and mouse control. */
+:where(.root):global(#press .press-slider) {
+  --review-card-gap: 12px;
+
+  width: 100%;
+}
+
+:where(.root):global(#press .press-slider-frame) {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.root):global(#press .press-slider-viewport) {
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  scrollbar-width: none;
+
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+
+  width: 100%;
+
+  outline: none;
+
+  -ms-overflow-style: none;
+}
+
+:where(.root):global(#press .press-slider-viewport::-webkit-scrollbar) {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:where(.root):global(#press .press-slider-viewport:focus-visible) {
+  outline: 2px solid #111;
+  outline-offset: 4px;
+}
+
+:where(.root):global(#press .press-slider-viewport:active) {
+  cursor: grabbing;
+}
+
+:where(.root):global(#press .press-slider-track) {
+  display: flex;
+  gap: var(--review-card-gap);
+  width: 100%;
+}
+
+:where(.root):global(#press .press-slider-set) {
+  display: flex;
+  flex: 0 0 calc(200% + var(--review-card-gap));
+  gap: var(--review-card-gap);
+  width: calc(200% + var(--review-card-gap));
+}
+
+:where(.root):global(#press .press-slider-page) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 0 0 calc((100% - var(--review-card-gap)) / 2);
+  gap: var(--review-card-gap);
+
+  width: calc((100% - var(--review-card-gap)) / 2);
+}
+
+:where(.root):global(#press .press-slider .press-card) {
+  user-select: none;
+
+  width: auto;
+  min-width: 0;
+  min-height: clamp(240px, 20vw, 290px) !important;
+  margin: 0;
+  padding: clamp(22px, 2vw, 30px);
+  border: 1px solid rgb(17 17 17 / 10%);
+  border-radius: 14px;
+
+  background: #fff;
+  box-shadow: none;
+
+  transition: none;
+
+  -webkit-user-drag: none;
+}
+
+:where(.root):global(#press .press-slider .press-card:hover) {
+  transform: none;
+  box-shadow: none;
+}
+
+:where(.root):global(#press .press-slider .press-card::before) {
+  height: auto;
+  margin: 0 0 14px;
+  font-size: 2.4rem;
+}
+
+:where(.root):global(#press .press-slider .press-logo-wrap) {
+  height: 30px;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+:where(.root):global(#press .press-slider .press-logo) {
+  max-width: 142px;
+  max-height: 24px;
+}
+
+:where(.root):global(#press .press-slider .press-logo-toms-guide) {
+  width: min(130px, 100%);
+  max-width: none;
+  max-height: 30px;
+}
+
+:where(.root):global(#press .press-slider .press-logo-engadget) {
+  width: min(138px, 100%);
+  max-width: none;
+  max-height: 30px;
+}
+
+:where(.root):global(#press .press-slider .press-logo-digital-trends) {
+  width: min(158px, 100%);
+  max-width: none;
+  max-height: 28px;
+}
+
+:where(.root):global(#press .press-slider .press-logo-android-central) {
+  width: min(190px, 100%);
+  max-width: none;
+  max-height: 22px;
+}
+
+:where(.root):global(#press .press-slider .press-card blockquote) {
+  max-width: none;
+  margin: auto 0 0;
+
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+}
+
+/* 同上：共享声明拆成两条规则，避免 Lightning CSS 合并成带伪元素的 :is() 后被丢弃。 */
+:where(.root):global(#press .press-slider-frame::before) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  bottom: -8px;
+
+  width: clamp(64px, 9vw, 150px);
+}
+
+:where(.root):global(#press .press-slider-frame::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  bottom: -8px;
+
+  width: clamp(64px, 9vw, 150px);
+}
+
+:where(.root):global(#press .press-slider-frame::before) {
+  left: 0;
+  background: linear-gradient(90deg, var(--press-bg) 0%, rgb(245 245 247 / 84%) 36%, rgb(245 245 247 / 0%) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+:where(.root):global(#press .press-slider-frame::after) {
+  right: 0;
+  background: linear-gradient(270deg, var(--press-bg) 0%, rgb(245 245 247 / 84%) 36%, rgb(245 245 247 / 0%) 100%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+:where(.root):global(#press .press-slider-nav) {
+  // The hero's step track (StepNavigator): a translucent pill holding 6px
+  // white dots, the active one stretching to 45px.
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+  height: 22px;
+  margin: 16px auto 0;
+  padding: 0 8px;
+  border-radius: 999px;
+
+  background: rgb(0 0 0 / 10%);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%);
+}
+
+:where(.root):global(#press .press-slider-nav button) {
+  cursor: pointer;
+
+  position: relative;
+
+  flex: 0 0 auto;
+
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 56%);
+
+  transition:
+    width 420ms cubic-bezier(0.22, 1.15, 0.36, 1),
+    background 260ms ease;
+
+  // Extend the hit area vertically without overlapping neighbouring dots.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -15px -3.5px;
+  }
+
+  &:hover {
+    background: rgb(255 255 255 / 94%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+:where(.root):global(#press .press-slider-nav button.is-active) {
+  width: 45px;
+  background: rgb(255 255 255 / 94%);
+}
+
+:where(.root):global(#press .press-slider-nav button:focus-visible) {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+@media (width <= 560px) {
+  :where(.root):global(#press .press-slider-frame::before) {
+    width: 54px;
+  }
+
+  :where(.root):global(#press .press-slider-frame::after) {
+    width: 54px;
+  }
+
+  :where(.root):global(#press .press-slider-page) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(.root):global(#press .press-slider .press-card) {
+    min-height: 240px !important;
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-wrap) {
+    margin-bottom: 24px;
+  }
+
+  :where(.root):global(#press .press-slider .press-card blockquote) {
+    font-size: 17px !important;
+    line-height: 22px !important;
+  }
+}
+
+/* Award product and year share one metadata line under the title. */
+:where(.root):global(#press .award-copy) {
+  flex-flow: row wrap;
+  gap: 4px 6px;
+  justify-content: center;
+}
+
+:where(.root):global(#press .award-copy strong) {
+  flex: 0 0 100%;
+}
+
+:where(.root):global(#press .award-copy > span) {
+  margin-inline: 0;
+  white-space: nowrap;
+}
+
+:where(.root):global(#press .award-copy .award-more::before) {
+  content: '·';
+  margin-right: 6px;
+}
+
+/* The strip is only the marquee's content; .award-viewport is the scroller.
+   Earlier mobile rules turned the strip into a nested snap container, which
+   swallowed touch swipes (overscroll containment) before they reached the
+   viewport. */
+:where(.root):global(#press .award-strip) {
+  scroll-snap-type: none !important;
+  overflow: visible !important;
+  padding-bottom: 0 !important;
+}
+
+:where(.root):global(#press .award) {
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award-marquee) {
+    --award-marquee-gap: 8px;
+    --award-cycle-gap: 8px;
+  }
+
+  :where(.root):global(#press .award),
+  :where(.root):global(#press .award:hover),
+  :where(.root):global(#press .award:focus-visible) {
+    /* Size each card to its longest line so product · year never wraps. */
+    flex-basis: auto;
+    min-width: 168px;
+    padding-inline: 6px;
+  }
+
+  :where(.root):global(#press .award-visual) {
+    height: 76px;
+  }
+
+  :where(.root):global(#press .award-logo-wrap),
+  :where(.root):global(#press .award-logo),
+  :where(.root):global(#press .award-logo-awe),
+  :where(.root):global(#press .award-logo-fast-company) {
+    height: 36px;
+  }
+
+  :where(.root):global(#press .award-logo-time) {
+    height: 30px;
+  }
+
+  :where(.root):global(#press .award-logo-red-dot) {
+    height: 46px;
+  }
+
+  :where(.root):global(#press .award-copy) {
+    padding-top: 10px;
+  }
+
+  :where(.root):global(#press .award-copy strong) {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  :where(.root):global(#press .award-copy span) {
+    font-size: 12px !important;
+    line-height: 16px !important;
+  }
+
+  :where(.root):global(#press .award-copy .award-more::before) {
+    margin-right: 5px;
+  }
+}
+
+/* Below desktop, a page sized to the viewport squeezes four cards into narrow
+   columns (one or two words per line). Give each card a fixed width and let the
+   pages run as one continuous row instead. */
+@media (width <= 1100px) {
+  :where(.root):global(#press .press-slider-set),
+  :where(.root):global(#press .press-slider-page) {
+    flex: none;
+    width: max-content;
+  }
+
+  :where(.root):global(#press .press-slider-page) {
+    grid-template-columns: repeat(4, clamp(260px, 30vw, 320px));
+  }
+}
+
+/* Phones: wide, short cards. */
+@media (width <= 560px) {
+  :where(.root):global(#press .press-slider-page) {
+    grid-template-columns: repeat(4, min(78vw, 320px));
+  }
+
+  :where(.root):global(#press .press-slider .press-card) {
+    min-height: 0 !important;
+    padding: 16px 18px 18px;
+  }
+
+  :where(.root):global(#press .press-slider .press-card::before) {
+    display: none;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-wrap) {
+    height: 22px;
+    margin-bottom: 20px;
+  }
+
+  /* Logos run at ~80% of the desktop size so the quote leads the card. */
+  :where(.root):global(#press .press-slider .press-logo) {
+    max-width: 114px;
+    max-height: 19px;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-toms-guide) {
+    width: min(104px, 100%);
+    max-width: none;
+    max-height: 24px;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-engadget) {
+    width: min(110px, 100%);
+    max-width: none;
+    max-height: 24px;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-digital-trends) {
+    width: min(126px, 100%);
+    max-width: none;
+    max-height: 22px;
+  }
+
+  :where(.root):global(#press .press-slider .press-logo-android-central) {
+    width: min(152px, 100%);
+    max-width: none;
+    max-height: 18px;
+  }
+
+  /* Cards in a row share the tallest quote's height; the auto top margin
+     keeps every quote on the card's bottom edge. */
+  :where(.root):global(#press .press-slider .press-card blockquote) {
+    margin: auto 0 0;
+    font-size: 16px !important;
+    line-height: 21px !important;
+  }
+}
+
+/* Product and year share one unbreakable line under the title. */
+:where(.root):global(#press .award-meta) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  justify-content: center;
+
+  margin-inline: auto;
+
+  white-space: nowrap;
+}
+
+:where(.root):global(#press .award-meta > span) {
+  margin-inline: 0;
+}
+
+@media (width <= 700px) {
+  :where(.root):global(#press .award-copy) {
+    flex-flow: column nowrap;
+    gap: 2px;
+  }
+}

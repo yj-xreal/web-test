@@ -1,0 +1,1005 @@
+// XREAL AURATHON 落地页（首屏之后的 10 屏）版式。
+// 严格对齐 Figma 导出（XREAL AURATHON_Desktop）：内容宽 960、Diatype 标题、Noto 正文 weight350、
+// 正文色 rgba(255,255,255,.6)、金色渐变 #FAB447→#FEDA88、卡片圆角 20。
+
+.pageSection {
+  --aur-gold-1: #fab447;
+  --aur-gold-2: #feda88;
+  --aur-gold-line: rgb(246 205 157 / 20%);
+  --aur-line: rgb(255 255 255 / 10%);
+  --aur-line-strong: rgb(255 255 255 / 20%);
+  --aur-text: #fff;
+  --aur-text-2: rgb(255 255 255 / 60%);
+  --aur-text-3: rgb(255 255 255 / 40%);
+  --aur-ease: cubic-bezier(0.24, 1, 0.28, 1);
+
+  position: relative;
+  padding: 0 24px;
+  font-family: var(--font-noto-sans-jp), system-ui, sans-serif;
+  color: var(--aur-text);
+}
+
+.padT {
+  padding-top: 120px;
+}
+
+.padB {
+  padding-bottom: 120px;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.heading {
+  margin: 0 0 60px;
+
+  font-family: var(--font-geist-xreal-diatype), var(--font-noto-sans-jp), sans-serif;
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 150%;
+  text-align: center;
+}
+
+.headingJp {
+  font-family: var(--font-noto-sans-jp), sans-serif;
+}
+
+.footnote {
+  margin: 60px auto 0;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-3);
+  text-align: center;
+}
+
+/* 主按钮：白底实心（Your Turn / Last Call） */
+.pill {
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 24px;
+  border: 1px solid var(--aur-line-strong);
+  border-radius: 999px;
+
+  font-family: var(--font-geist-xreal-diatype), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 120%;
+  color: #111;
+  letter-spacing: -0.02em;
+
+  background: #fff;
+
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+/* 次按钮：描边（Store）；设计为实心白描边 */
+.pillGhost {
+  border-color: #fff;
+  color: #fff;
+  background: transparent;
+
+  &:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 8%);
+  }
+}
+
+/* ---------- ABOUT ---------- */
+.aboutBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+
+  max-width: 960px;
+  margin: 0 auto;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-2);
+}
+
+/* 开头三行：一个段落，靠 150% 行距紧凑排布，左对齐 */
+.aboutIntro {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* 问句：左对齐（与正文同左缘），24/700 */
+.aboutStrong {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 150%;
+  color: #fff;
+  text-align: left;
+}
+
+.aboutParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.aboutParagraph {
+  margin: 0;
+}
+
+/* ---------- GUIDE ---------- */
+.guideLayout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+}
+
+.guideTabs {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 40px 20px;
+  border-left: 1px solid var(--aur-line);
+}
+
+/* 共享选中指示条：桌面为左侧竖条（随 tab 上下滑动），移动端为下划线 */
+.guideIndicator {
+  pointer-events: none;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(var(--ind-y, 0));
+
+  width: 2px;
+  height: var(--ind-h, 0);
+
+  background: var(--aur-text);
+
+  transition:
+    transform 0.28s var(--aur-ease),
+    width 0.28s var(--aur-ease),
+    height 0.28s var(--aur-ease);
+}
+
+.guideTab {
+  cursor: pointer;
+
+  position: relative;
+
+  padding: 0 0 0 16px;
+  border: 0;
+
+  font-family: var(--font-geist-xreal-diatype), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 120%;
+  color: rgb(255 255 255 / 20%);
+  text-align: left;
+
+  background: none;
+
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.guideTabActive {
+  color: #fff;
+}
+
+/* 固定高度：各 tab 切换时面板不跳动；正文超长时在内部滚动 */
+.guidePanel {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 480px;
+  padding: 40px 40px 24px;
+  border: 1px solid var(--aur-line);
+  border-radius: 20px;
+
+  /* 底部渐变遮罩：滚到底时由内边距让出空间；72px 让位下 ELIGIBILITY 不产生滚动条 */
+  &::after {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 72px;
+
+    background: linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, #000 100%);
+  }
+}
+
+.guidePanelContent {
+  scrollbar-color: rgb(255 255 255 / 40%) transparent;
+  scrollbar-width: thin;
+
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  height: 100%;
+  padding-bottom: 72px;
+
+  animation: guide-fade 0.22s ease;
+}
+
+@keyframes guide-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideIndicator {
+    transition: none;
+  }
+
+  .guidePanelContent {
+    animation: none;
+  }
+}
+
+.guideBlockHeading {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 120%;
+  color: #fff;
+}
+
+.guideParagraph {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-2);
+}
+
+.guideBullets {
+  margin: 0;
+  padding-left: 1.2em;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-2);
+  list-style: disc;
+  list-style-position: outside;
+
+  li {
+    margin-bottom: 2px;
+
+    &::marker {
+      color: var(--aur-text-2);
+    }
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+/* ---------- YOUR TURN / LAST CALL（整图卡片，文案与按钮已烘焙在图内） ---------- */
+.ctaImageCard {
+  overflow: hidden;
+  display: block;
+
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 20px;
+
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.92;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- ENTRY PERKS ---------- */
+.perksInner {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.perksCoupon {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.perksNote {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-3);
+}
+
+.perksCta {
+  align-self: center;
+}
+
+/* ---------- AWARDS ---------- */
+.awardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* 整张奖项卡图（已含文字/产品），直接铺图 */
+.awardCardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- SCHEDULE ---------- */
+.scheduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.scheduleRow {
+  cursor: pointer;
+
+  overflow: hidden;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+
+  padding: 0 40px;
+  border-radius: 20px;
+
+  background-color: rgb(17 17 17 / 60%);
+  background-image: var(--step-bg);
+  background-position: center;
+  background-size: cover;
+}
+
+/* 桌面 hover / 键盘聚焦 / 触屏点击 共用展开态 */
+.scheduleRow:hover,
+.scheduleRow:focus-visible,
+.scheduleRowOpen {
+  background-image: var(--step-bg-open);
+}
+
+/* 展开时隐藏右侧编号，正文占满整行 */
+.scheduleRow:hover .scheduleNo,
+.scheduleRow:focus-visible .scheduleNo,
+.scheduleRowOpen .scheduleNo {
+  display: none;
+}
+
+/* 左侧内容列：标题 → 正文(展开) → 日期(底部) */
+.scheduleMeta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 30px 0;
+}
+
+.scheduleLabel {
+  margin: 0;
+
+  font-family: var(--font-geist-xreal-diatype), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 120%;
+}
+
+/* 展开/收起：grid 行高 0fr→1fr，对任意正文高度平滑过渡 */
+.scheduleBodyWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--aur-ease);
+}
+
+.scheduleRow:hover .scheduleBodyWrap,
+.scheduleRow:focus-visible .scheduleBodyWrap,
+.scheduleRowOpen .scheduleBodyWrap {
+  grid-template-rows: 1fr;
+}
+
+/* 内层裁剪，收起时整段（含顶部间距）收成 0 */
+.scheduleBodyInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.scheduleBody {
+  margin: 0;
+  padding-top: 10px;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-2);
+}
+
+/* 日期在列尾 → 展开后落到最底部 */
+.scheduleDate {
+  margin: 10px 0 0;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--aur-text-3);
+  text-transform: uppercase;
+}
+
+.scheduleSub {
+  margin-left: 10px;
+  font-weight: 400;
+}
+
+.scheduleNo {
+  flex: none;
+  align-self: flex-start;
+
+  margin-top: 30px;
+  margin-right: 27px;
+
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 62px;
+  color: rgb(255 255 255 / 20%);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scheduleBodyWrap {
+    transition: none;
+  }
+}
+
+/* ---------- JUDGES ---------- */
+.judgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.judgeCard {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 260px;
+  border: 1px solid var(--aur-line);
+  border-radius: 20px;
+}
+
+.judgeHasBio {
+  cursor: pointer;
+}
+
+/* 默认层：头像 + 姓名/所属/职务 */
+.judgeFace {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+
+  height: 100%;
+  padding: 39px 18px 0;
+
+  text-align: center;
+
+  transition: opacity 0.22s ease;
+}
+
+/* 简介层：hover/focus/展开时淡入覆盖 */
+.judgeBio {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px 20px;
+
+  opacity: 0;
+
+  transition: opacity 0.22s ease;
+
+  p {
+    width: 240px;
+    max-width: 100%;
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 40%);
+    text-align: left;
+    text-indent: 1em;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+}
+
+.judgeHasBio:hover .judgeFace,
+.judgeHasBio:focus-visible .judgeFace,
+.judgeCardOpen .judgeFace {
+  opacity: 0;
+}
+
+.judgeHasBio:hover .judgeBio,
+.judgeHasBio:focus-visible .judgeBio,
+.judgeCardOpen .judgeBio {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .judgeFace,
+  .judgeBio {
+    transition: none;
+  }
+}
+
+.judgeAvatar {
+  overflow: hidden;
+
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 40% 35%, #2c4a5a 0%, #0d1a22 70%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.judgeName {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+}
+
+.judgeOrg {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--aur-text-2);
+  letter-spacing: -0.02em;
+}
+
+.judgeRole {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--aur-text-2);
+  letter-spacing: -0.02em;
+}
+
+.judgePlaceholder {
+  .judgeAvatar {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .judgeName {
+    color: rgb(255 255 255 / 28%);
+  }
+}
+
+/* ---------- RULES ---------- */
+.rulesPanel {
+  position: relative;
+
+  overflow: hidden;
+
+  max-width: 960px;
+  height: 480px;
+  margin: 0 auto;
+  padding: 40px 0 0;
+  border: 1px solid var(--aur-line);
+  border-radius: 20px;
+}
+
+.rulesBody {
+  scrollbar-color: rgb(255 255 255 / 40%) transparent;
+  scrollbar-width: thin;
+
+  overflow-y: auto;
+
+  height: 440px;
+  padding: 0 120px 100px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 200%;
+  color: #fff;
+  text-align: center;
+  letter-spacing: -0.03em;
+
+  &::after {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 100px;
+
+    background: linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, #000 100%);
+  }
+
+  p {
+    margin: 0 0 16px;
+    white-space: pre-line;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.rulesNote {
+  max-width: 960px;
+  margin: 60px auto 0;
+
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 150%;
+  color: var(--aur-text-3);
+  text-align: center;
+}
+
+/* ---------- HOME BANNER ---------- */
+.homeBanner {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  color: #fff;
+  background: linear-gradient(90deg, #141007 0%, #3a2c17 50%, #141007 100%);
+}
+
+.homeBannerInner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+
+.homeBannerTitle {
+  margin: 0;
+
+  font-family: var(--font-geist-xreal-diatype), var(--font-noto-sans-jp), sans-serif;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.homeBannerSlogan {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #cbb68f;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- responsive ---------- */
+@media (width < 960px) {
+  .padT {
+    padding-top: 80px;
+  }
+
+  .padB {
+    padding-bottom: 80px;
+  }
+
+  .heading {
+    margin-bottom: 40px;
+  }
+
+  .guideLayout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* 移动端按 Figma：单行横向滚动，不换行 */
+  .guideTabs {
+    scrollbar-width: none;
+
+    overflow: auto hidden;
+    flex-flow: row nowrap;
+    gap: 28px;
+    justify-content: flex-start;
+
+    margin-inline: -24px;
+    padding: 16px 24px 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--aur-line);
+    border-left: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .guideTab {
+    flex: none;
+    padding: 0 0 14px;
+    white-space: nowrap;
+  }
+
+  .guideIndicator {
+    transform: translate(var(--ind-x, 0), calc(var(--ind-y, 0) + var(--ind-h, 0) - 2px));
+    width: var(--ind-w, 0);
+    height: 2px;
+  }
+
+  /* 移动端内容区为纯文本，不再套桌面卡片（高度随内容、不滚动、无遮罩） */
+  .guidePanel {
+    overflow: visible;
+
+    height: auto;
+    padding: 4px 0 0;
+    border: 0;
+    border-radius: 0;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  .guidePanelContent {
+    overflow: visible;
+    height: auto;
+    padding-bottom: 0;
+  }
+
+  .awardGrid,
+  .judgeGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .awardCard {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .rulesPanel {
+    padding: 32px 0 0;
+  }
+
+  .rulesBody {
+    padding: 0 28px 100px;
+  }
+
+  /* SCHEDULE 移动端用手机版背景图（桌面版保留横向构图） */
+  .scheduleRow {
+    position: relative;
+    display: block;
+    padding: 16px 20px 20px;
+    background-image: var(--step-bg-mobile);
+  }
+
+  .scheduleRow:hover,
+  .scheduleRow:focus-visible,
+  .scheduleRowOpen {
+    background-image: var(--step-bg-open-mobile);
+  }
+
+  /* 移动端对齐 Figma：编号缩小到左上角，标题下移，不再右侧大号 */
+  .scheduleNo {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .scheduleMeta {
+    padding: 18px 0 0;
+  }
+
+  .scheduleLabel {
+    font-size: 18px;
+  }
+
+  .scheduleRow:hover .scheduleLabel,
+  .scheduleRow:focus-visible .scheduleLabel,
+  .scheduleRowOpen .scheduleLabel {
+    font-size: 24px;
+  }
+
+  .scheduleBody {
+    padding-top: 6px;
+  }
+
+  .scheduleDate {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .scheduleRow:hover .scheduleDate,
+  .scheduleRow:focus-visible .scheduleDate,
+  .scheduleRowOpen .scheduleDate {
+    margin-top: 12px;
+  }
+}
+
+@media (width < 640px) {
+  /* AWARDS / JUDGES：横向滑动卡（右侧露下一张），对齐 Figma 390 */
+  .awardGrid,
+  .judgeGrid {
+    scrollbar-width: none;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x mandatory;
+
+    overflow: auto hidden;
+    display: flex;
+    gap: 10px;
+
+    margin-inline: -24px;
+    padding-inline: 24px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .awardCardImage,
+  .awardCard,
+  .judgeCard {
+    scroll-snap-align: start;
+    flex: 0 0 min(350px, calc(100vw - 56px));
+    min-width: 0;
+  }
+
+  .awardCard {
+    min-height: 440px;
+  }
+
+  /* 移动端按 Figma：简介常显，不再 hover/点击切换 */
+  .judgeCard {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 380px;
+  }
+
+  .judgeHasBio {
+    cursor: default;
+  }
+
+  .judgeFace {
+    height: auto;
+    padding: 31px 18px 0;
+    opacity: 1;
+  }
+
+  .judgeBio {
+    pointer-events: auto;
+
+    position: static;
+
+    display: block;
+
+    padding: 20px 21px 24px;
+
+    opacity: 1;
+
+    p {
+      width: 100%;
+    }
+  }
+
+  .judgeHasBio:hover .judgeFace,
+  .judgeHasBio:focus-visible .judgeFace,
+  .judgeCardOpen .judgeFace {
+    opacity: 1;
+  }
+
+  .aboutStrong {
+    font-size: 18px;
+  }
+
+  .footnote,
+  .rulesNote {
+    margin-top: 30px;
+  }
+
+  .perksCoupon {
+    width: 320px;
+    max-width: 100%;
+  }
+}

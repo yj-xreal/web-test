@@ -1,0 +1,174 @@
+.glowWrapper {
+  position: relative;
+  border-radius: 999px;
+}
+
+.btnContent {
+  cursor: pointer;
+
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 128px;
+  height: 40px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+
+  transition: all 0.3s ease;
+
+  @media screen and (width <= 1000px) {
+    width: 108px;
+    height: 36px;
+  }
+}
+
+.arrowSvg {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+}
+
+.btnMore {
+  background: linear-gradient(to right, rgb(255 255 255 / 40%), rgb(255 255 255 / 10%));
+  background-repeat: no-repeat;
+  background-size: 100% 100%; /* 关键：背景模糊 */
+  backdrop-filter: blur(15px); /* Safari 支持 */
+
+  transition: border 0.3s ease;
+
+  .arrowSvg {
+    right: 17px;
+  }
+}
+
+.btnText {
+  line-height: 1;
+}
+
+.btnBuy {
+  background: rgb(0 0 0 / 10%);
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* 添加这些属性以确保渐变能够正确显示 */
+  background-size: 100% 100%;
+  backdrop-filter: blur(6px);
+
+  transition: border 0.3s ease;
+
+  .arrowSvg {
+    right: 17px;
+  }
+}
+
+.btnBuy::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  padding: 1px;
+  border-radius: 999px;
+
+  background: rgb(255 255 255 / 20%);
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: destination-out;
+  mask-composite: exclude;
+}
+
+.btnMore::before,
+.btnBuy::before {
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  padding: 1px;
+  border-radius: 999px;
+
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 10%) 40%, rgb(255 255 255 / 100%) 50%, rgb(255 255 255 / 10%) 60%);
+  background-size: 400% 200%;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: destination-out;
+  mask-composite: exclude;
+}
+
+.btnMore:hover::before,
+.btnBuy:hover::before {
+  opacity: 1;
+  transition: opacity 1s ease;
+  animation:
+    border-glow 8s linear infinite,
+    pulse 2s ease-in-out infinite;
+}
+
+.btnDark {
+  /* 墨色实底：给浅色卡片用（深色底上 solid/outline/white 已经有各自的玻璃质感）。
+     hover 不改底色，见 index.tsx 里 bgColor1 === bgColor2 的说明。 */
+  background: #111111;
+
+  .arrowSvg {
+    right: 17px;
+  }
+}
+
+.btnDefault {
+  border: 1px solid rgb(0 0 0 / 20%);
+  transition: border-color 0.6s ease;
+
+  &:hover {
+    border-color: #000000;
+  }
+
+  /* 这个变体是给浅色底用的（黑描边 + 黑箭头），标签必须跟着转墨色：
+     .btnContent 的白色是给深色底那三个变体的默认值。 */
+  .btnContent {
+    color: #111111;
+  }
+
+  .arrowSvg {
+    right: 17px;
+  }
+}
+
+.btnWhite {
+  border: 1px solid rgb(255 255 255);
+  transition: border-color 0.6s ease;
+
+  &:hover {
+    border-color: #ffffff;
+  }
+
+  .arrowSvg {
+    right: 17px;
+  }
+}
+
+@keyframes border-glow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 400% 50%;
+  }
+}

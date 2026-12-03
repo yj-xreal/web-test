@@ -1,0 +1,1157 @@
+// Scoped styles retain source order and original selector specificity.
+:where(.root):global(.is-chip-active) :global(.screen-validation-cards) {
+  opacity: 0;
+}
+
+:where(.root):global(.is-chip-active) :global(.screen-validation-industry-copy h2) {
+  color: #fff !important;
+
+  -webkit-text-fill-color: #fff !important;
+}
+
+:where(.root):global(.is-chip-active) :global(.screen-validation-industry-copy p) {
+  color: rgb(255 255 255 / 75%) !important;
+}
+
+:where(.root):global(.is-chip-active) :global(.screen-validation-card-dots) {
+  background: rgb(255 255 255 / 20%);
+}
+
+:where(.root):global(.is-chip-active) :global(.screen-validation-card-dot) {
+  background: rgb(255 255 255 / 50%);
+}
+
+:where(.root):global(.is-chip-active) :global(.screen-validation-card-dot.is-active) {
+  background: #000;
+}
+
+:where(.root) :global(a) {
+  font: inherit;
+}
+
+:where(.root) :global(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) :global(p),
+:where(.root) :global(h1),
+:where(.root) :global(h2),
+:where(.root) :global(h3) {
+  margin: 0;
+}
+
+:where(.root) :global(p) {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.root) :global(.shell) {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+:where(.root):global(.section) {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.root) :global(h1) {
+  max-width: 700px;
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem);
+  font-weight: 560;
+  line-height: 0.91;
+}
+
+:where(.root) :global(h2) {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: 0.98;
+}
+
+:where(.root) :global(h3) {
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.12;
+}
+
+:where(.root) :global(.section-head) {
+  max-width: 860px;
+  margin-bottom: 48px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 760px;
+  margin-top: 22px;
+  font-size: 1.05rem;
+}
+
+:where(.root) :global(.btn-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.root) :global(.button) {
+  cursor: pointer;
+
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+
+  font-weight: 620;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+:where(.root) :global(.button.primary) {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.root) :global(.image-box) {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  min-height: 230px;
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--soft);
+}
+
+:where(.root) :global(.image-box > span) {
+  position: relative;
+
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+
+  background: var(--paper);
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 64px 0;
+  }
+}
+
+:where(.root) :global(h1) {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.root) :global(h2) {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: 0.96;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:where(.root):global(.section) {
+  padding: 104px 0;
+}
+
+:where(.root) :global(.section-head) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+
+  max-width: none;
+  margin-bottom: 56px;
+}
+
+:where(.root) :global(.section-head h2) {
+  max-width: 680px;
+}
+
+:where(.root) :global(.section-head > p) {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+:where(.root) :global(.button) {
+  font-weight: var(--weight-heading);
+}
+
+:where(.root) :global(.button) {
+  min-height: 42px;
+  font-size: 0.8125rem;
+}
+
+:where(.root) :global(.image-box > span) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+@media (width <= 900px) {
+  :where(.root):global(.section) {
+    padding: 82px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  :where(.root) :global(.section-head > p) {
+    max-width: 680px;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.root):global(.section) {
+    padding: 68px 0;
+  }
+
+  :where(.root) :global(.section-head) {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+}
+
+:where(.root):global(.industry-section) {
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-sizing: border-box;
+  height: calc(100 * var(--home-vh, 1dvh));
+  min-height: calc(100 * var(--home-vh, 1dvh));
+  margin: 0;
+
+  // As in the other ported sections, the wireframe's stage variables are folded
+  // away: the site's stage is 100dvh (not 100lvh on phones) and the mobile
+  // toolbar reserve (--toolbar-gap) stays 0, so the clamp stands on its own.
+  padding: clamp(28px, 3.8vh, 44px) 0 !important;
+  border-bottom: 0;
+
+  color: #111;
+
+  background: #f5f5f7 !important;
+
+  transition: background-color 450ms ease;
+}
+
+:where(.root):global(.industry-section[data-chip-played='true']) {
+  background: #f5f5f7 !important;
+}
+
+:where(.root):global(.industry-section::before) {
+  display: none;
+}
+
+:where(.root, .warpPortal) :global(.industry-warp-field) {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  opacity: 0;
+  background: #130905;
+
+  transition: opacity 0.2s ease;
+}
+
+:where(.root, .warpPortal) :global(.industry-warp-field.is-ready) {
+  opacity: 1;
+}
+
+/* In the portal layer the field keeps filling the viewport (inset: 0) and is
+   moved and clipped with transform/clip-path only, so the jump never writes a
+   layout property. */
+:where(.root, .warpPortal) :global(.industry-warp-field.is-portal) {
+  will-change: transform, clip-path;
+  z-index: 10;
+}
+
+/* The 3ms card's fullscreen jump runs in this body-level layer. Inside the
+   section it would stay under the navbar and under the next section, which
+   paints over it on phones where the section is shorter than the screen. */
+.warpPortal {
+  pointer-events: none;
+  position: fixed;
+  z-index: 101;
+  inset: 0;
+}
+
+:where(.root, .warpPortal) :global(.industry-warp-field .threeui-background) {
+  isolation: isolate;
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+
+  background: #130905;
+}
+
+:where(.root) :global(.industry-card-media-title),
+:where(.root, .warpPortal) :global(.industry-warp-flat-title) {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 16px;
+
+  font-size: clamp(20px, 3.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-align: center;
+  text-shadow: none;
+}
+
+:where(.root) :global(.industry-card-media-title-dark) {
+  color: #111;
+}
+
+:where(.root, .warpPortal) :global(.industry-warp-flat-title > span) {
+  transform-origin: center;
+  transform: scale(0.7);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+:where(.root, .warpPortal) :global(.industry-warp-field canvas) {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+:where(.root) :global(.screen-validation-industry) {
+  position: relative;
+  z-index: 4;
+
+  overflow: visible;
+  display: block;
+
+  width: var(--page);
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+
+  color: #111;
+  text-align: left;
+
+  background: transparent;
+}
+
+:where(.root) :global(.screen-validation-industry-copy) {
+  position: relative;
+  z-index: 2;
+
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 0 0 clamp(22px, 3vh, 34px);
+
+  text-align: center;
+
+  opacity: 1 !important;
+
+  transition: none;
+}
+
+:where(.root) :global(.screen-validation-industry-copy h2) {
+  --bg-progress: 100;
+  --color-final: #111;
+
+  margin: 0 auto;
+
+  font-size: clamp(3.5rem, 8vw, 8rem) !important;
+  font-weight: 560 !important;
+  line-height: 0.9 !important;
+  color: #111 !important;
+  text-shadow: none;
+
+  background: none !important;
+
+  -webkit-text-fill-color: #111 !important;
+}
+
+:where(.root) :global(.screen-validation-industry-copy p) {
+  width: min(760px, calc(100% - 32px));
+  max-width: 760px;
+  margin: clamp(12px, 1.8vh, 20px) auto 0;
+
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  line-height: 1.35;
+  color: rgb(17 17 17 / 64%);
+  text-align: center;
+}
+
+:where(.root) :global(.screen-validation-cards-wrap) {
+  position: relative;
+  z-index: 3;
+
+  display: block;
+
+  height: auto;
+  min-height: 0;
+  padding: 0;
+
+  color: #111;
+
+  background: transparent;
+}
+
+:where(.root) :global(.screen-validation-cards) {
+  --card-width: min(1120px, 90vw, calc((calc(100 * var(--home-vh, 1dvh)) - 470px) * 16 / 9));
+
+  scrollbar-width: none;
+  scroll-padding-inline: max(28px, calc((100% - var(--card-width)) / 2));
+  scroll-snap-type: inline mandatory;
+
+  overflow: auto visible;
+  overscroll-behavior-inline: contain;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  width: 100%;
+  padding: 0 max(28px, calc((100% - var(--card-width)) / 2)) clamp(16px, 2vh, 24px);
+
+  -webkit-overflow-scrolling: touch;
+}
+
+:where(.root) :global(.screen-validation-cards::-webkit-scrollbar) {
+  display: none;
+}
+
+:where(.root) :global(.screen-validation-card) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  isolation: isolate;
+  position: relative;
+
+  overflow: visible;
+  display: flex;
+  flex: 0 0 var(--card-width);
+  flex-direction: column;
+  align-items: stretch;
+
+  width: var(--card-width);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+
+  color: #111;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+:where(.root) :global(.screen-validation-card::before) {
+  display: none;
+}
+
+:where(.root) :global(.screen-validation-card-screen) {
+  // Shared with the Native 3DoF video clip below, so the two corners match.
+  --screen-radius: 30px;
+
+  position: relative;
+  z-index: 0;
+  inset: auto;
+
+  overflow: hidden;
+  flex: 0 0 auto;
+
+  box-sizing: border-box;
+  aspect-ratio: 16/9;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: var(--screen-radius);
+
+  background-color: #26272b;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+:where(.root) :global(.screen-validation-card-latency .screen-validation-card-screen) {
+  background-color: #0a1020;
+
+  // The wireframe served the still from public/; on the site it lives on the
+  // CDN, so IndustryCards passes the URL in through this custom property. The
+  // .has-warp-field rule below still turns the image off the same way.
+  background-image: var(--industry-3ms-latency, none);
+  background-position: center;
+  background-size: cover;
+}
+
+:where(.root) :global(.screen-validation-card-latency .screen-validation-card-screen.has-warp-field) {
+  background-color: transparent;
+  background-image: none;
+}
+
+// The chip scene paints the section's own colour, so the card has no fill of
+// its own (a dark one would bleed through the rounded corners as a fringe).
+:where(.root) :global([data-validation-card='chip'] .screen-validation-card-screen) {
+  background-color: transparent;
+}
+
+:where(.root) :global([data-validation-card='native-3dof'] .screen-validation-card-screen) {
+  background-color: #f4f4f2;
+  background-image: none;
+}
+
+:where(.root) :global(.native-3dof-display) {
+  isolation: isolate;
+}
+
+:where(.root) :global(.native-3dof-video) {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+:where(.root) :global(.screen-validation-card-real3d .screen-validation-card-screen) {
+  background-color: #29282b;
+  background-image: none;
+  background-position: center;
+  background-size: cover;
+}
+
+:where(.root) :global(.screen-validation-card-copy) {
+  position: relative;
+  z-index: 2;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-height: 76px;
+  padding: clamp(12px, 1.7vh, 18px) 8px 0;
+
+  color: #111;
+  text-align: center;
+}
+
+:where(.root) :global(.screen-validation-card-copy h3) {
+  margin: 0;
+
+  font-size: clamp(1.75rem, 3vw, 3.25rem) !important;
+  font-weight: 560 !important;
+  line-height: 0.92 !important;
+  color: #111 !important;
+}
+
+:where(.root) :global(.screen-validation-card-copy p) {
+  width: min(900px, 100%);
+  margin: clamp(8px, 1.2vh, 12px) 0 0;
+
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem) !important;
+  line-height: 1.35 !important;
+  color: rgb(17 17 17 / 64%) !important;
+  text-align: center;
+}
+
+:where(.root) :global(.screen-validation-card:focus-visible) {
+  outline: 2px solid #111;
+  outline-offset: 4px;
+}
+
+:where(.root) :global(.screen-validation-card-dots) {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  width: max-content;
+  height: 20px;
+  margin: 0 auto 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+
+  background: rgb(17 17 17 / 8%);
+}
+
+:where(.root) :global(.screen-validation-card-dot) {
+  cursor: pointer;
+
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: rgb(17 17 17 / 28%);
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+:where(.root) :global(.screen-validation-card-dot:hover),
+:where(.root) :global(.screen-validation-card-dot:focus-visible) {
+  transform: scale(1.15);
+  background: rgb(17 17 17 / 60%);
+}
+
+:where(.root) :global(.screen-validation-card-dot.is-active) {
+  width: 32px;
+  background: #111;
+}
+
+@media (width <= 700px) {
+  :where(.root) :global(.screen-validation-card) {
+    --card-width: 86vw;
+  }
+
+  :where(.root) :global(.screen-validation-card-screen) {
+    --screen-radius: 22px;
+
+    aspect-ratio: 1 / 1;
+  }
+
+  :where(.root) :global(.screen-validation-cards) {
+    --card-width: 86vw;
+
+    scroll-padding-inline: max(16px, calc((100% - var(--card-width)) / 2));
+    gap: 14px;
+    padding: 0 max(16px, calc((100% - var(--card-width)) / 2)) 48px;
+  }
+
+  :where(.root) :global(.screen-validation-industry) {
+    width: calc(100% - 32px);
+  }
+
+  :where(.root) :global(.screen-validation-industry-copy h2) {
+    font-size: clamp(3rem, 13vw, 5rem) !important;
+  }
+
+  :where(.root) :global(.screen-validation-card-copy) {
+    min-height: 92px;
+    padding: 16px 4px 0;
+  }
+
+  :where(.root) :global(.screen-validation-card-copy h3) {
+    font-size: clamp(1.65rem, 8vw, 2.8rem) !important;
+  }
+
+  :where(.root) :global(.screen-validation-card-copy p) {
+    margin-top: 10px;
+    font-size: 0.82rem !important;
+  }
+
+  :where(.root) :global(.screen-validation-card-dots) {
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root) :global(.screen-validation-industry-copy) {
+    opacity: 1;
+    transition: none;
+  }
+
+  :where(.root) :global(.screen-validation-industry-copy h2) {
+    --bg-progress: 100;
+
+    color: #111 !important;
+
+    -webkit-text-fill-color: #111 !important;
+  }
+}
+
+:where(.root) :global(.screen-validation-card-dots) {
+  --indicator-surface: rgb(17 17 17 / 8%);
+  --indicator-idle: rgb(17 17 17 / 28%);
+  --indicator-active: #111;
+
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  width: max-content;
+  height: 20px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--indicator-surface);
+}
+
+:where(.root) :global(.screen-validation-card-dot) {
+  cursor: pointer;
+
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--indicator-idle);
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+:where(.root) :global(.screen-validation-card-dot.is-active) {
+  width: 32px;
+  border-radius: 999px;
+  background: var(--indicator-active);
+}
+
+:where(.root) :global(.screen-validation-card-dot:hover) {
+  transform: scale(1.15);
+  background: rgb(17 17 17 / 60%);
+}
+
+:where(.root) :global(.screen-validation-card-dot:focus-visible) {
+  transform: scale(1.15);
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+:where(.root) :global(h1),
+:where(.root) :global(.screen-title-copy h2),
+:where(.root) :global(.screen-validation-industry-copy h2) {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+:where(.root) :global(h2),
+:where(.root) :global(.section-head h2),
+:where(.root) :global(.screen-title-fact strong) {
+  font-size: var(--type-heading) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+:where(.root) :global(h3) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(p) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.button) {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+:where(.root) :global(.screen-title-fact strong) {
+  white-space: normal !important;
+}
+
+:where(.root) :global(.screen-validation-card-copy h3) {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.root) :global(.screen-validation-industry-copy p),
+:where(.root) :global(.screen-validation-card-copy p) {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+:where(.root) :global(.screen-validation-industry-copy h2) {
+  font-size: var(--type-display) !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+:where(.root) :global([data-validation-card='native-3dof'] .screen-validation-card-screen) {
+  overflow: visible;
+}
+
+:where(.root) :global(.native-3dof-stage) {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border-radius: inherit;
+}
+
+:where(.root) :global(.native-3dof-stage > .native-3dof-video) {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: inset(0 round var(--screen-radius, 30px));
+}
+
+:where(.root) :global(.native-3dof-display) {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  transform-origin: center center;
+  transform: none;
+
+  overflow: hidden;
+
+  aspect-ratio: 21 / 8;
+  width: 0;
+  border-radius: clamp(12px, 1.5vw, 24px);
+
+  background: #090b12;
+}
+
+:where(.root) :global(.native-3dof-display::after) {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(115deg, rgb(255 255 255 / 16%), transparent 28%, transparent 72%, rgb(255 255 255 / 8%));
+}
+
+:where(.root) :global(.native-3dof-screen-video) {
+  pointer-events: none;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+@media (width <= 700px) {
+  :where(.root) :global(.native-3dof-display) {
+    top: -5%;
+    left: 6%;
+    width: 88%;
+    border-radius: 12px;
+  }
+}
+
+/* Let the Native 3DoF display sit above the section heading while its
+   coordinates remain anchored to the card. */
+:where(.root) :global(.screen-validation-cards-wrap:has(.swiper-slide-active .native-3dof-display)) {
+  z-index: 5;
+}
+
+:where(.root) :global([data-validation-card='native-3dof']:has(.native-3dof-display)) {
+  z-index: 10;
+}
+
+:where(.root) :global(.native-3dof-display) {
+  z-index: 100;
+}
+
+/* Viewport-wide, zero-height host at the page origin. It clips sideways only,
+   so the display following an off-screen card in the rail cannot widen the
+   page, while page coordinates and vertical overflow stay as they were. */
+.portalHost {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+
+  overflow-x: clip;
+
+  width: 100%;
+  height: 0;
+}
+
+/* Carries the display's page position. The position is written as a transform
+   so following the card never moves a layout box, and the display keeps its
+   own transform for the entrance scale. */
+.portalAnchor {
+  pointer-events: none;
+  will-change: transform;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* The display is portaled to body so Swiper cannot clip it. Absolute, not
+   fixed, so it scrolls with the page in step with its card. */
+.portalDisplay {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  transform-origin: center center;
+  transform: scale(0);
+
+  overflow: visible;
+
+  aspect-ratio: 21 / 8;
+  width: 0;
+
+  visibility: hidden;
+  opacity: 1;
+  background: transparent;
+}
+
+.portalDisplay.isActive {
+  opacity: 1;
+}
+
+.portalDisplay::after {
+  display: none;
+}
+
+.portalDisplay :global(.native-3dof-curved-canvas) {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portalDisplay :global(.native-3dof-screen-source) {
+  pointer-events: none;
+
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+}
+
+/* Phones: the section takes its content's height instead of a full viewport,
+   and the dots follow the card copy rather than pinning to the screen bottom.
+   The top padding clears the fixed nav (20px offset + 52px bar) when the chip
+   transition aligns the section to the viewport top. */
+@media (width <= 700px) {
+  :where(.root):global(.industry-section) {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    padding: 112px 0 56px !important;
+  }
+
+  :where(.root) :global(.screen-validation-cards) {
+    padding-bottom: 0;
+  }
+
+  .root:global(.industry-section) :global(.screen-validation-card-dots[data-step-navigator][data-screen-validation-dots]) {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+
+    margin: 24px auto 0 !important;
+  }
+}
+
+/* The cards step with a pair of arrows only, centred under the card in one
+   pill with the old dot track's light surface. Phones show them too: the
+   rail still swipes, the arrows just make the other cards discoverable. */
+.root:global(.industry-section) :global(.screen-validation-card-dots[data-step-navigator][data-screen-validation-dots]) {
+  --step-surface: rgb(17 17 17 / 6%);
+  --step-surface-hover: rgb(17 17 17 / 10%);
+  --step-ink: rgb(17 17 17 / 60%);
+
+  gap: 2px !important;
+
+  height: auto !important;
+  padding: 3px !important;
+  border-radius: 999px;
+
+  background: var(--step-surface) !important;
+
+  [data-step-track] {
+    display: none !important;
+  }
+
+  button[data-step-arrow] {
+    display: grid !important;
+    flex-basis: 34px;
+
+    width: 34px !important;
+    height: 34px !important;
+
+    color: var(--step-ink);
+
+    background: transparent !important;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  button[data-step-arrow] svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  button[data-step-arrow]:hover {
+    color: #111;
+    background: var(--step-surface-hover) !important;
+  }
+}
+
+/* Short desktop windows (13–14" laptops): the card media titles follow the
+   window height down (the copy under them uses the shared supporting-copy
+   tier, which already does). From 900px of height up the height expression
+   sits above the width-based size, so nothing changes there. */
+
+/* Desktop, tablets and phones held sideways. The heading, the card, its copy
+   and the arrows sit together as one group, centred under the fixed nav, and
+   the card takes whatever height the rest leaves, so short windows (13–14"
+   laptops) get the largest card that fits rather than one sized off a fixed
+   470px allowance. The card's height also makes room above it for the Native
+   3DoF screen, which floats 17% of the card's height over its top edge
+   (Native3DoFVideo), so the screen never runs into the heading. Every part
+   but the card is sized from the shared type tiers below; overestimating one
+   only leaves the card a little smaller. */
+@media (width >= 701px) {
+  :where(.root):global(.industry-section) {
+    // The fixed nav: 20px offset + 52px bar.
+    --industry-nav: 72px;
+    --industry-edge: clamp(12px, 2.6vh, 28px);
+    --industry-title-gap: clamp(8px, 1.6vh, 20px);
+    --industry-copy-gap: clamp(10px, 1.6vh, 18px);
+    --industry-dots-gap: clamp(12px, 2vh, 20px);
+
+    // Between the heading and the top of the floating Native 3DoF screen.
+    --industry-float-gap: clamp(8px, 1.4vh, 14px);
+    --industry-subtitle-lines: 1;
+
+    // Two lines of copy, within the copy block's minimum height.
+    --industry-copy-h: max(76px, calc(var(--industry-copy-gap) + 2 * var(--supporting-copy-leading)));
+
+    // The arrows: 34px buttons in a 3px pill.
+    --industry-dots-h: 40px;
+    --industry-heading-h: calc(var(--page-title-leading) + var(--industry-title-gap) + var(--industry-subtitle-lines) * var(--supporting-copy-leading));
+    --industry-fixed-h: calc(
+      var(--industry-heading-h) + var(--industry-float-gap) + var(--industry-copy-h) + var(--industry-dots-gap) + var(--industry-dots-h)
+    );
+
+    // Left for the card and the screen floating over it (1.17 card heights).
+    // The site's stage is 100dvh and the mobile toolbar reserve is 0.
+    --industry-card-room: calc(calc(100 * var(--home-vh, 1dvh)) - var(--industry-nav) - 2 * var(--industry-edge) - var(--industry-fixed-h));
+    --industry-card-width: max(120px, min(1120px, 90vw, calc(var(--industry-card-room) / 1.17 * 16 / 9)));
+
+    padding: calc(var(--industry-nav) + var(--industry-edge)) 0 var(--industry-edge) !important;
+  }
+
+  :where(.root) :global(.screen-validation-industry-copy) {
+    padding-bottom: calc(var(--industry-card-width) * 9 / 16 * 0.17 + var(--industry-float-gap));
+  }
+
+  :where(.root) :global(.screen-validation-industry-copy p) {
+    margin-top: var(--industry-title-gap);
+  }
+
+  :where(.root) :global(.screen-validation-cards) {
+    --card-width: var(--industry-card-width);
+
+    padding-bottom: 0;
+  }
+
+  :where(.root) :global(.screen-validation-card-copy) {
+    min-height: var(--industry-copy-h);
+    padding-top: var(--industry-copy-gap);
+  }
+
+  // At least two lines' width on a small card, so the copy does not stack into
+  // four; kept narrow enough not to run far into the neighbouring card's copy
+  // while the rail slides between them.
+  :where(.root) :global(.screen-validation-card-copy p) {
+    width: max(min(900px, 100%), min(440px, 90vw));
+    margin-top: 0;
+  }
+
+  // In the group, right under the copy, instead of pinned to the screen bottom.
+  .root:global(.industry-section) :global(.screen-validation-card-dots[data-step-navigator][data-screen-validation-dots]) {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+
+    margin: var(--industry-dots-gap) auto 0 !important;
+  }
+
+  // The card media titles follow the card down (0.139 of its height).
+  :where(.root) :global(.industry-card-media-title) {
+    font-size: min(clamp(20px, 3.2vw, 56px), max(20px, calc(var(--card-width) * 9 / 16 * 0.139 - 4px)));
+  }
+}
+
+// Narrow windows wrap the heading's supporting line onto a second line.
+@media (701px <= width < 900px) {
+  :where(.root):global(.industry-section) {
+    --industry-subtitle-lines: 2;
+  }
+}

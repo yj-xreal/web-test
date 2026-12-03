@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # 与 xreal-site 的 check:all 一致（format + eslint + stylelint + tsc）
+      - run: pnpm check:all
+
+      # 脚手架额外要求：必须能构建。首次构建会联网下载 next/font/google 的字体。
+      - run: pnpm build
+
+      - name: Prepare standalone server assets
+        run: |
+          cp -r public .next/standalone/
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/
+
+      # Build output is served locally by LHCI; this makes each PR measure its own code.
+      - name: Run Lighthouse CI
+        run: pnpm dlx @lhci/cli@0.16.x autorun --config=./lighthouserc.json
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          if-no-files-found: warn
+          retention-days: 14

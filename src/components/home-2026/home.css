@@ -1,0 +1,1516 @@
+/* Stylesheet of the new homepage (home-2026), taken from the wireframe
+   project's `app/globals.scss`. Every selector is scoped to `.home-2026`, the
+   marker class that every section root of the new homepage carries, so
+   importing this file from a home-2026 component only ever styles the
+   homepage. This is the homepage's shared stylesheet — tokens, typography
+   normalization and the classes sections share (`.button`, `.chip`,
+   `.image-box`, `.product-card`, …) — not hero-only; sections import it
+   themselves so each one keeps working on its own.
+
+   Specificity contract: upstream writes its element-level rules (`p`,
+   `button`, `a`, `*`, …) bare, so a section module's
+   `:where(.root) :global(.optic-panorama-caption)` (0,1,0) outranks them.
+   Prefixing those rules with `.home-2026 ` would raise them to (0,1,1) and
+   invert that relationship — the wireframe's own copy then loses its
+   margins (measured: the optics caption's `margin: clamp(24px, 3vh, 36px)
+   auto 0` computed to 0). Rules upstream writes bare therefore keep their
+   weight here and carry the zero-specificity prefix `:where(.home-2026) `.
+   Only what upstream deliberately aims *at* module styles keeps the plain
+   `.home-2026 ` prefix: the `.home-2026` token block (upstream `:root`) and
+   the `body.identity-homepage …` wraps (`[data-page-title]`,
+   `[data-supporting-copy]`). When porting a selector, copy its upstream
+   specificity: bare → `:where()`, wrapped → plain. */
+.home-2026 {
+  --paper: #fff;
+  --white: #fff;
+  --ink: #111;
+  --muted: #696969;
+  --line: #b9b9b5;
+  --soft: #e9e9e6;
+  --mid: #d5d5d1;
+  --dark: #c2c2be;
+  --page: min(1120px, calc(100% - 48px));
+
+  /* 全站滚动跑道高度因子：各段的 `calc(N * var(--home-vh))` 都取这里。
+     手机 Chrome 上下滑动时地址栏/底部工具栏收放会改变动态视口高度，若用
+     `dvh` 兜底，工具栏每收放一次，整页高度就按「当前位置以上的屏数 × 视口
+     高度变化」整体重排，滚动位置却不变，于是内容在两套几何间来回跳。
+     固定成 lvh（最大视口高度，工具栏收放时不变）后整页高度稳定，跳动消失；
+     工具栏显示时舞台底部约一条栏高会被裁掉，由各段的 overflow: clip 兜住。 */
+  --home-vh: 1lvh;
+
+  /* Title tiers. Short desktop windows (a 13–14" laptop sits at 700–900px
+     of browser height) step every tier down with the height; from 900px up
+     each holds its full size. Phones set their own values below.
+     注：这组值上游早期是写死像素，本站曾经按 clamp 上限折算成常量；
+     现照上游改为 vh 驱动，行高也一律是算出来的，别再退回常量。 */
+  --hero-title-size: clamp(96px, 14.4vh, 130px);
+  --hero-title-leading: var(--hero-title-size);
+  --page-title-size: clamp(60px, 8.9vh, 80px);
+  --page-title-leading: calc(var(--page-title-size) * 1.05);
+  --page-title-compact-size: clamp(40px, 5.3vh, 48px);
+  --page-title-compact-leading: calc(var(--page-title-compact-size) + 4px);
+  --page-title-weight: 600;
+  --page-title-box-width: 1040px;
+
+  /* Steps down with the window height below 900px, like the title tiers. */
+  --supporting-copy-size: clamp(16px, calc(2.67vh - 3px), 21px);
+  --supporting-copy-leading: calc(var(--supporting-copy-size) * 1.38);
+  --supporting-copy-weight: 400;
+  --supporting-copy-gray: #666;
+  --supporting-copy-gray-inverse: rgb(255 255 255 / 72%);
+}
+
+:where(.home-2026) * {
+  box-sizing: border-box;
+}
+
+/* The wireframe normalizes typography across the whole document
+   (`html, body, body * { font-family: Diatype !important; text-transform:
+   none !important }`). Scoped to the hero root here: without it the component
+   stylesheets' own font-family values would stand, visibly diverging from the
+   wireframe. */
+.home-2026,
+:where(.home-2026) *,
+:where(.home-2026) *::before,
+:where(.home-2026) *::after {
+  font-family: var(--xreal-typeface) !important;
+  text-transform: none !important;
+}
+
+/* The wireframe's body leading, a ratio so text that only sets its own size
+   inherits a leading that scales with it (25px at 16px). The document-level
+   rule is scoped to the homepage root here; only inherited values change,
+   elements that set their own line-height keep it. */
+.home-2026 {
+  line-height: 1.5625;
+}
+
+:where(.home-2026) button,
+:where(.home-2026) a {
+  font: inherit;
+}
+
+:where(.home-2026) button {
+  color: inherit;
+}
+
+:where(.home-2026) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.home-2026) p,
+:where(.home-2026) h1,
+:where(.home-2026) h2,
+:where(.home-2026) h3 {
+  margin: 0;
+}
+
+:where(.home-2026) p {
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.home-2026) .shell {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+/* 上游是裸 `.section`，直接命中各段根节点（根节点自己就带 section 类）。
+   站点把上游的 body.identity-homepage 收到各段根节点的 .home-2026 标记上，
+   若只写后代形式 `:where(.home-2026) .section`，根节点自身就永远命不中
+   （例如 KnowledgeSection 依赖这条全局规则取内边距）。故补上同节点的复合形式。 */
+:where(.home-2026).section,
+:where(.home-2026) .section {
+  padding: 88px 0;
+}
+
+:where(.home-2026) h1 {
+  max-width: 700px;
+  font-size: clamp(3.4rem, 7.5vw, 7.2rem);
+  font-weight: 560;
+  line-height: 0.91;
+}
+
+:where(.home-2026) h2 {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: 0.98;
+}
+
+:where(.home-2026) h3 {
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.12;
+}
+
+:where(.home-2026) .section-head {
+  max-width: 860px;
+  margin-bottom: 48px;
+}
+
+:where(.home-2026) .section-head > p {
+  max-width: 760px;
+  margin-top: 22px;
+  font-size: 1.05rem;
+}
+
+:where(.home-2026) .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.home-2026) .button {
+  cursor: pointer;
+
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+
+  font-weight: 620;
+
+  background: transparent;
+
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+
+:where(.home-2026) .button:hover,
+:where(.home-2026) .button:focus-visible {
+  transform: translateY(-1px);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.home-2026) .button.primary {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+:where(.home-2026) .button.primary:hover,
+:where(.home-2026) .button.primary:focus-visible {
+  color: var(--ink);
+  background: transparent;
+}
+
+:where(.home-2026) .button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+:where(.home-2026) .image-box {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+
+  min-height: 230px;
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-31deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--soft);
+}
+
+:where(.home-2026) .image-box > span {
+  position: relative;
+
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+
+  background: var(--paper);
+}
+
+/* Shared hierarchy for the primary narrative titles selected across the
+   homepage. Component modules retain layout, color and reveal treatments. */
+
+/* 上游是 body.identity-homepage #press [data-page-title]：identity-homepage 在 body 上，
+   #press 是段根。站点把标记类放到段根上、id 也在同一个段根上，写成后代形式
+   `.home-2026 #press …` 就永远命不中，只剩 `.home-2026 [data-page-title]`（a0b2c0）
+   生效，而各段模块里自带的 `:where(.root)#press …`（a1b1c1）带 id，反而压过它
+   （press 标题因此算成 --type-heading 56px 而非 --page-title-size 80px）。
+   改成同节点复合写法后为 a1b2c0，恢复上游的相对关系。 */
+.home-2026 [data-page-title],
+.home-2026#optics [data-page-title],
+.home-2026#press [data-page-title],
+.home-2026#products [data-page-title] {
+  width: 100% !important;
+  max-width: min(var(--page-title-box-width), 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+
+  font-size: var(--page-title-size) !important;
+  font-weight: var(--page-title-weight) !important;
+  line-height: var(--page-title-leading) !important;
+}
+
+/* Keep the product heading on the same compact scale as the preceding
+   knowledge heading when both sections use their stacked composition. */
+@media (width >= 901px) {
+  .home-2026#products .catalog-head h2[data-page-title] {
+    width: 100% !important;
+    max-width: 780px !important;
+    margin: 0;
+
+    font-size: var(--page-title-compact-size) !important;
+    font-weight: 600 !important;
+    line-height: var(--page-title-compact-leading) !important;
+    text-align: left;
+    text-wrap: balance;
+  }
+}
+
+.home-2026 [data-supporting-copy],
+.home-2026#products [data-supporting-copy],
+.home-2026#products .catalog .product-card [data-supporting-copy] {
+  font-size: var(--supporting-copy-size) !important;
+  font-weight: var(--supporting-copy-weight) !important;
+  line-height: var(--supporting-copy-leading) !important;
+  color: var(--supporting-copy-gray) !important;
+}
+
+/* Product-card audience copy follows the body scale: 16px with 25px leading. */
+
+/* 上游此处写作 body.identity-homepage #products …；#products 同样落在段根上，
+   故同节点复合写法（catalog 段本轮未移植，这几条目前是死规则，先按正确形态留好）。 */
+.home-2026#products .catalog .product-card [data-supporting-copy] {
+  font-size: var(--type-body) !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+.home-2026 [data-supporting-copy='inverse'] {
+  color: var(--supporting-copy-gray-inverse) !important;
+}
+
+@media (width <= 700px) {
+  .home-2026 {
+    --page-title-size: 34px;
+    --page-title-leading: 38px;
+
+    /* Section intro copy drops to the hero's 16/24 so it stays a clear step
+       below the 34px titles on phones. */
+    --supporting-copy-size: 16px;
+    --supporting-copy-leading: 24px;
+  }
+
+  /* Smaller titles wrap onto more lines; balance them instead of orphaning a word. */
+  .home-2026 [data-page-title] {
+    text-wrap: balance;
+  }
+
+  .home-2026 [data-supporting-copy] {
+    text-wrap: pretty;
+  }
+}
+
+:where(.home-2026) .product-card {
+  display: flex;
+  flex: 0 0 270px;
+  flex-direction: column;
+
+  min-height: 405px;
+  padding: 14px;
+  border: 1px solid #8f8f8c;
+
+  background: var(--paper);
+}
+
+:where(.home-2026) .product-card .image-box {
+  min-height: 205px;
+  margin-bottom: 16px;
+}
+
+:where(.home-2026) .product-card p {
+  margin: 7px 0 11px;
+  font-size: 0.9rem;
+}
+
+:where(.home-2026) .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+:where(.home-2026) .chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+
+  font:
+    600 10px/1 ui-monospace,
+    monospace;
+  color: var(--muted);
+
+  background: var(--soft);
+}
+
+:where(.home-2026) .product-card .btn-row {
+  margin-top: auto;
+}
+
+:where(.home-2026) .product-card .button {
+  min-height: 36px;
+  padding: 7px 13px;
+  font-size: 0.78rem;
+}
+
+:where(.home-2026) .chip-story {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 760px;
+  padding: 0;
+
+  background: #eceeed;
+}
+
+:where(.home-2026) .chip-story::after {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(90deg, rgb(236 238 237 / 94%) 0%, rgb(236 238 237 / 72%) 42%, rgb(236 238 237 / 8%) 72%, rgb(236 238 237 / 2%) 100%);
+}
+
+:where(.home-2026) .chip-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+:where(.home-2026) .chip-scene video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 72% center;
+  filter: saturate(0.22) brightness(1.18) contrast(0.82);
+}
+
+:where(.home-2026) .chip-story .shell {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 760px;
+  padding: 66px 0 54px;
+}
+
+:where(.home-2026) .chip-story .section-head {
+  max-width: 860px;
+  margin-bottom: 0;
+}
+
+:where(.home-2026) .chip-story .section-head > p {
+  max-width: 790px;
+  margin-top: 22px;
+}
+
+:where(.home-2026) .feature-grid {
+  display: block;
+}
+
+:where(.home-2026) .chip-story .feature-grid > .image-box {
+  display: none;
+}
+
+:where(.home-2026) .chip-story .feature-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: auto;
+  border: 0;
+}
+
+:where(.home-2026) .chip-story .feature {
+  position: relative;
+  min-height: 164px;
+  padding: 39px 16px 12px 10px;
+  border: 0;
+}
+
+:where(.home-2026) .chip-story .feature::before {
+  content: 'Article';
+
+  position: absolute;
+  top: 0;
+  left: 10px;
+
+  font-size: 1.3rem;
+  color: rgb(255 255 255 / 82%);
+}
+
+:where(.home-2026) .chip-story .feature + .feature {
+  border-left: 1px solid rgb(17 17 17 / 12%);
+}
+
+:where(.home-2026) .chip-story .feature:nth-child(n + 3) {
+  border-top: 0;
+}
+
+:where(.home-2026) .chip-story .feature strong {
+  display: block;
+  font-size: clamp(1.45rem, 2.35vw, 2.4rem);
+  font-weight: 540;
+  line-height: 0.95;
+}
+
+:where(.home-2026) .chip-story .feature p {
+  max-width: 150px;
+  margin: 9px 0 16px;
+
+  font-size: 0.58rem;
+  line-height: 1.35;
+  color: #5e5e5e;
+}
+
+:where(.home-2026) .chip-story .feature span {
+  margin-top: auto;
+  font:
+    600 7px/1.35 ui-monospace,
+    monospace;
+  color: #5f5f5f;
+  text-transform: none;
+}
+
+:where(.home-2026) .aura-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  max-width: 720px;
+  margin: 30px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+:where(.home-2026) .aura-fact {
+  padding: 18px 16px;
+}
+
+:where(.home-2026) .aura-fact + .aura-fact {
+  border-left: 1px solid var(--line);
+}
+
+:where(.home-2026) .aura-fact strong {
+  display: block;
+  font-size: 1.45rem;
+}
+
+:where(.home-2026) .aura-fact span {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+:where(.home-2026) .question-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+:where(.home-2026) .question {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 455px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+
+:where(.home-2026) .question .image-box {
+  min-height: 235px;
+  margin-bottom: 18px;
+}
+
+:where(.home-2026) .question p {
+  margin: 10px 0 18px;
+  font-size: 0.9rem;
+}
+
+:where(.home-2026) .text-link {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+:where(.home-2026) .price {
+  margin: 10px 0 8px;
+
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--ink);
+}
+
+:where(.home-2026) .price span {
+  display: block;
+
+  margin-top: 6px;
+
+  font:
+    500 9px/1.2 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: none;
+}
+
+:where(.home-2026) .audience {
+  margin: 4px 0 18px;
+  padding: 12px;
+  border-left: 3px solid var(--ink);
+
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink);
+
+  background: var(--soft);
+}
+
+:where(.home-2026) .audience strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.68rem;
+  text-transform: none;
+}
+
+@media (width <= 900px) {
+  .home-2026 {
+    --page: min(100% - 32px, 1120px);
+  }
+
+  :where(.home-2026) .nav {
+    display: none;
+  }
+
+  :where(.home-2026) .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.home-2026) .feature-grid > .image-box {
+    min-height: 340px;
+  }
+
+  :where(.home-2026) .chip-story .feature-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  :where(.home-2026) .chip-story .feature:nth-child(4) {
+    border-left: 0;
+  }
+
+  :where(.home-2026) .chip-story .feature:nth-child(n + 4) {
+    border-top: 1px solid rgb(17 17 17 / 12%);
+  }
+
+  :where(.home-2026) .aura-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  :where(.home-2026) .aura-fact:nth-child(3) {
+    border-left: 0;
+  }
+
+  :where(.home-2026) .aura-fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  :where(.home-2026) .question-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.home-2026) .question {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 20px;
+    min-height: 0;
+  }
+
+  :where(.home-2026) .question .image-box {
+    margin: 0;
+  }
+}
+
+@media (width <= 560px) {
+  :where(.home-2026).section,
+  :where(.home-2026) .section {
+    padding: 64px 0;
+  }
+
+  :where(.home-2026) .topbar-inner {
+    min-height: 58px;
+  }
+
+  :where(.home-2026) .nav-cta {
+    display: none;
+  }
+
+  :where(.home-2026) .hero {
+    min-height: 700px;
+  }
+
+  :where(.home-2026) .hero-copy {
+    width: 94%;
+  }
+
+  :where(.home-2026) .product-card {
+    flex-basis: 82vw;
+  }
+
+  :where(.home-2026) .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.home-2026) .feature:nth-child(even) {
+    border-left: 0;
+  }
+
+  :where(.home-2026) .feature:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  :where(.home-2026) .chip-story {
+    min-height: 0;
+  }
+
+  :where(.home-2026) .chip-story .shell {
+    min-height: 0;
+    padding: 56px 0 0;
+  }
+
+  :where(.home-2026) .chip-story .section-head {
+    margin-bottom: 54px;
+  }
+
+  :where(.home-2026) .chip-story .feature-list {
+    grid-template-columns: 1fr 1fr;
+    margin-right: -16px;
+    margin-left: -16px;
+  }
+
+  :where(.home-2026) .chip-story .feature {
+    min-height: 160px;
+    padding-left: 16px;
+  }
+
+  :where(.home-2026) .chip-story .feature::before {
+    left: 16px;
+  }
+
+  :where(.home-2026) .chip-story .feature:nth-child(even) {
+    border-left: 1px solid rgb(17 17 17 / 12%);
+  }
+
+  :where(.home-2026) .chip-story .feature:nth-child(3),
+  :where(.home-2026) .chip-story .feature:nth-child(5) {
+    border-left: 0;
+  }
+
+  :where(.home-2026) .chip-story .feature:nth-child(n + 3) {
+    border-top: 1px solid rgb(17 17 17 / 12%);
+  }
+
+  :where(.home-2026) .aura-facts {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.home-2026) .aura-fact + .aura-fact {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  :where(.home-2026) .question {
+    display: block;
+  }
+
+  :where(.home-2026) .question .image-box {
+    margin-bottom: 18px;
+  }
+}
+
+/* The opening sequence occupies its own scroll runway: the stage stays pinned,
+   then the copy clears and the video frame folds away into the product lineup. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.home-2026) *,
+  :where(.home-2026) *::before,
+  :where(.home-2026) *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the xbx feature in normal document flow so scrolling never pauses on a pinned runway. */
+
+/* Complete opening sequence — mirrors the source Hero → Assembly scroll choreography. */
+
+/* Exact source-component mappings. */
+
+/* Transition handoff: the assembly video is fixed at the viewport top and
+   held on frame zero while the hero video frame contracts above it. */
+
+/* AURA portal transition — transplanted from the source landing page while
+   retaining this page's existing Android XR copy and controls. */
+:where(.home-2026) .aura-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  max-width: 720px;
+  margin: 22px 0;
+  border-top: 1px solid rgb(255 255 255 / 38%);
+  border-bottom: 1px solid rgb(255 255 255 / 38%);
+}
+
+:where(.home-2026) .aura-fact {
+  padding: 15px 16px;
+}
+
+:where(.home-2026) .aura-fact + .aura-fact {
+  border-left: 1px solid rgb(255 255 255 / 38%);
+}
+
+:where(.home-2026) .aura-fact strong {
+  color: #fff;
+}
+
+:where(.home-2026) .aura-fact span {
+  color: rgb(255 255 255 / 72%);
+}
+
+@media (width <= 900px) {
+  :where(.home-2026) .aura-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  :where(.home-2026) .aura-fact:nth-child(3) {
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 38%);
+  }
+}
+
+@media (width <= 560px) {
+  :where(.home-2026) .aura-facts {
+    grid-template-columns: 1fr;
+    margin: 16px 0;
+  }
+
+  :where(.home-2026) .aura-fact {
+    padding: 9px 10px;
+  }
+
+  :where(.home-2026) .aura-fact + .aura-fact,
+  :where(.home-2026) .aura-fact:nth-child(3) {
+    border-top: 1px solid rgb(255 255 255 / 38%);
+    border-left: 0;
+  }
+
+  :where(.home-2026) .aura-fact strong {
+    font-size: 1.1rem;
+  }
+
+  :where(.home-2026) .aura-fact span {
+    margin-top: 3px;
+    font-size: 0.68rem;
+  }
+}
+
+/* Product families — vertical scrollytelling with navigation above content. */
+
+/* Stacked product covers: every following family rises over the previous one. */
+
+/* Lineup prototype refinements. */
+.home-2026 {
+  /* Neutral accent the hero title sweeps through as it reveals. */
+  --sweep-accent: #c7c7c7;
+}
+
+/* Unified type scale and layout rhythm for the wireframe. */
+.home-2026 {
+  --type-display: clamp(3.6rem, 6.2vw, 6rem);
+  --type-section: clamp(2.65rem, 4.8vw, 4.75rem);
+  --type-feature: clamp(2rem, 3.6vw, 3.5rem);
+  --type-card: 1.125rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-label: 0.6875rem;
+  --weight-display: 650;
+  --weight-heading: 600;
+  --weight-label: 600;
+}
+
+:where(.home-2026) h1 {
+  font-size: var(--type-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+}
+
+:where(.home-2026) h2 {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: 0.96;
+}
+
+:where(.home-2026) h3 {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+:where(.home-2026) p {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:where(.home-2026).section,
+:where(.home-2026) .section {
+  padding: 104px 0;
+}
+
+:where(.home-2026) .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+
+  max-width: none;
+  margin-bottom: 56px;
+}
+
+:where(.home-2026) .section-head h2 {
+  max-width: 680px;
+}
+
+:where(.home-2026) .section-head > p {
+  max-width: 560px;
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+:where(.home-2026) .button {
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .button {
+  min-height: 42px;
+  font-size: 0.8125rem;
+}
+
+:where(.home-2026) .image-box > span,
+:where(.home-2026) .story-kicker,
+:where(.home-2026) .feature span,
+:where(.home-2026) .price span {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+:where(.home-2026) .product-card {
+  padding: 16px;
+}
+
+:where(.home-2026) .product-card h3 {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .product-card p {
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+:where(.home-2026) .product-card .button {
+  font-size: 0.75rem;
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .feature strong {
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .chip-story {
+  min-height: 780px;
+}
+
+:where(.home-2026) .feature-grid {
+  gap: 24px;
+}
+
+:where(.home-2026) .feature {
+  padding: 28px;
+}
+
+:where(.home-2026) .feature strong {
+  font-size: var(--type-feature);
+  line-height: 0.96;
+}
+
+:where(.home-2026) .feature p {
+  margin: 14px 0 26px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+:where(.home-2026) .aura-fact strong {
+  font-size: 1.25rem;
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .aura-fact span {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+:where(.home-2026) .text-link {
+  font-size: 0.8125rem;
+}
+
+/* Press / testimonial treatment — inspired by the reference masonry layout,
+   kept deliberately light so the existing XREAL palette and award strip remain
+   unchanged. */
+
+:where(.home-2026) .question-grid {
+  gap: 20px;
+}
+
+:where(.home-2026) .question {
+  min-height: 470px;
+  padding: 16px;
+}
+
+:where(.home-2026) .question h3 {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .question p {
+  margin: 12px 0 20px;
+  font-size: var(--type-small);
+  line-height: 1.55;
+}
+
+:where(.home-2026) .price {
+  font-size: 1.375rem;
+  font-weight: var(--weight-heading);
+}
+
+:where(.home-2026) .audience {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+:where(.home-2026) .audience strong {
+  font-size: var(--type-label);
+  font-weight: var(--weight-label);
+}
+
+@media (width <= 900px) {
+  :where(.home-2026).section,
+  :where(.home-2026) .section {
+    padding: 82px 0;
+  }
+
+  :where(.home-2026) .section-head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  :where(.home-2026) .section-head > p {
+    max-width: 680px;
+  }
+
+  :where(.home-2026) .question {
+    gap: 24px;
+  }
+}
+
+@media (width <= 560px) {
+  .home-2026 {
+    --type-display: clamp(3rem, 14vw, 4.5rem);
+    --type-section: clamp(2.25rem, 11vw, 3.3rem);
+    --type-feature: clamp(1.8rem, 9vw, 2.6rem);
+  }
+
+  :where(.home-2026).section,
+  :where(.home-2026) .section {
+    padding: 68px 0;
+  }
+
+  :where(.home-2026) .section-head {
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+
+  :where(.home-2026) .feature {
+    padding: 22px;
+  }
+}
+
+/* Match the product-family composition: one large 16:9 panel at a time,
+   with the next panel intentionally visible at the edge of the rail. */
+@media (width <= 560px) {
+  :where(.home-2026) .question-grid {
+    scroll-snap-type: inline mandatory;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    grid-auto-columns: min(82vw, 340px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 12px;
+    align-items: stretch;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :where(.home-2026) .question {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    min-height: 0;
+  }
+
+  :where(.home-2026) .question .image-box {
+    min-height: 210px;
+    margin: 0 0 18px;
+  }
+}
+
+/*
+ * XREAL typography system
+ * 01 Display — campaign statements and signature moments
+ * 02 Heading — page sections and major proof points
+ * 03 Title   — products, cards and content groups
+ * 04 Body    — descriptions and supporting copy
+ * 05 Label   — navigation, metadata and controls
+ */
+.home-2026 {
+  --xreal-typeface: var(--font-geist-xreal-diatype), 'XREAL Diatype', 'Diatype', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  /* Display and heading follow the title tiers down on short windows. */
+  --type-display: clamp(56px, 8vh, 72px);
+  --type-display-leading: calc(var(--type-display) * 1.1);
+  --type-heading: clamp(44px, 6.2vh, 56px);
+  --type-heading-leading: calc(var(--type-heading) * 1.05);
+  --type-title: 24px;
+  --type-title-leading: 26px;
+  --type-body: 16px;
+  --type-body-leading: 25px;
+  --type-label: 14px;
+  --type-label-leading: 18px;
+  --type-metric: clamp(56px, 4.6vw, 85px);
+
+  /* Compatibility aliases for the existing component styles. */
+  --type-section: var(--type-heading);
+  --type-feature: var(--type-title);
+  --type-card: var(--type-title);
+  --type-small: var(--type-label);
+}
+
+@media (width <= 700px) {
+  .home-2026 {
+    --type-display: 48px;
+    --type-display-leading: 53px;
+    --type-heading: 40px;
+    --type-heading-leading: 44px;
+    --type-title: 20px;
+    --type-title-leading: 22px;
+    --type-metric: clamp(48px, 15vw, 64px);
+  }
+}
+
+/* Hero supporting copy: improve contrast and readability over the media. */
+
+/* Hero copy is centered as a group while preserving its scroll/transition transforms. */
+
+/* Optics story copy: remove text projection while keeping the media treatment intact. */
+
+/* 01 — Display */
+:where(.home-2026) h1 {
+  font-size: var(--type-display) !important;
+  font-weight: 650 !important;
+  line-height: var(--type-display-leading) !important;
+}
+
+/* 02 — Heading */
+:where(.home-2026) h2,
+:where(.home-2026) .section-head h2,
+:where(.home-2026) #chooser .section-head h2,
+:where(.home-2026) .finder-body h3,
+:where(.home-2026) .recommendation-copy h3,
+:where(.home-2026) .comparison-group {
+  font-size: var(--type-heading) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+/* 03 — Title */
+:where(.home-2026) h3,
+:where(.home-2026) h4,
+:where(.home-2026) .brand,
+:where(.home-2026) .product-card h3,
+:where(.home-2026) .feature strong,
+:where(.home-2026) .aura-fact strong,
+:where(.home-2026) .price,
+:where(.home-2026) [data-view-panel='products'] .image-box span,
+:where(.home-2026) .finder-option strong,
+:where(.home-2026) .recommendation-copy h4,
+:where(.home-2026) .comparison-visual span,
+:where(.home-2026) .comparison-summary h2,
+:where(.home-2026) .comparison-price,
+:where(.home-2026) .comparison-spec strong {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+/* 04 — Body */
+
+:where(.home-2026) p,
+:where(.home-2026) .audience,
+:where(.home-2026) .finder-option span,
+:where(.home-2026) .comparison-choice select {
+  font-size: var(--type-body) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-body-leading) !important;
+}
+
+/* 05 — Label */
+:where(.home-2026) small,
+:where(.home-2026) .button,
+:where(.home-2026) .image-box > span,
+:where(.home-2026) .chip,
+:where(.home-2026) .story-kicker,
+:where(.home-2026) .text-link,
+:where(.home-2026) .audience strong,
+:where(.home-2026) .nav,
+:where(.home-2026) .nav-cta,
+:where(.home-2026) .view-tab,
+:where(.home-2026) .eyebrow,
+:where(.home-2026) .finder-step,
+:where(.home-2026) .finder-kicker,
+:where(.home-2026) .finder-back,
+:where(.home-2026) .recommendation-copy small,
+:where(.home-2026) .comparison-row-label,
+:where(.home-2026) .comparison-note,
+:where(.home-2026) .comparison-row::before,
+:where(.home-2026) .comparison-spec strong::after {
+  font-size: var(--type-label) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+/* Product catalog card type specs override the shared semantic scale. */
+:where(.home-2026) [data-view-panel='products'] .product-card h3,
+:where(.home-2026) [data-view-panel='products'] .product-card .price,
+:where(.home-2026) .comparison-summary h2,
+:where(.home-2026) .comparison-price {
+  font-size: var(--type-title) !important;
+  font-weight: 700 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.home-2026) [data-view-panel='products'] .product-card .audience {
+  font-size: var(--type-label) !important;
+  font-style: normal !important;
+  line-height: var(--type-label-leading) !important;
+  color: rgb(0 0 0 / 60%) !important;
+}
+
+:where(.home-2026) [data-view-panel='products'] .product-card .chip {
+  font-size: var(--type-label) !important;
+  font-weight: 400 !important;
+  line-height: var(--type-label-leading) !important;
+  color: rgb(0 0 0 / 60%) !important;
+}
+
+:where(.home-2026) [data-view-panel='products'] .product-card .actions .button {
+  font-size: var(--type-label) !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+/* Product families: full-screen AURA resolves into a horizontal card rail. */
+
+/* AURA uses the external title in both directions; keep the legacy in-card
+   heading hidden so it cannot flash back in while scrolling upward. */
+
+/* The legacy per-panel background shorthands have higher specificity and
+   reset background-clip to border-box. Re-assert the same clip at that
+   specificity for every card so media never paints into the one-pixel
+   outline (the source of the dark hairline visible under One). */
+
+/* Product finder questions use a compact conversational scale. */
+:where(.home-2026) #chooser .finder-body h3 {
+  font-size: var(--type-heading) !important;
+  line-height: var(--type-heading-leading) !important;
+}
+
+@media (width <= 700px) {
+  :where(.home-2026) #chooser .finder-body h3 {
+    font-size: var(--type-heading) !important;
+  }
+}
+
+/* Proof-point scale: keep the metric and its descriptor as one deliberate hierarchy. */
+
+/* Why proof points: keep all four metrics flush-left at every breakpoint. */
+
+/* Narrative proof points use the metric positions without inheriting the
+   oversized numeric scale. Their authored line groups remain legible across
+   the four-column desktop layout and naturally reflow on smaller screens. */
+
+/* Final desktop composition for the Built for AR proof-point layout. */
+
+/* Let copy flow naturally instead of imposing author-defined line breaks. */
+
+:where(.home-2026) .finder-step {
+  white-space: normal !important;
+}
+
+/* Canonical component mapping: all remaining display copy resolves to the five-level scale. */
+:where(.home-2026) .comparison-highlight strong {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-title-leading) !important;
+}
+
+:where(.home-2026) .comparison-highlight span,
+:where(.home-2026) .finder-reset {
+  font-size: var(--type-label) !important;
+  line-height: var(--type-label-leading) !important;
+}
+
+/* Shared title entrance: reuse the hero sweep accent. */
+:where(.home-2026) [data-title-reveal].is-title-reveal-ready {
+  --title-reveal-color: #111;
+  --title-reveal-accent: var(--sweep-accent, #c7c7c7);
+  --title-reveal-progress: 30;
+
+  color: transparent !important;
+
+  background-image: linear-gradient(
+    90deg,
+    var(--title-reveal-color) 0%,
+    var(--title-reveal-color) 30%,
+    var(--title-reveal-accent) 40%,
+    transparent 50%,
+    transparent 60%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-position-x: calc((100 - var(--title-reveal-progress)) * 1%) !important;
+  background-clip: text !important;
+  background-size: 350% 100% !important;
+
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* The optical panorama title owns a separate scroll-driven timeline. */
+
+/* Restore the company-title sweep hidden by the previous static override. */
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.home-2026) [data-title-reveal].is-title-reveal-ready {
+    --title-reveal-progress: 100;
+    --bg-progress: 100;
+  }
+}
+
+/* Awards remain a single horizontal rail, matching the selected reference
+   treatment and keeping the full recognition set discoverable by swiping. */
+
+/* Match the reference interaction: the active tile grows in the rail and
+   reflows its neighbours instead of floating as a scaled layer. */
+
+/* Keep the copy anchored to the visual panel. The base award rule used
+   space-between for the old square tiles, which made the text gap change when
+   a neighbouring card expanded. */
+
+/* Final recognition polish: compact tiles, transparent surfaces and native
+   award-mark colours. */
+
+/* Media marks use their original brand colours instead of the previous
+   monochrome treatment. */
+
+/* Keep every recognition mark on the same visual baseline. The source SVGs
+   have very different intrinsic proportions, so a shared image height and a
+   fixed logo well prevent the CES/AWE marks from overpowering the wider
+   Fast Company and TIME wordmarks. */
+
+/* Product catalogue uses the same expanding horizontal-rail interaction as
+   recognition: compact cards at rest, a wider active card on Hover, and
+   progressive details revealed inside the active card. */
+
+/* Product sizing refinement: keep the image card generous and rounded while
+   constraining copy measure so text does not stretch with the active width. */
+
+/* Keep the product showcase full-width on desktop so the card edges stay
+   inside the viewport.  The compact horizontal rail remains the mobile
+   interaction where swiping is expected. */
+:where(.home-2026) #products > .shell {
+  width: min(1600px, calc(100% - clamp(24px, 3vw, 48px)));
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: 0;
+}
+
+/* The REAL 3D replay target lives in a body-level overlay. */
+:where(.home-2026) .real-3d-ball-hit-target:focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 4px;
+}
+
+/* Homepage capsule CTAs — translucent XREAL One Pro glow treatment.
+   上游把这段皮肤写在 ProductCatalog.module.scss 里，但选择器是
+   `body.identity-homepage :is(.button …)`，实际作用于整站页面的所有胶囊按钮
+   （aura-points 等段落的按钮也被它接管）。catalog 段本轮未移植，这段皮肤在站点
+   没有别的去处，故按同一约定收进 .home-2026 标记下：
+   `body.identity-homepage` 的 class 部分 → `.home-2026`，`body` 这个元素权重
+   在站点没有对应物（标记类落在各段根节点上），少 1 点元素权重不足以影响与各段
+   模块规则的相对关系（模块里针对按钮的规则最高 a0b2c0）。 */
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link) {
+  --capsule-bg: rgb(13 13 15 / 90%);
+  --capsule-border: rgb(255 255 255 / 26%);
+  --capsule-glow: rgb(255 255 255 / 96%);
+
+  isolation: isolate;
+  position: relative;
+
+  overflow: visible;
+
+  border: 0 !important;
+  border-radius: 999px !important;
+
+  color: #fff !important;
+
+  background: var(--capsule-bg) !important;
+  backdrop-filter: blur(6px);
+  box-shadow: none;
+
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease !important;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link)::before,
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link)::after {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  padding: 1px;
+  border-radius: inherit;
+
+  /* 同一属性的两次声明是上游的渐进增强写法：先给不支持 mask-composite 的
+     浏览器一个可用的遮罩，再用 exclude + xor 精确描边。保留两条，勿合并。 */
+  /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
+  mask:
+    linear-gradient(#fff 0 0) content-box exclude,
+    linear-gradient(#fff 0 0);
+  mask-composite: xor;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link)::after {
+  background: var(--capsule-border);
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link)::before {
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 10%) 40%, var(--capsule-glow) 50%, rgb(255 255 255 / 10%) 60%) 0 0 / 400% 200%;
+  transition: opacity 1s ease;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link):is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  color: #fff !important;
+  background: rgb(0 0 0 / 78%) !important;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link):is(:hover, :focus-visible)::before {
+  opacity: 1;
+  animation:
+    xreal-capsule-border-glow 8s linear infinite,
+    xreal-capsule-pulse 2s ease-in-out infinite;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link):focus-visible {
+  outline: 2px solid rgb(255 255 255 / 92%) !important;
+  outline-offset: 3px !important;
+}
+
+.home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link):active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link) {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-2026 :is(.button.primary, .button, .immersive-cta, .immersive-menu-toggle, .catalog-actions .choose-link)::before {
+    animation: none !important;
+  }
+}
+
+@keyframes xreal-capsule-border-glow {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 400% center;
+  }
+}
+
+@keyframes xreal-capsule-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.3) drop-shadow(0 0 6px rgb(255 255 255 / 30%));
+  }
+}
+
+/* X1 cards: the first-visit scroll gate (IndustryCards) holds the page on the
+   section by taking the scroll input away — never with a root overflow: hidden,
+   the way the chip intro does it too. Under that lock a scrollTo only moves the
+   page's own idea of the position; Safari's scroller keeps the old one and takes
+   the page back to it a few frames later, a jump of a whole runway that skipped
+   this section (device log). The state class stays on <html> so the optics
+   release knows the page is being held; it carries no styles of its own.
+   Written without the .home-2026 prefix on purpose: it is on <html>, which the
+   marker class never reaches. */

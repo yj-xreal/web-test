@@ -1,0 +1,138 @@
+{
+  "name": "xreal-site-scaffold",
+  "description": "XREAL 官网设计脚手架：与 xreal-site 基础设施一致，供设计侧 AI 生成页面",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.18.2"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "enginesStrict": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "jest --passWithNoTests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "fix:staged": "lint-staged",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:styles": "stylelint \"**/*.{css,scss,less}\"",
+    "lint:styles:fix": "stylelint \"**/*.{css,scss,less}\" --fix",
+    "lint:ci": "eslint .",
+    "stylelint": "stylelint \"**/*.{css,scss,less}\"",
+    "stylelint:ci": "stylelint \"**/*.{css,scss,less}\" --max-warnings=0",
+    "check:staged": "lint-staged -c .lintstaged.check.cjs",
+    "check:all": "pnpm format:check && pnpm lint:ci && pnpm stylelint:ci && pnpm typecheck",
+    "clean": "rimraf .next out build coverage dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@douyinfe/semi-icons": "^2.93.0",
+    "@douyinfe/semi-ui-19": "^2.93.0",
+    "@mediapipe/face_mesh": "^0.4.1633559619",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@react-three/rapier": "^1.5.0",
+    "@strapi/client": "^1.6.1",
+    "@typeform/embed-react": "^5.0.0",
+    "antd": "^6.3.3",
+    "axios": "^1.13.6",
+    "classnames": "^2.5.1",
+    "cos-js-sdk-v5": "^1.10.1",
+    "crypto-js": "^4.2.0",
+    "gsap": "^3.14.2",
+    "marked": "^17.0.4",
+    "motion": "^13.5.1",
+    "next": "16.2.6",
+    "next-intl": "^4.8.3",
+    "next-sitemap": "^4.2.3",
+    "ogl": "1.0.11",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "react-webcam": "^7.2.0",
+    "remark-gfm": "^4.0.1",
+    "sass": "^1.98.0",
+    "swiper": "^12.1.2",
+    "three": "^0.185.1",
+    "three-homepage": "npm:three@0.170.0",
+    "three-optics": "npm:three@^0.182.0",
+    "three-stdlib": "^2.36.1",
+    "typescript-eslint": "^8.57.1",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@eslint/css": "^1.0.0",
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/json": "^1.1.0",
+    "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/crypto-js": "^4.2.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.185.0",
+    "@types/three-homepage": "npm:@types/three@0.170.0",
+    "@types/three-optics": "npm:@types/three@^0.182.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^17.4.0",
+    "husky": "^9.1.7",
+    "jest": "^30.3.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "3.8.1",
+    "rimraf": "^6.1.3",
+    "stylelint": "^17.4.0",
+    "stylelint-config-clean-order": "^8.0.1",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-config-tailwindcss": "^1.0.1",
+    "stylelint-order": "^8.1.1",
+    "stylelint-scss": "^7.0.0",
+    "tailwindcss": "^4.2.2",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,ts,tsx}": [
+      "prettier --write --ignore-unknown",
+      "eslint --fix"
+    ],
+    "*.json": [
+      "prettier --write"
+    ],
+    "src/**/*.{css,scss,less}": [
+      "prettier --write",
+      "stylelint --fix"
+    ],
+    "*.{html,yaml,yml}": [
+      "prettier --write"
+    ]
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/__tests__",
+      "<rootDir>/src"
+    ],
+    "testMatch": [
+      "**/*.test.js",
+      "**/*.test.ts"
+    ],
+    "transform": {
+      "^.+\\.(js|jsx|ts|tsx)$": "ts-jest"
+    }
+  }
+}
