@@ -20,6 +20,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # next-env.d.ts is generated/ignored; create it before standalone typechecking.
+      - name: Generate Next.js types
+        run: pnpm exec next typegen
+
       # 与 xreal-site 的 check:all 一致（format + eslint + stylelint + tsc）
       - run: pnpm check:all
 
