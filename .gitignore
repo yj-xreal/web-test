@@ -100,3 +100,4 @@ debug-*
 scripts/
 
 .trae-html-share-packages/
+/lighthouse-reports/
