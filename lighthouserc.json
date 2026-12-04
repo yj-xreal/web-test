@@ -3,13 +3,26 @@
     "collect": {
       "startServerCommand": "node .next/standalone/server.js",
       "startServerReadyPattern": "Ready in",
-      "url": ["http://localhost:3000/", "http://localhost:3000/1-pro-plus/"],
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/1-pro-plus/"
+      ],
       "numberOfRuns": 1
     },
     "assert": {
       "assertions": {
-        "categories:performance": ["error", { "minScore": 0.7 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 4000 }]
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 1.01
+          }
+        ],
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 1
+          }
+        ]
       }
     },
     "upload": {
