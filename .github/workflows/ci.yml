@@ -38,6 +38,8 @@ jobs:
 
       # Build output is served locally by LHCI; this makes each PR measure its own code.
       - name: Run Lighthouse CI
+        id: lighthouse
+        continue-on-error: true
         run: pnpm dlx @lhci/cli@0.16.x autorun --config=./lighthouserc.json
 
       - name: Upload Lighthouse reports
@@ -48,3 +50,29 @@ jobs:
           path: lighthouse-reports
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Notify Feishu about Lighthouse budget failure
+        if: github.event_name == 'pull_request' && steps.lighthouse.outcome == 'failure'
+        env:
+          FEISHU_BOT_WEBHOOK: ${{ secrets.FEISHU_BOT_WEBHOOK }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          BRANCH_NAME: ${{ github.head_ref }}
+          SHORT_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ -z "$FEISHU_BOT_WEBHOOK" ]; then
+            echo "::warning::FEISHU_BOT_WEBHOOK is not configured; skipping Feishu notification."
+            exit 0
+          fi
+
+          payload=$(jq -n \
+            --arg text "Lighthouse budget exceeded. Repository: ${REPOSITORY}; branch: ${BRANCH_NAME}; commit: ${SHORT_SHA}; PR: ${PR_URL}; workflow: ${RUN_URL}. Open the lighthouse-reports artifact for details." \
+            '{msg_type:"text",content:{text:$text}}')
+
+          response=$(curl --fail-with-body --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "$payload" \
+            "$FEISHU_BOT_WEBHOOK")
+
+          echo "$response" | jq -e '.code == 0' >/dev/null

@@ -8,8 +8,8 @@
     },
     "assert": {
       "assertions": {
-        "categories:performance": ["warn", { "minScore": 0.7 }],
-        "largest-contentful-paint": ["warn", { "maxNumericValue": 4000 }]
+        "categories:performance": ["error", { "minScore": 0.7 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 4000 }]
       }
     },
     "upload": {
