@@ -29,6 +29,10 @@ GitHub Actions 会在构建完成后启动 Next.js standalone 产物，并扫描
 
 扫描页面和预算位于 `lighthouserc.json`。此流程测量本次 PR 的构建产物；将断言级别从 `warn` 改为 `error` 可让预算超限时 CI 失败。
 
+预算超限时，`scripts/summarize-lighthouse.mjs` 会按页面整理 Performance、LCP、FCP、TBT、CLS、Speed Index、SEO 分数、超限断言和 Lighthouse 高收益诊断项。PR 上会更新一条汇总评论，并请求 Jarvis 分析原因和建议；不会自动创建 Issue 或修改代码。
+
+要启用 Jarvis 转发，需要在仓库 Actions secrets 中配置 `JARVIS_WEBHOOK_URL`、`JARVIS_WEBHOOK_SECRET`。如果 Jarvis webhook 只能从公司内网访问，还需要把 Actions variable `JARVIS_RUNNER` 设为可访问该服务的 runner label（xreal-site 当前使用 `github-arc-runner-inner-devops`）；否则可省略该 variable，默认使用 `ubuntu-latest`。没有配置 webhook 时仍会更新 PR 汇总评论，但不会请求 Jarvis。
+
 ## 做一个新页面
 
 1. 从 `main` 切 `page/<slug>` 分支

@@ -44,6 +44,12 @@ jobs:
         continue-on-error: true
         run: pnpm dlx @lhci/cli@0.16.x autorun --config=./lighthouserc.json
 
+      - name: Summarize Lighthouse results by page
+        id: lighthouse_summary
+        if: always()
+        continue-on-error: true
+        run: node scripts/summarize-lighthouse.mjs lighthouse-reports
+
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -85,6 +91,7 @@ jobs:
           COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.pull_request.head.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           REPOSITORY: ${{ github.repository }}
+          LIGHTHOUSE_SUMMARY: ${{ steps.lighthouse_summary.outputs.markdown }}
         run: |
           if [ -z "$FEISHU_BOT_WEBHOOK" ]; then
             echo "::warning::FEISHU_BOT_WEBHOOK is not configured; skipping Feishu notification."
@@ -100,6 +107,7 @@ jobs:
             --arg commit_url "$COMMIT_URL" \
             --arg pr_url "$PR_URL" \
             --arg run_url "$RUN_URL" \
+            --arg summary "$LIGHTHOUSE_SUMMARY" \
             '{
               config: {wide_screen_mode: true},
               header: {
@@ -108,6 +116,7 @@ jobs:
               },
               elements: [
                 {tag: "div", text: {tag: "lark_md", content: ("**提交人：** " + $author + "\n本次 PR 未通过性能预算检查，请查看 Lighthouse 报告。")}},
+                {tag: "div", text: {tag: "lark_md", content: $summary}},
                 {tag: "hr"},
                 {tag: "div", fields: [
                   {is_short: true, text: {tag: "lark_md", content: ("**项目**\n" + $repository)}},
