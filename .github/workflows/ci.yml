@@ -77,7 +77,6 @@ jobs:
         if: github.event_name == 'pull_request' && steps.lighthouse.outcome == 'failure'
         env:
           FEISHU_BOT_WEBHOOK: ${{ secrets.FEISHU_BOT_WEBHOOK }}
-          FEISHU_GITHUB_USER_ID_MAP: ${{ secrets.FEISHU_GITHUB_USER_ID_MAP }}
           AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           BRANCH_NAME: ${{ github.head_ref }}
@@ -92,17 +91,7 @@ jobs:
             exit 0
           fi
 
-          mention_id=$(printf '%s' "$FEISHU_GITHUB_USER_ID_MAP" \
-            | jq -r --arg login "$AUTHOR_LOGIN" '.[$login] // empty' 2>/dev/null || true)
-          mention=""
-          if [ -n "$mention_id" ]; then
-            mention="<at id=${mention_id}></at> "
-          else
-            echo "::warning::No Feishu user ID mapped for GitHub author '$AUTHOR_LOGIN'; sending the card without an @mention. Configure FEISHU_GITHUB_USER_ID_MAP to enable mentions."
-          fi
-
           card=$(jq -n \
-            --arg mention "$mention" \
             --arg author "$AUTHOR_LOGIN" \
             --arg repository "$REPOSITORY" \
             --arg branch "$BRANCH_NAME" \
@@ -118,7 +107,7 @@ jobs:
                 template: "red"
               },
               elements: [
-                {tag: "div", text: {tag: "lark_md", content: ($mention + "**提交人：** " + $author + "\n本次 PR 未通过性能预算检查，请查看 Lighthouse 报告。")}},
+                {tag: "div", text: {tag: "lark_md", content: ("**提交人：** " + $author + "\n本次 PR 未通过性能预算检查，请查看 Lighthouse 报告。")}},
                 {tag: "hr"},
                 {tag: "div", fields: [
                   {is_short: true, text: {tag: "lark_md", content: ("**项目**\n" + $repository)}},
