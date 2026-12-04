@@ -8,6 +8,8 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -51,13 +53,37 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Read PR commit details
+        id: commit
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          message=$(curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/$COMMIT_SHA" \
+            | jq -r '.commit.message | split("\n")[0]')
+
+          delimiter="commit_message_$(date +%s)_$RANDOM"
+          {
+            echo "message<<$delimiter"
+            printf '%s\n' "$message"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Notify Feishu about Lighthouse budget failure
         if: github.event_name == 'pull_request' && steps.lighthouse.outcome == 'failure'
         env:
           FEISHU_BOT_WEBHOOK: ${{ secrets.FEISHU_BOT_WEBHOOK }}
+          FEISHU_GITHUB_USER_ID_MAP: ${{ secrets.FEISHU_GITHUB_USER_ID_MAP }}
+          AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           BRANCH_NAME: ${{ github.head_ref }}
-          SHORT_SHA: ${{ github.event.pull_request.head.sha }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+          COMMIT_MESSAGE: ${{ steps.commit.outputs.message }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.pull_request.head.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           REPOSITORY: ${{ github.repository }}
         run: |
@@ -66,9 +92,47 @@ jobs:
             exit 0
           fi
 
-          payload=$(jq -n \
-            --arg text "Lighthouse budget exceeded. Repository: ${REPOSITORY}; branch: ${BRANCH_NAME}; commit: ${SHORT_SHA}; PR: ${PR_URL}; workflow: ${RUN_URL}. Open the lighthouse-reports artifact for details." \
-            '{msg_type:"text",content:{text:$text}}')
+          mention_id=$(printf '%s' "$FEISHU_GITHUB_USER_ID_MAP" \
+            | jq -r --arg login "$AUTHOR_LOGIN" '.[$login] // empty' 2>/dev/null || true)
+          mention=""
+          if [ -n "$mention_id" ]; then
+            mention="<at id=${mention_id}></at> "
+          else
+            echo "::warning::No Feishu user ID mapped for GitHub author '$AUTHOR_LOGIN'; sending the card without an @mention. Configure FEISHU_GITHUB_USER_ID_MAP to enable mentions."
+          fi
+
+          card=$(jq -n \
+            --arg mention "$mention" \
+            --arg author "$AUTHOR_LOGIN" \
+            --arg repository "$REPOSITORY" \
+            --arg branch "$BRANCH_NAME" \
+            --arg commit_message "$COMMIT_MESSAGE" \
+            --arg commit_sha "${COMMIT_SHA:0:7}" \
+            --arg commit_url "$COMMIT_URL" \
+            --arg pr_url "$PR_URL" \
+            --arg run_url "$RUN_URL" \
+            '{
+              config: {wide_screen_mode: true},
+              header: {
+                title: {tag: "plain_text", content: "Lighthouse 性能预算超限"},
+                template: "red"
+              },
+              elements: [
+                {tag: "div", text: {tag: "lark_md", content: ($mention + "**提交人：** " + $author + "\n本次 PR 未通过性能预算检查，请查看 Lighthouse 报告。")}},
+                {tag: "hr"},
+                {tag: "div", fields: [
+                  {is_short: true, text: {tag: "lark_md", content: ("**项目**\n" + $repository)}},
+                  {is_short: true, text: {tag: "lark_md", content: ("**分支**\n" + $branch)}}
+                ]},
+                {tag: "div", text: {tag: "lark_md", content: ("**提交信息**\n`" + ($commit_message | gsub("<"; "＜") | gsub("`"; "′")) + "` ([" + $commit_sha + "](" + $commit_url + "))")}},
+                {tag: "div", fields: [
+                  {is_short: true, text: {tag: "lark_md", content: ("**PR**\n[查看 Pull Request](" + $pr_url + ")")}},
+                  {is_short: true, text: {tag: "lark_md", content: ("**Workflow**\n[查看运行日志](" + $run_url + ")")}}
+                ]}
+              ]
+            }')
+
+          payload=$(jq -n --argjson card "$card" '{msg_type:"interactive",card:$card}')
 
           response=$(curl --fail-with-body --silent --show-error \
             -H 'Content-Type: application/json' \
