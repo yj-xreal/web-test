@@ -53,7 +53,8 @@ jobs:
           script: |
             const fs = require('node:fs');
             const marker = '<!-- perf-seo-static-audit -->';
-            const body = `${marker}\n${fs.readFileSync('audit-report.md', 'utf8')}`;
+            const markdown = fs.readFileSync('audit-report.md', 'utf8');
+            const body = markdown.includes(marker) ? markdown : `${marker}\n${markdown}`;
             const { owner, repo } = context.repo;
             const issue_number = context.payload.pull_request.number;
             const comments = await github.paginate(github.rest.issues.listComments, {
