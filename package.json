@@ -13,6 +13,9 @@
     "build": "next build",
     "start": "next start",
     "test": "jest --passWithNoTests",
+    "test:tools": "node --test tools/*.test.mjs tools/web-standards/*.test.mjs",
+    "audit:static": "node tools/web-standards/seo-audit.mjs --root .",
+    "audit:static:diff": "node tools/web-standards/seo-audit.mjs --root . --diff origin/main...HEAD",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fix:staged": "lint-staged",
@@ -108,7 +111,12 @@
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx}": [
       "prettier --write --ignore-unknown",
-      "eslint --fix"
+      "eslint --fix",
+      "node tools/web-standards/seo-audit.mjs --root . --staged --fail-on none"
+    ],
+    "messages/*.json": [
+      "prettier --write",
+      "node tools/web-standards/seo-audit.mjs --root . --staged --fail-on none"
     ],
     "*.json": [
       "prettier --write"
