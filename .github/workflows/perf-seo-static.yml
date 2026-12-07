@@ -2,7 +2,6 @@ name: perf-seo-static
 
 on:
   pull_request:
-    branches: [main, uat, test]
     types: [opened, synchronize, reopened]
 
 permissions:
