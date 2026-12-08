@@ -1,0 +1,104 @@
+name: perf-seo-static
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: perf-seo-static-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Static performance and SEO audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run static audit on the PR diff
+        id: audit
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          node tools/web-standards/seo-audit.mjs --root . --diff "$BASE...HEAD" --format json --fail-on none > audit-report.json
+          echo "error_count=$(jq -r '.summary.error' audit-report.json)" >> "$GITHUB_OUTPUT"
+          echo "warn_count=$(jq -r '.summary.warn' audit-report.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Render PR summary
+        run: |
+          node tools/static-audit-report.mjs \
+            --input audit-report.json \
+            --markdown-out audit-report.md \
+            --pr-url "${{ github.event.pull_request.html_url }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --artifact-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts" \
+            --skill-version "web-test"
+
+      - name: Write job summary
+        run: cat audit-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update PR comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const marker = '<!-- perf-seo-static-audit -->';
+            const markdown = fs.readFileSync('audit-report.md', 'utf8');
+            const body = markdown.includes(marker) ? markdown : `${marker}\n${markdown}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100
+            });
+            const prior = comments.find(comment => comment.body?.includes(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Notify Feishu on error
+        if: steps.audit.outputs.error_count != '0'
+        env:
+          FEISHU_PERF_SEO_STATIC_BOT_WEBHOOK: ${{ secrets.FEISHU_PERF_SEO_STATIC_BOT_WEBHOOK }}
+        run: |
+          node tools/static-audit-report.mjs \
+            --input audit-report.json \
+            --feishu \
+            --pr-url "${{ github.event.pull_request.html_url }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --artifact-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts" \
+            --skill-version "web-test"
+
+      - name: Enforce error budget when enabled
+        if: vars.PERF_SEO_STATIC_BLOCK == 'true'
+        run: |
+          errors=$(jq -r '.summary.error' audit-report.json)
+          if [ "$errors" != "0" ]; then
+            echo "::error::静态巡检发现 $errors 个 error"
+            exit 1
+          fi
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-seo-static-report
+          path: |
+            audit-report.json
+            audit-report.md
+          if-no-files-found: ignore
+          retention-days: 14
