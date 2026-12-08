@@ -46,6 +46,16 @@ pre-commit 使用 `--fail-on none`，只提醒、不阻断。
 
 飞书 Secret：`FEISHU_PERF_SEO_STATIC_BOT_WEBHOOK`。未配置时只打印 warning，不影响 PR。
 
+## 触发时机
+
+| 检查                 | 触发事件                                             | 说明                                                         |
+| -------------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| `ci` / Lighthouse CI | `push` 到 `main`；PR opened / synchronize / reopened | feature 分支 push 不再触发；concurrency 会取消被覆盖的旧 run |
+| `perf-seo-static`    | 仅 PR opened / synchronize / reopened                | 扫 `base...HEAD` 的新增行；PR 评论；error 发飞书             |
+| `lighthouse-jarvis`  | `ci` 的 PR run 成功后                                | 只读 artifact、发 PR 汇总，不重跑 Lighthouse                 |
+
+`ci` 的 `push.branches` 目前是 `[main]`；迁到 xreal-site 时改为 `[main, uat]`。
+
 ## 规则
 
 - SEO：`seo-audit:*`，复用 `website-agent-skills` 的 `seo-audit.mjs` 检查。

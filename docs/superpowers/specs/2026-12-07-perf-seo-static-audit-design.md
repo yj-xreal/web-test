@@ -451,6 +451,21 @@ LHCI 的 `assert` 只做当前运行的绝对阈值判断，不负责和上一�
 - Jarvis：保留可选分析，只给建议，不自动改代码。xreal-site 已有 `forward-jarvis.yml` 在转发 PR 事件，接入前先确认不会重复评论。
 - 日报或周报：第三阶段再做，汇总趋势和未处理项。
 
+### 6.9 触发时机（web-test 实现）
+
+| 检查                       | 触发事件                                                         | 范围                                                         | 结果去向                              | 是否阻断                                                        |
+| -------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------- | --------------------------------------------------------------- |
+| `ci` 里的 Lighthouse CI    | `push` 到 `main`；`pull_request` opened / synchronize / reopened | 构建当前分支或 PR 合并提交，测 2 个代表页，`numberOfRuns: 1` | Actions artifact、LHCI 日志           | 不阻断（`continue-on-error`）                                   |
+| `perf-seo-static` 静态巡检 | 仅 `pull_request` opened / synchronize / reopened                | `base...HEAD` 的新增行                                       | PR 评论；error 发第一层飞书；artifact | 默认不阻断；仓库变量 `PERF_SEO_STATIC_BLOCK=true` 时 error 阻断 |
+| `lighthouse-jarvis`        | `ci` 在 PR 上成功后                                              | 读取 `ci` 的 artifact                                        | PR 汇总评论；可选 Jarvis 分析         | 不阻断，不重跑 Lighthouse                                       |
+
+补充：
+
+- feature 分支的 `push` 不再触发 `ci`；只有 `main` 的 `push` 触发，避免同一个 commit 被 push 和 PR 事件各测一遍。xreal-site 迁移时 `push.branches` 用 `[main, uat]`。
+- `ci` 和 `perf-seo-static` 都配置了 concurrency；连续推送时旧 run 会被取消，不会排队跑完。
+- stacked PR 按其 base 分支上的 workflow 定义触发；workflow 合并到 `main` 后，后续 PR 以 `main` 的定义为准。
+- `lighthouse-jarvis` 只消费 `ci` 产出的 artifact，不重新执行 Lighthouse。
+
 ## 7. 迁到 xreal-site 的问题与应对
 
 | 问题                      | 现状或证据                                                                                                             | 应对                                                                                                                              | 建议决策                                      |
